@@ -1,0 +1,262 @@
+
+:root {
+    --primary: #7654d8;
+    --dark: #17152b;
+    --muted: #858195;
+    --background: #f7f7fc;
+    --lavender: #c4b5fd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--background);
+    color: var(--dark);
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    padding: 18px;
+    gap: 18px;
+}
+
+.brand-panel {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #17152b, #34215d);
+    color: white;
+}
+
+.brand {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    z-index: 1;
+}
+
+.brand span,
+.brand-content h1 span {
+    color: var(--lavender);
+}
+
+.brand-content {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--primary);
+}
+
+.brand-panel .eyebrow {
+    color: var(--lavender);
+}
+
+.brand-content h1 {
+    font-size: clamp(40px, 5vw, 76px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+    margin: 24px 0;
+}
+
+.brand-content p {
+    max-width: 380px;
+    color: #d4cde5;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.brand-panel footer {
+    font-size: 11px;
+    color: #b5accb;
+    z-index: 1;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orb-one {
+    width: 440px;
+    height: 440px;
+    right: -220px;
+    bottom: -140px;
+    background: #7654d8;
+    opacity: .3;
+}
+
+.orb-two {
+    width: 330px;
+    height: 330px;
+    right: -165px;
+    bottom: -85px;
+    border: 1px solid #c4b5fd;
+    opacity: .4;
+}
+
+.orb-three {
+    width: 220px;
+    height: 220px;
+    right: -110px;
+    bottom: -30px;
+    border: 1px solid #c4b5fd;
+    opacity: .5;
+}
+
+.form-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 410px;
+    animation: appear .6s ease-out;
+}
+
+.welcome-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: #ede7ff;
+    color: var(--primary);
+    font-size: 26px;
+    margin-bottom: 28px;
+}
+
+h2 {
+    font-size: 42px;
+    letter-spacing: -2px;
+    margin: 12px 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #e2dfec;
+    border-radius: 12px;
+    background: white;
+    font: inherit;
+    font-size: 14px;
+    margin-bottom: 22px;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px #7654d815;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    transition: .2s;
+}
+
+button:hover {
+    background: #6342c2;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px #7654d830;
+}
+
+.help {
+    margin-top: 32px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.alert {
+    padding: 12px;
+    border-radius: 10px;
+    background: #fce7e7;
+    color: #b42318;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.alert.success {
+    background: #e4f5eb;
+    color: #167447;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 800px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel {
+        min-height: 350px;
+        padding: 30px;
+    }
+
+    .form-panel {
+        padding: 30px 15px;
+    }
+
+    .brand-content h1 {
+        font-size: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
