@@ -1,0 +1,43 @@
+
+<header xmlns:th="http://www.thymeleaf.org"
+        th:fragment="header(title)"
+        class="topbar">
+
+    <div class="d-flex align-items-center gap-3">
+
+        <button id="menuToggle"
+                class="icon-btn mobile-toggle"
+                aria-label="Ouvrir le menu"
+                type="button">
+            <i data-lucide="menu"></i>
+        </button>
+
+        <div class="breadcrumb-custom">
+            <span>Workspace</span>
+            <i data-lucide="chevron-right"></i>
+            <strong th:text="${title}"></strong>
+        </div>
+
+    </div>
+
+    <div class="topbar-actions">
+
+        <span class="current-date" id="currentDate"></span>
+
+        <button class="icon-btn"
+                id="themeToggle"
+                type="button"
+                aria-label="Changer le thème">
+            <i data-lucide="moon"></i>
+        </button>
+
+        <div class="header-divider"></div>
+
+        <div class="avatar small-avatar"
+             th:text="${#strings.toUpperCase(#strings.substring(username,0,1))}">
+            A
+        </div>
+
+    </div>
+
+</header>

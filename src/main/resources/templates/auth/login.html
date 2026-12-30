@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | StageFlow</title>
+
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+<body>
+
+<main class="auth-layout">
+
+    <section class="brand-panel">
+        <div class="brand">Stage<span>Flow.</span></div>
+
+        <div class="brand-content">
+            <span class="eyebrow">L'AVENIR COMMENCE ICI</span>
+
+            <h1>Chaque stage.<br>
+                Une nouvelle<br>
+                <span>opportunité.</span>
+            </h1>
+
+            <p>Une plateforme pour connecter les talents,
+                accompagner les étudiants et simplifier
+                le suivi des stages.</p>
+        </div>
+
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="orb orb-three"></div>
+
+        <footer>© StageFlow — Connecting talent. Shaping futures.</footer>
+    </section>
+
+    <section class="form-panel">
+
+        <div class="login-card">
+
+            <div class="welcome-icon">✦</div>
+
+            <span class="eyebrow">VOTRE ESPACE PERSONNEL</span>
+
+            <h2>Bon retour !</h2>
+
+            <p class="subtitle">
+                Connectez-vous pour accéder à votre espace.
+            </p>
+
+            <div class="alert" th:if="${param.error}">
+                Identifiants incorrects.
+            </div>
+
+            <div class="alert success" th:if="${param.logout}">
+                Vous êtes déconnecté.
+            </div>
+
+            <form th:action="@{/login}" method="post">
+
+                <label for="username">Identifiant</label>
+
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="Votre identifiant"
+                       autocomplete="username"
+                       required>
+
+                <label for="password">Mot de passe</label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Votre mot de passe"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit">
+                    Se connecter <span>→</span>
+                </button>
+
+            </form>
+
+            <p class="help">
+                Besoin d'aide ? Contactez votre administration.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

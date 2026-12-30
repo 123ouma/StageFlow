@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Vue d’ensemble',
+          'dashboard',
+          ~{::section}
+      )}">
+
+<body>
+
+<section id="adminDashboard">
+
+    <!-- WELCOME BANNER -->
+
+    <div class="welcome-banner mb-4">
+
+        <div class="welcome-content">
+
+            <div class="welcome-label">
+                <span class="welcome-dot"></span>
+                ESPACE ADMINISTRATION
+            </div>
+
+            <h1>
+                Bonjour,
+                <span th:text="${username}">Admin</span> !
+            </h1>
+
+            <p>
+                Pilotez les talents de demain.
+                Retrouvez vos activités académiques
+                dans un seul espace.
+            </p>
+
+            <div class="welcome-year">
+                <i data-lucide="calendar-days"></i>
+                Année universitaire 2026 — 2027
+            </div>
+
+        </div>
+
+        <div class="welcome-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+
+            <div class="floating-symbol">
+                <i data-lucide="graduation-cap"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DEMO NOTICE -->
+
+    <div class="demo-notice mb-4">
+        <i data-lucide="info"></i>
+        Mode démonstration — données fictives en attendant
+        l'intégration des services métier.
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <div class="metric-icon purple">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+                    <i class="metric-arrow"
+                       data-lucide="arrow-up-right"></i>
+                </div>
+
+                <p>Étudiants inscrits</p>
+                <h2>128</h2>
+
+                <div class="metric-bottom">
+                    <span class="trend">
+                        <i data-lucide="trending-up"></i>
+                        +12 %
+                    </span>
+                    <small>ce semestre</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <div class="metric-icon blue">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <i class="metric-arrow"
+                       data-lucide="arrow-up-right"></i>
+                </div>
+
+                <p>Enseignants</p>
+                <h2>24</h2>
+
+                <div class="metric-bottom">
+                    <small>Équipe pédagogique</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <div class="metric-icon orange">
+                        <i data-lucide="building-2"></i>
+                    </div>
+                    <i class="metric-arrow"
+                       data-lucide="arrow-up-right"></i>
+                </div>
+
+                <p>Entreprises partenaires</p>
+                <h2>36</h2>
+
+                <div class="metric-bottom">
+                    <span class="trend">+4</span>
+                    <small>nouveaux partenaires</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <div class="metric-icon green">
+                        <i data-lucide="briefcase-business"></i>
+                    </div>
+                    <i class="metric-arrow"
+                       data-lucide="arrow-up-right"></i>
+                </div>
+
+                <p>Stages actifs</p>
+                <h2>96</h2>
+
+                <div class="metric-bottom">
+                    <span class="trend">75 %</span>
+                    <small>des étudiants</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-12 col-xl-8">
+
+            <div class="surface-card h-100">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h5>Évolution des stages</h5>
+                        <p>Suivi des affectations mensuelles</p>
+                    </div>
+
+                    <select id="chartPeriod"
+                            class="form-select chart-select"
+                            aria-label="Période du graphique">
+                        <option value="6">6 derniers mois</option>
+                        <option value="3">3 derniers mois</option>
+                    </select>
+
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="stagesChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-xl-4">
+
+            <div class="surface-card h-100">
+
+                <div class="section-heading">
+                    <div>
+                        <h5>Statut des stages</h5>
+                        <p>Répartition globale</p>
+                    </div>
+                </div>
+
+                <div class="donut-container">
+
+                    <canvas id="statusChart"></canvas>
+
+                    <div class="donut-center">
+                        <strong>128</strong>
+                        <span>Total stages</span>
+                    </div>
+
+                </div>
+
+                <div class="chart-legend">
+
+                    <div>
+                        <span class="legend-dot"
+                              style="background:#7654d8"></span>
+                        En cours
+                        <strong>96</strong>
+                    </div>
+
+                    <div>
+                        <span class="legend-dot"
+                              style="background:#10b981"></span>
+                        Terminés
+                        <strong>24</strong>
+                    </div>
+
+                    <div>
+                        <span class="legend-dot"
+                              style="background:#f59e0b"></span>
+                        En attente
+                        <strong>8</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="surface-card mb-4">
+
+        <div class="section-heading">
+            <div>
+                <h5>Actions rapides</h5>
+                <p>Accédez aux opérations essentielles</p>
+            </div>
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-12 col-md-4">
+
+                <button class="quick-action"
+                        type="button"
+                        disabled>
+
+                    <div class="metric-icon purple">
+                        <i data-lucide="user-plus"></i>
+                    </div>
+
+                    <div>
+                        <strong>Ajouter un étudiant</strong>
+                        <small>Bientôt disponible</small>
+                    </div>
+
+                    <i data-lucide="chevron-right"></i>
+
+                </button>
+
+            </div>
+
+            <div class="col-12 col-md-4">
+
+                <button class="quick-action"
+                        type="button"
+                        disabled>
+
+                    <div class="metric-icon blue">
+                        <i data-lucide="clipboard-list"></i>
+                    </div>
+
+                    <div>
+                        <strong>Affecter un stage</strong>
+                        <small>Bientôt disponible</small>
+                    </div>
+
+                    <i data-lucide="chevron-right"></i>
+
+                </button>
+
+            </div>
+
+            <div class="col-12 col-md-4">
+
+                <button class="quick-action"
+                        type="button"
+                        disabled>
+
+                    <div class="metric-icon orange">
+                        <i data-lucide="file-check"></i>
+                    </div>
+
+                    <div>
+                        <strong>Gérer les demandes</strong>
+                        <small>Bientôt disponible</small>
+                    </div>
+
+                    <i data-lucide="chevron-right"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RECENT ASSIGNMENTS -->
+
+    <div class="surface-card">
+
+        <div class="section-heading">
+            <div>
+                <h5>Dernières affectations</h5>
+                <p>Les activités les plus récentes</p>
+            </div>
+
+            <span class="demo-tag">Démonstration</span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table stageflow-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Étudiant</th>
+                        <th>Entreprise</th>
+                        <th>Encadrant</th>
+                        <th>Date de début</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>
+                            <div class="table-person">
+                                <div class="avatar">AB</div>
+                                <div>
+                                    <strong>Ahmed Ben Ali</strong>
+                                    <small>Génie informatique</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Tech Solutions</td>
+                        <td>M. Mansour</td>
+                        <td>01/12/2026</td>
+                        <td>
+                            <span class="status-pill ongoing">
+                                En cours
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="table-person">
+                                <div class="avatar">MS</div>
+                                <div>
+                                    <strong>Mariem Salah</strong>
+                                    <small>Génie logiciel</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Digital Lab</td>
+                        <td>Mme Trabelsi</td>
+                        <td>10/12/2026</td>
+                        <td>
+                            <span class="status-pill ongoing">
+                                En cours
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="table-person">
+                                <div class="avatar">YM</div>
+                                <div>
+                                    <strong>Yassine Mohamed</strong>
+                                    <small>Data Science</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Smart Systems</td>
+                        <td>M. Kacem</td>
+                        <td>04/01/2027</td>
+                        <td>
+                            <span class="status-pill pending">
+                                En attente
+                            </span>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+
+<aside xmlns:th="http://www.thymeleaf.org"
+       th:fragment="sidebar(activePage)"
+       class="sidebar"
+       id="sidebar">
+
+    <a th:href="@{/dashboard}" class="brand-logo">
+        <div class="brand-symbol">
+            <i data-lucide="layers"></i>
+        </div>
+        <span>Stage<span class="brand-accent">Flow.</span></span>
+    </a>
+
+    <div class="workspace-card">
+        <div class="workspace-icon">
+            <i data-lucide="graduation-cap"></i>
+        </div>
+
+        <div>
+            <strong>Espace académique</strong>
+            <small th:text="${role}"></small>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <span class="nav-label">ESPACE DE TRAVAIL</span>
+
+        <a th:href="@{/dashboard}"
+           class="nav-link"
+           th:classappend="${activePage == 'dashboard' ? 'active' : ''}">
+            <i data-lucide="layout-dashboard"></i>
+            Vue d'ensemble
+        </a>
+
+        <!-- Menu administrateur -->
+        <div th:if="${role == 'Administrateur'}">
+
+            <span class="nav-label">ADMINISTRATION</span>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="graduation-cap"></i>
+                Étudiants
+            </a>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="users"></i>
+                Enseignants
+            </a>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="building-2"></i>
+                Entreprises
+            </a>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="briefcase-business"></i>
+                Stages
+            </a>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="clipboard-list"></i>
+                Affectations
+            </a>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="file-clock"></i>
+                Demandes
+            </a>
+
+        </div>
+
+        <!-- Menu enseignant -->
+        <div th:if="${role == 'Enseignant'}">
+
+            <span class="nav-label">ENCADREMENT</span>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="users"></i>
+                Mes étudiants
+            </a>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="calendar-days"></i>
+                Réunions
+            </a>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="message-square"></i>
+                Observations
+            </a>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="folder-open"></i>
+                Livrables
+            </a>
+
+        </div>
+
+        <!-- Menu étudiant -->
+        <div th:if="${role == 'Étudiant'}">
+
+            <span class="nav-label">MON PARCOURS</span>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="briefcase-business"></i>
+                Mon stage
+            </a>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                Ma progression
+            </a>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="calendar-days"></i>
+                Mes réunions
+            </a>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="file-text"></i>
+                Mes livrables
+            </a>
+
+            <a class="nav-link disabled-link">
+                <i data-lucide="file-warning"></i>
+                Mes demandes
+            </a>
+
+        </div>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="user-profile">
+
+            <div class="avatar"
+                 th:text="${#strings.toUpperCase(#strings.substring(username,0,1))}">
+                A
+            </div>
+
+            <div class="user-info">
+                <strong th:text="${username}">Admin</strong>
+                <small th:text="${role}">Administrateur</small>
+            </div>
+
+            <form th:action="@{/logout}" method="post">
+                <button class="logout-btn"
+                        type="submit"
+                        title="Déconnexion"
+                        aria-label="Déconnexion">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</aside>
