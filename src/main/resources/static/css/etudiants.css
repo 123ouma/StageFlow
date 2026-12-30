@@ -748,35 +748,35 @@
    STUDENT CRUD FORMS
 ====================================== */
 
-#etudiantsPage .student-primary-btn {
+:is(#etudiantsPage, #enseignantsPage) .student-primary-btn {
     text-decoration: none;
 }
 
-#etudiantsPage .student-form-body {
+:is(#etudiantsPage, #enseignantsPage) .student-form-body {
     padding: 26px;
 }
 
-#etudiantsPage .student-form-panel h5 {
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel h5 {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-#etudiantsPage .student-form-panel h5 svg {
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel h5 svg {
     color: var(--primary);
     width: 20px;
     height: 20px;
 }
 
-#etudiantsPage .student-form-panel .form-label {
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel .form-label {
     color: var(--text);
     font-size: 13px;
     font-weight: 600;
     margin-bottom: 9px;
 }
 
-#etudiantsPage .student-form-panel input,
-#etudiantsPage .student-form-panel select {
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel input,
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel select {
     width: 100%;
     min-height: 46px;
     border: 1px solid var(--border);
@@ -787,19 +787,19 @@
     font-size: 14px;
 }
 
-#etudiantsPage .student-form-panel input:focus,
-#etudiantsPage .student-form-panel select:focus {
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel input:focus,
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel select:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(118, 84, 216, .12);
 }
 
-#etudiantsPage .student-form-panel small.text-danger {
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel small.text-danger {
     display: block;
     margin-top: 6px;
     font-size: 12px;
 }
 
-#etudiantsPage .student-form-actions {
+:is(#etudiantsPage, #enseignantsPage) .student-form-actions {
     display: flex;
     justify-content: flex-end;
     align-items: center;
@@ -807,7 +807,7 @@
     padding-bottom: 24px;
 }
 
-#etudiantsPage .student-action-link {
+:is(#etudiantsPage, #enseignantsPage) .student-action-link {
     width: 34px;
     height: 34px;
     display: inline-flex;
@@ -820,13 +820,49 @@
     text-decoration: none;
 }
 
-#etudiantsPage .student-action-link:hover {
+:is(#etudiantsPage, #enseignantsPage) .student-action-link:hover {
     background: var(--primary-light);
 }
 
-#etudiantsPage .student-action-link svg {
+:is(#etudiantsPage, #enseignantsPage) .student-action-link svg {
     width: 16px;
     height: 16px;
 }
+#enseignantsPage .student-form-body {
+    padding: 26px;
+}
+
+#enseignantsPage .student-form-panel .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: var(--text);
+}
+
+#enseignantsPage .student-form-panel h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#enseignantsPage .student-form-panel h5 svg {
+    color: var(--primary);
+    width: 20px;
+    height: 20px;
+}
+
+#enseignantsPage .student-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+}
+
+#enseignantsPage .student-form-panel input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(118, 84, 216, .12);
+}
+
 
 

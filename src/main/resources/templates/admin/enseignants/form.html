@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Formulaire enseignant',
+          'enseignants',
+          ~{::section})}">
+
+<body>
+
+<section id="enseignantsPage">
+
+    <div class="students-heading">
+
+        <div>
+
+            <span class="students-eyebrow">
+                ESPACE ADMINISTRATION
+            </span>
+
+            <h2 th:text="${edition
+                ? 'Modifier un enseignant'
+                : 'Ajouter un enseignant'}">
+            </h2>
+
+            <p>Renseignez les informations de l'enseignant.</p>
+
+        </div>
+
+        <a th:href="@{/admin/enseignants}"
+           class="btn btn-outline-secondary">
+
+            <i data-lucide="arrow-left"></i>
+            Retour
+
+        </a>
+
+    </div>
+
+    <form method="post"
+          th:object="${form}"
+          th:action="${edition}
+            ? @{/admin/enseignants/{id}/modifier(id=${enseignantId})}
+            : @{/admin/enseignants/ajouter}">
+
+        <!-- ERREURS -->
+
+        <div class="alert alert-danger"
+             th:if="${#fields.hasGlobalErrors()}">
+
+            <div th:each="err : ${#fields.globalErrors()}"
+                 th:text="${err}">
+            </div>
+
+        </div>
+
+        <!-- INFORMATIONS PERSONNELLES -->
+
+        <div class="students-panel student-form-panel mb-4">
+
+            <div class="students-panel-header">
+
+                <h5>
+                    <i data-lucide="user-round"></i>
+                    Informations personnelles
+                </h5>
+
+                <p>Identité et coordonnées de l'enseignant.</p>
+
+            </div>
+
+            <div class="student-form-body">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <label for="nom"
+                               class="form-label">
+                            Nom *
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{nom}"
+                               maxlength="50"
+                               placeholder="Ex : Ben Salah"
+                               required>
+
+                        <small class="text-danger"
+                               th:errors="*{nom}">
+                        </small>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label for="prenom"
+                               class="form-label">
+                            Prénom *
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{prenom}"
+                               maxlength="50"
+                               placeholder="Ex : Ahmed"
+                               required>
+
+                        <small class="text-danger"
+                               th:errors="*{prenom}">
+                        </small>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label for="email"
+                               class="form-label">
+                            Adresse email *
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               th:field="*{email}"
+                               placeholder="enseignant@example.com"
+                               required>
+
+                        <small class="text-danger"
+                               th:errors="*{email}">
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- INFORMATIONS PROFESSIONNELLES -->
+
+        <div class="students-panel student-form-panel mb-4">
+
+            <div class="students-panel-header">
+
+                <h5>
+                    <i data-lucide="graduation-cap"></i>
+                    Informations professionnelles
+                </h5>
+
+                <p>Domaine de spécialisation de l'enseignant.</p>
+
+            </div>
+
+            <div class="student-form-body">
+
+                <div class="col-md-6">
+
+                    <label for="specialite"
+                           class="form-label">
+                        Spécialité *
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{specialite}"
+                           list="specialitesProposees"
+                           placeholder="Choisir une spécialité"
+                           required>
+
+                    <datalist id="specialitesProposees">
+
+                        <option value="Génie logiciel"></option>
+                        <option value="Intelligence artificielle"></option>
+                        <option value="Réseaux"></option>
+                        <option value="Data Science"></option>
+                        <option value="Cybersécurité"></option>
+                        <option value="Cloud et DevOps"></option>
+                        <option value="Systèmes embarqués"></option>
+
+                    </datalist>
+
+                    <small class="text-danger"
+                           th:errors="*{specialite}">
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SECURITE -->
+
+        <div class="students-panel student-form-panel mb-4">
+
+            <div class="students-panel-header">
+
+                <h5>
+                    <i data-lucide="shield-check"></i>
+                    Sécurité du compte
+                </h5>
+
+                <p>Identifiants de connexion à StageFlow.</p>
+
+            </div>
+
+            <div class="student-form-body">
+
+                <div class="col-md-6">
+
+                    <label for="motDePasse"
+                           class="form-label">
+
+                        Mot de passe
+                        <span th:unless="${edition}">*</span>
+
+                    </label>
+
+                    <input type="password"
+                           id="motDePasse"
+                           name="motDePasse"
+                           class="form-control"
+                           minlength="8"
+                           autocomplete="new-password"
+                           th:required="${!edition}"
+                           placeholder="Minimum 8 caractères">
+
+                    <small class="text-danger"
+                           th:errors="*{motDePasse}">
+                    </small>
+
+                    <small class="text-muted d-block mt-2"
+                           th:if="${edition}">
+
+                        Laissez ce champ vide pour conserver
+                        le mot de passe actuel.
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+
+        <div class="student-form-actions">
+
+            <a th:href="@{/admin/enseignants}"
+               class="btn btn-outline-secondary">
+
+                Annuler
+
+            </a>
+
+            <button type="submit"
+                    class="student-primary-btn">
+
+                <i data-lucide="save"></i>
+
+                <span th:text="${edition
+                    ? 'Enregistrer les modifications'
+                    : 'Créer le compte enseignant'}">
+                </span>
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+</body>
+</html>
