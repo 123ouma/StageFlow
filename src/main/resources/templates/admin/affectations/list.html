@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Gestion des affectations',
+          'affectations',
+          ~{::section})}">
+
+<body>
+
+<section id="affectationsPage">
+
+    <!-- HEADER -->
+
+    <div class="students-heading">
+
+        <div>
+
+            <span class="students-eyebrow">
+                ESPACE ADMINISTRATION
+            </span>
+
+            <h2>Gestion des affectations</h2>
+
+            <p>
+                Associez les étudiants à leurs encadreurs
+                et organisez le suivi des stages.
+            </p>
+
+        </div>
+
+        <button class="student-primary-btn"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#addAffectationModal">
+
+            <i data-lucide="user-round-plus"></i>
+            Nouvelle affectation
+
+        </button>
+
+    </div>
+
+    <div class="students-demo">
+        <i data-lucide="info"></i>
+        Mode démonstration — données fictives.
+    </div>
+
+    <!-- STATISTIQUES -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon purple">
+                    <i data-lucide="clipboard-list"></i>
+                </div>
+
+                <span>Dossiers de stage</span>
+
+                <strong th:text="${totalAffectations}">
+                    0
+                </strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon green">
+                    <i data-lucide="user-check"></i>
+                </div>
+
+                <span>Affectations confirmées</span>
+
+                <strong th:text="${confirmees}">
+                    0
+                </strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon orange">
+                    <i data-lucide="clock"></i>
+                </div>
+
+                <span>En attente</span>
+
+                <strong th:text="${enAttente}">
+                    0
+                </strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon blue">
+                    <i data-lucide="user-x"></i>
+                </div>
+
+                <span>Non affectés</span>
+
+                <strong th:text="${nonAffectees}">
+                    0
+                </strong>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LISTE -->
+
+    <div class="students-panel">
+
+        <div class="students-panel-header">
+
+            <h5>Liste des affectations</h5>
+
+            <p>
+                Consultez les associations entre étudiants,
+                stages et encadreurs académiques.
+            </p>
+
+        </div>
+
+        <!-- FILTRES -->
+
+        <div class="students-filters">
+
+            <div class="student-search">
+
+                <i data-lucide="search"></i>
+
+                <input type="search"
+                       placeholder="Étudiant, encadreur, sujet..."
+                       aria-label="Rechercher une affectation"
+                       disabled>
+
+            </div>
+
+            <select aria-label="Encadreur" disabled>
+
+                <option>Tous les encadreurs</option>
+                <option>Ahmed Ben Salah</option>
+                <option>Sonia Mansour</option>
+                <option>Mohamed Trabelsi</option>
+
+            </select>
+
+            <select aria-label="Statut" disabled>
+
+                <option>Tous les statuts</option>
+                <option>Confirmée</option>
+                <option>En attente</option>
+                <option>Non affectée</option>
+                <option>Clôturée</option>
+
+            </select>
+
+            <button class="student-primary-btn"
+                    type="button" disabled>
+
+                <i data-lucide="list-filter"></i>
+                Filtrer
+
+            </button>
+
+        </div>
+
+        <!-- TABLEAU -->
+
+        <div class="table-responsive">
+
+            <table class="students-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Étudiant</th>
+                        <th>Encadreur</th>
+                        <th>Sujet du stage</th>
+                        <th>Date d'affectation</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="a : ${affectations}">
+
+                        <td>
+
+                            <div class="student-identity">
+
+                                <div class="student-avatar"
+                                     th:text="${a.initiales()}">
+                                </div>
+
+                                <div>
+
+                                    <strong th:text="${a.etudiant()}">
+                                    </strong>
+
+                                    <small th:text="${a.specialite()}">
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <div class="affectation-teacher">
+
+                                <i data-lucide="user-round"></i>
+
+                                <span th:text="${a.encadreur()}">
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <div class="affectation-subject">
+
+                                <strong th:text="${a.sujet()}">
+                                </strong>
+
+                                <small th:text="${a.entreprise()}">
+                                </small>
+
+                            </div>
+
+                        </td>
+
+                        <td th:text="${a.dateAffectation()}">
+                        </td>
+
+                        <td>
+
+                            <span class="student-status"
+                                  th:classappend="${a.statut() == 'Confirmée'
+                                      ? 'status-green'
+                                      : (a.statut() == 'En attente'
+                                      ? 'status-orange'
+                                      : (a.statut() == 'Clôturée'
+                                      ? 'status-blue'
+                                      : 'status-red'))}"
+                                  th:text="${a.statut()}">
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <div class="student-actions">
+
+                                <button type="button"
+                                        title="Consulter"
+                                        aria-label="Consulter"
+                                        disabled>
+
+                                    <i data-lucide="eye"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        title="Réaffecter"
+                                        aria-label="Réaffecter"
+                                        disabled>
+
+                                    <i data-lucide="refresh-cw"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        class="delete-action"
+                                        title="Annuler l'affectation"
+                                        aria-label="Annuler l'affectation"
+                                        disabled>
+
+                                    <i data-lucide="x-circle"></i>
+
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="students-pagination">
+
+            <span th:text="|${totalAffectations} dossiers|">
+            </span>
+
+            <div class="student-page-links">
+                <a class="active">1</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL NOUVELLE AFFECTATION -->
+
+    <div class="modal fade"
+         id="addAffectationModal"
+         tabindex="-1"
+         aria-labelledby="addAffectationTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title"
+                        id="addAffectationTitle">
+
+                        Nouvelle affectation
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Fermer">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="alert alert-info">
+
+                        Formulaire de démonstration.
+                        L'affectation réelle sera activée
+                        après l'intégration du backend.
+
+                    </div>
+
+                    <form>
+
+                        <div class="row g-3">
+
+                            <!-- ETUDIANT -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="affectationEtudiant">
+
+                                    Étudiant
+
+                                </label>
+
+                                <select id="affectationEtudiant"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Sélectionner un étudiant
+                                    </option>
+
+                                    <option>Amira Ben Ali</option>
+                                    <option>Yassine Trabelsi</option>
+                                    <option>Ahmed Gharbi</option>
+                                    <option>Sarra Mansour</option>
+                                    <option>Mohamed Haddad</option>
+                                    <option>Nour Jaziri</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- ENCADREUR -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="affectationEncadreur">
+
+                                    Encadreur académique
+
+                                </label>
+
+                                <select id="affectationEncadreur"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Sélectionner un encadreur
+                                    </option>
+
+                                    <option>Ahmed Ben Salah</option>
+                                    <option>Sonia Mansour</option>
+                                    <option>Mohamed Trabelsi</option>
+                                    <option>Amel Jaziri</option>
+                                    <option>Sami Gharbi</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- STAGE -->
+
+                            <div class="col-12">
+
+                                <label class="form-label"
+                                       for="affectationStage">
+
+                                    Stage concerné
+
+                                </label>
+
+                                <select id="affectationStage"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Sélectionner un stage
+                                    </option>
+
+                                    <option>
+                                        Plateforme de gestion intelligente
+                                    </option>
+
+                                    <option>
+                                        Assistant conversationnel IA
+                                    </option>
+
+                                    <option>
+                                        Application de supervision réseau
+                                    </option>
+
+                                    <option>
+                                        Développement d'une application web
+                                    </option>
+
+                                    <option>
+                                        Automatisation du déploiement CI/CD
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- DATE -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="affectationDate">
+
+                                    Date d'affectation
+
+                                </label>
+
+                                <input type="date"
+                                       id="affectationDate"
+                                       class="form-control"
+                                       required>
+
+                            </div>
+
+                            <!-- STATUT -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="affectationStatut">
+
+                                    Statut initial
+
+                                </label>
+
+                                <select id="affectationStatut"
+                                        class="form-select">
+
+                                    <option>En attente</option>
+                                    <option>Confirmée</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- COMMENTAIRE -->
+
+                            <div class="col-12">
+
+                                <label class="form-label"
+                                       for="affectationCommentaire">
+
+                                    Commentaire
+
+                                </label>
+
+                                <textarea id="affectationCommentaire"
+                                          class="form-control"
+                                          rows="3"
+                                          placeholder="Informations complémentaires..."></textarea>
+
+                            </div>
+
+                            <!-- NOTIFICATION -->
+
+                            <div class="col-12">
+
+                                <div class="form-check">
+
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           id="notifierEtudiant"
+                                           checked>
+
+                                    <label class="form-check-label"
+                                           for="notifierEtudiant">
+
+                                        Notifier l'étudiant
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <div class="form-check">
+
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           id="notifierEncadreur"
+                                           checked>
+
+                                    <label class="form-check-label"
+                                           for="notifierEncadreur">
+
+                                        Notifier l'encadreur
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+
+                        Annuler
+
+                    </button>
+
+                    <button type="button"
+                            class="student-primary-btn"
+                            disabled>
+
+                        <i data-lucide="check"></i>
+                        Confirmer l'affectation
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

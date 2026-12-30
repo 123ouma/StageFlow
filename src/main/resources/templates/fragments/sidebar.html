@@ -38,36 +38,56 @@
 
             <span class="nav-label">ADMINISTRATION</span>
 
-            <a class="nav-link disabled-link">
-                <i data-lucide="graduation-cap"></i>
-                Étudiants
-            </a>
+          <a th:href="@{/admin/etudiants}"
+   class="nav-link"
+   th:classappend="${activePage == 'etudiants' ? 'active' : ''}">
 
-            <a class="nav-link disabled-link">
-                <i data-lucide="users"></i>
-                Enseignants
-            </a>
+    <i data-lucide="graduation-cap"></i>
+    Étudiants
 
-            <a class="nav-link disabled-link">
-                <i data-lucide="building-2"></i>
-                Entreprises
-            </a>
+</a>
 
-            <a class="nav-link disabled-link">
-                <i data-lucide="briefcase-business"></i>
-                Stages
-            </a>
+           
+       <a th:href="@{/admin/enseignants}"
+   class="nav-link"
+   th:classappend="${activePage == 'enseignants' ? 'active' : ''}">
 
-            <a class="nav-link disabled-link">
-                <i data-lucide="clipboard-list"></i>
-                Affectations
-            </a>
+    <i data-lucide="users"></i>
+    Enseignants
 
-            <a class="nav-link disabled-link">
-                <i data-lucide="file-clock"></i>
-                Demandes
-            </a>
+</a>
+<a th:href="@{/admin/entreprises}"
+   class="nav-link"
+   th:classappend="${activePage == 'entreprises' ? 'active' : ''}">
 
+    <i data-lucide="building-2"></i>
+    Entreprises
+
+</a>
+            <a th:href="@{/admin/stages}"
+   class="nav-link"
+   th:classappend="${activePage == 'stages' ? 'active' : ''}">
+
+    <i data-lucide="briefcase"></i>
+    Stages
+
+</a><a th:href="@{/admin/affectations}"
+   class="nav-link"
+   th:classappend="${activePage == 'affectations' ? 'active' : ''}">
+
+    <i data-lucide="clipboard-list"></i>
+    Affectations
+
+</a>
+
+           <a th:href="@{/admin/demandes}"
+   class="nav-link"
+   th:classappend="${activePage == 'demandes' ? 'active' : ''}">
+
+    <i data-lucide="file-clock"></i>
+    Demandes
+
+</a>
         </div>
 
         <!-- Menu enseignant -->

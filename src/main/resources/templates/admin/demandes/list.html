@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Gestion des demandes',
+          'demandes',
+          ~{::section})}">
+
+<body>
+
+<section id="demandesPage">
+
+    <!-- HEADER -->
+
+    <div class="students-heading">
+
+        <div>
+
+            <span class="students-eyebrow">
+                ESPACE ADMINISTRATION
+            </span>
+
+            <h2>Gestion des demandes</h2>
+
+            <p>
+                Consultez et traitez les demandes
+                administratives des étudiants.
+            </p>
+
+        </div>
+
+        <div class="request-pending-counter">
+
+            <i data-lucide="bell"></i>
+
+            <strong th:text="${enAttente}">0</strong>
+
+            demandes à traiter
+
+        </div>
+
+    </div>
+
+    <div class="students-demo">
+
+        <i data-lucide="info"></i>
+
+        Mode démonstration — données fictives.
+
+    </div>
+
+    <!-- STATISTIQUES -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon purple">
+                    <i data-lucide="files"></i>
+                </div>
+
+                <span>Total demandes</span>
+
+                <strong th:text="${totalDemandes}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon orange">
+                    <i data-lucide="clock"></i>
+                </div>
+
+                <span>En attente</span>
+
+                <strong th:text="${enAttente}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon green">
+                    <i data-lucide="circle-check"></i>
+                </div>
+
+                <span>Acceptées</span>
+
+                <strong th:text="${acceptees}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon red">
+                    <i data-lucide="circle-x"></i>
+                </div>
+
+                <span>Refusées</span>
+
+                <strong th:text="${refusees}">0</strong>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LISTE -->
+
+    <div class="students-panel">
+
+        <div class="students-panel-header">
+
+            <h5>Liste des demandes</h5>
+
+            <p>
+                Retrouvez les demandes déposées
+                et leur état de traitement.
+            </p>
+
+        </div>
+
+        <!-- FILTRES -->
+
+        <div class="students-filters">
+
+            <div class="student-search">
+
+                <i data-lucide="search"></i>
+
+                <input type="search"
+                       placeholder="Étudiant, objet..."
+                       aria-label="Rechercher une demande"
+                       disabled>
+
+            </div>
+
+            <select aria-label="Type de demande" disabled>
+
+                <option>Tous les types</option>
+                <option>Convention</option>
+                <option>Affectation</option>
+                <option>Validation</option>
+                <option>Attestation</option>
+                <option>Modification</option>
+
+            </select>
+
+            <select aria-label="Statut" disabled>
+
+                <option>Tous les statuts</option>
+                <option>En attente</option>
+                <option>Acceptée</option>
+                <option>Refusée</option>
+
+            </select>
+
+            <button class="student-primary-btn"
+                    type="button" disabled>
+
+                <i data-lucide="list-filter"></i>
+                Filtrer
+
+            </button>
+
+        </div>
+
+        <!-- TABLEAU -->
+
+        <div class="table-responsive">
+
+            <table class="students-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Étudiant</th>
+                        <th>Objet de la demande</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="d : ${demandes}">
+
+                        <td>
+
+                            <div class="student-identity">
+
+                                <div class="student-avatar"
+                                     th:text="${d.initiales()}">
+                                </div>
+
+                                <div>
+
+                                    <strong th:text="${d.etudiant()}">
+                                    </strong>
+
+                                    <small th:text="${d.specialite()}">
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <strong th:text="${d.objet()}">
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            <span class="request-type"
+                                  th:text="${d.type()}">
+                            </span>
+
+                        </td>
+
+                        <td th:text="${d.date()}"></td>
+
+                        <td>
+
+                            <span class="student-status"
+                                  th:classappend="${d.statut() == 'Acceptée'
+                                      ? 'status-green'
+                                      : (d.statut() == 'Refusée'
+                                      ? 'status-red'
+                                      : 'status-orange')}"
+                                  th:text="${d.statut()}">
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <div class="student-actions">
+
+                                <button type="button"
+                                        title="Consulter"
+                                        aria-label="Consulter"
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#demandeModal${d.id()}|">
+
+                                    <i data-lucide="eye"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        class="accept-action"
+                                        title="Accepter"
+                                        aria-label="Accepter"
+                                        disabled>
+
+                                    <i data-lucide="check"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        class="delete-action"
+                                        title="Refuser"
+                                        aria-label="Refuser"
+                                        disabled>
+
+                                    <i data-lucide="x"></i>
+
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="students-pagination">
+
+            <span th:text="|${totalDemandes} demandes|">
+            </span>
+
+            <div class="student-page-links">
+                <a class="active">1</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODALS DETAILS -->
+
+    <div th:each="d : ${demandes}">
+
+        <div class="modal fade"
+             th:id="|demandeModal${d.id()}|"
+             tabindex="-1"
+             th:attr="aria-labelledby=|demandeTitle${d.id()}|"
+             aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title"
+                            th:id="|demandeTitle${d.id()}|">
+
+                            Détails de la demande
+
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Fermer">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="request-detail-heading">
+
+                            <div class="student-avatar"
+                                 th:text="${d.initiales()}">
+                            </div>
+
+                            <div>
+
+                                <h5 th:text="${d.etudiant()}">
+                                </h5>
+
+                                <small th:text="${d.specialite()}">
+                                </small>
+
+                            </div>
+
+                            <span class="student-status"
+                                  th:classappend="${d.statut() == 'Acceptée'
+                                      ? 'status-green'
+                                      : (d.statut() == 'Refusée'
+                                      ? 'status-red'
+                                      : 'status-orange')}"
+                                  th:text="${d.statut()}">
+                            </span>
+
+                        </div>
+
+                        <div class="row g-3 mt-3">
+
+                            <div class="col-md-6">
+
+                                <div class="request-detail-card">
+
+                                    <small>Type de demande</small>
+
+                                    <strong th:text="${d.type()}">
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="request-detail-card">
+
+                                    <small>Date de dépôt</small>
+
+                                    <strong th:text="${d.date()}">
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <div class="request-detail-card">
+
+                                    <small>Objet</small>
+
+                                    <strong th:text="${d.objet()}">
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <div class="request-detail-card">
+
+                                    <small>Description</small>
+
+                                    <p th:text="${d.description()}">
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-12"
+                                 th:if="${d.statut() == 'En attente'}">
+
+                                <label class="form-label"
+                                       th:for="|commentaire${d.id()}|">
+
+                                    Commentaire administratif
+
+                                </label>
+
+                                <textarea
+                                    th:id="|commentaire${d.id()}|"
+                                    class="form-control"
+                                    rows="3"
+                                    placeholder="Motif de la décision..."></textarea>
+
+                            </div>
+
+                        </div>
+
+                        <div class="alert alert-info mt-3"
+                             th:if="${d.statut() == 'En attente'}">
+
+                            Le traitement réel sera activé
+                            après l'intégration du backend.
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+
+                            Fermer
+
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-outline-danger"
+                                th:if="${d.statut() == 'En attente'}"
+                                disabled>
+
+                            <i data-lucide="x"></i>
+                            Refuser
+
+                        </button>
+
+                        <button type="button"
+                                class="student-primary-btn"
+                                th:if="${d.statut() == 'En attente'}"
+                                disabled>
+
+                            <i data-lucide="check"></i>
+                            Accepter
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

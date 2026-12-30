@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Gestion des entreprises',
+          'entreprises',
+          ~{::section})}">
+
+<body>
+
+<section id="entreprisesPage">
+
+    <!-- HEADER -->
+
+    <div class="students-heading">
+
+        <div>
+            <span class="students-eyebrow">
+                ESPACE ADMINISTRATION
+            </span>
+
+            <h2>Gestion des entreprises</h2>
+
+            <p>
+                Gérez les entreprises partenaires
+                et les opportunités de stage.
+            </p>
+        </div>
+
+        <button class="student-primary-btn"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#addEntrepriseModal">
+
+            <i data-lucide="building-2"></i>
+            Ajouter une entreprise
+
+        </button>
+
+    </div>
+
+    <div class="students-demo">
+        <i data-lucide="info"></i>
+        Mode démonstration — données fictives.
+    </div>
+
+    <!-- STATISTIQUES -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon purple">
+                    <i data-lucide="building-2"></i>
+                </div>
+
+                <span>Total entreprises</span>
+
+                <strong th:text="${totalEntreprises}">
+                    0
+                </strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon green">
+                    <i data-lucide="handshake"></i>
+                </div>
+
+                <span>Partenaires</span>
+
+                <strong th:text="${partenaires}">
+                    0
+                </strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon orange">
+                    <i data-lucide="clock"></i>
+                </div>
+
+                <span>En attente</span>
+
+                <strong th:text="${enAttente}">
+                    0
+                </strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon blue">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+
+                <span>Stagiaires accueillis</span>
+
+                <strong th:text="${totalStagiaires}">
+                    0
+                </strong>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LISTE -->
+
+    <div class="students-panel">
+
+        <div class="students-panel-header">
+
+            <h5>Liste des entreprises</h5>
+
+            <p>
+                Retrouvez les entreprises
+                et leurs informations professionnelles.
+            </p>
+
+        </div>
+
+        <!-- FILTRES PROVISOIRES -->
+
+        <div class="students-filters">
+
+            <div class="student-search">
+
+                <i data-lucide="search"></i>
+
+                <input type="search"
+                       placeholder="Rechercher une entreprise..."
+                       aria-label="Rechercher une entreprise"
+                       disabled>
+
+            </div>
+
+            <select aria-label="Ville" disabled>
+                <option>Toutes les villes</option>
+                <option>Sfax</option>
+                <option>Tunis</option>
+                <option>Sousse</option>
+            </select>
+
+            <select aria-label="Statut" disabled>
+                <option>Tous les statuts</option>
+                <option>Partenaire</option>
+                <option>En attente</option>
+            </select>
+
+            <button class="student-primary-btn"
+                    type="button" disabled>
+
+                <i data-lucide="list-filter"></i>
+                Filtrer
+
+            </button>
+
+        </div>
+
+        <!-- TABLEAU -->
+
+        <div class="table-responsive">
+
+            <table class="students-table">
+
+                <thead>
+                    <tr>
+                        <th>Entreprise</th>
+                        <th>Secteur</th>
+                        <th>Ville</th>
+                        <th>Stagiaires</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="e : ${entreprises}">
+
+                        <td>
+
+                            <div class="student-identity">
+
+                                <div class="student-avatar"
+                                     th:text="${e.initiales()}">
+                                </div>
+
+                                <div>
+
+                                    <strong th:text="${e.nom()}">
+                                    </strong>
+
+                                    <small th:text="${e.email()}">
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td th:text="${e.secteur()}"></td>
+
+                        <td>
+                            <i data-lucide="map-pin"></i>
+                            <span th:text="${e.ville()}"></span>
+                        </td>
+
+                        <td th:text="${e.stagiaires()}"></td>
+
+                        <td>
+
+                            <span class="student-status"
+                                  th:classappend="${e.statut() == 'Partenaire'
+                                      ? 'status-green'
+                                      : 'status-orange'}"
+                                  th:text="${e.statut()}">
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <div class="student-actions">
+
+                                <button type="button"
+                                        title="Consulter"
+                                        aria-label="Consulter"
+                                        disabled>
+                                    <i data-lucide="eye"></i>
+                                </button>
+
+                                <button type="button"
+                                        title="Modifier"
+                                        aria-label="Modifier"
+                                        disabled>
+                                    <i data-lucide="pencil"></i>
+                                </button>
+
+                                <button type="button"
+                                        class="delete-action"
+                                        title="Supprimer"
+                                        aria-label="Supprimer"
+                                        disabled>
+                                    <i data-lucide="trash-2"></i>
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="students-pagination">
+
+            <span th:text="|${totalEntreprises} entreprises|">
+            </span>
+
+            <div class="student-page-links">
+                <a class="active">1</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL AJOUT -->
+
+    <div class="modal fade"
+         id="addEntrepriseModal"
+         tabindex="-1"
+         aria-labelledby="addEntrepriseTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title"
+                        id="addEntrepriseTitle">
+                        Ajouter une entreprise
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Fermer">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="alert alert-info">
+                        Formulaire de démonstration.
+                        L'enregistrement sera activé après
+                        l'intégration du backend.
+                    </div>
+
+                    <form>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="entrepriseNom">
+                                    Nom de l'entreprise
+                                </label>
+
+                                <input type="text"
+                                       id="entrepriseNom"
+                                       class="form-control"
+                                       placeholder="Raison sociale"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="entrepriseSecteur">
+                                    Secteur d'activité
+                                </label>
+
+                                <select id="entrepriseSecteur"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Sélectionner
+                                    </option>
+
+                                    <option>Développement logiciel</option>
+                                    <option>Intelligence artificielle</option>
+                                    <option>Cybersécurité</option>
+                                    <option>Services informatiques</option>
+                                    <option>Cloud et DevOps</option>
+                                    <option>Autre</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="entrepriseEmail">
+                                    Email professionnel
+                                </label>
+
+                                <input type="email"
+                                       id="entrepriseEmail"
+                                       class="form-control"
+                                       placeholder="contact@entreprise.tn"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="entrepriseTelephone">
+                                    Téléphone
+                                </label>
+
+                                <input type="tel"
+                                       id="entrepriseTelephone"
+                                       class="form-control"
+                                       placeholder="+216">
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="entrepriseVille">
+                                    Ville
+                                </label>
+
+                                <input type="text"
+                                       id="entrepriseVille"
+                                       class="form-control"
+                                       placeholder="Ville"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="entrepriseSite">
+                                    Site web
+                                </label>
+
+                                <input type="url"
+                                       id="entrepriseSite"
+                                       class="form-control"
+                                       placeholder="https://">
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label class="form-label"
+                                       for="entrepriseAdresse">
+                                    Adresse
+                                </label>
+
+                                <input type="text"
+                                       id="entrepriseAdresse"
+                                       class="form-control"
+                                       placeholder="Adresse complète">
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label class="form-label"
+                                       for="entrepriseDescription">
+                                    Description
+                                </label>
+
+                                <textarea id="entrepriseDescription"
+                                          class="form-control"
+                                          rows="3"
+                                          placeholder="Présentation de l'entreprise...">
+                                </textarea>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label class="form-label d-block">
+                                    Statut du partenariat
+                                </label>
+
+                                <div class="form-check form-check-inline">
+
+                                    <input type="radio"
+                                           class="form-check-input"
+                                           name="partenariat"
+                                           id="partenaire"
+                                           value="Partenaire">
+
+                                    <label class="form-check-label"
+                                           for="partenaire">
+                                        Partenaire
+                                    </label>
+
+                                </div>
+
+                                <div class="form-check form-check-inline">
+
+                                    <input type="radio"
+                                           class="form-check-input"
+                                           name="partenariat"
+                                           id="partenariatAttente"
+                                           value="En attente"
+                                           checked>
+
+                                    <label class="form-check-label"
+                                           for="partenariatAttente">
+                                        En attente
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+
+                        Annuler
+
+                    </button>
+
+                    <button type="button"
+                            class="student-primary-btn"
+                            disabled>
+
+                        <i data-lucide="save"></i>
+                        Enregistrer
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

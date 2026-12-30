@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Gestion des stages',
+          'stages',
+          ~{::section})}">
+
+<body>
+
+<section id="stagesPage">
+
+    <!-- HEADER -->
+
+    <div class="students-heading">
+
+        <div>
+            <span class="students-eyebrow">
+                ESPACE ADMINISTRATION
+            </span>
+
+            <h2>Gestion des stages</h2>
+
+            <p>
+                Organisez et suivez les stages des étudiants.
+            </p>
+        </div>
+
+        <button class="student-primary-btn"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#addStageModal">
+
+            <i data-lucide="plus"></i>
+            Ajouter un stage
+
+        </button>
+
+    </div>
+
+    <div class="students-demo">
+        <i data-lucide="info"></i>
+        Mode démonstration — données fictives.
+    </div>
+
+    <!-- STATISTIQUES -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon purple">
+                    <i data-lucide="briefcase"></i>
+                </div>
+
+                <span>Total stages</span>
+
+                <strong th:text="${totalStages}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon green">
+                    <i data-lucide="activity"></i>
+                </div>
+
+                <span>Stages en cours</span>
+
+                <strong th:text="${enCours}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon orange">
+                    <i data-lucide="clock"></i>
+                </div>
+
+                <span>En attente</span>
+
+                <strong th:text="${enAttente}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon blue">
+                    <i data-lucide="circle-check"></i>
+                </div>
+
+                <span>Stages terminés</span>
+
+                <strong th:text="${termines}">0</strong>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LISTE -->
+
+    <div class="students-panel">
+
+        <div class="students-panel-header">
+
+            <h5>Liste des stages</h5>
+
+            <p>
+                Consultez les sujets, les encadrements
+                et les périodes de stage.
+            </p>
+
+        </div>
+
+        <!-- FILTRES -->
+
+        <div class="students-filters">
+
+            <div class="student-search">
+
+                <i data-lucide="search"></i>
+
+                <input type="search"
+                       placeholder="Sujet, étudiant, entreprise..."
+                       aria-label="Rechercher un stage"
+                       disabled>
+
+            </div>
+
+            <select aria-label="Type de stage" disabled>
+                <option>Tous les types</option>
+                <option>PFE</option>
+                <option>Stage d'été</option>
+                <option>Stage de perfectionnement</option>
+            </select>
+
+            <select aria-label="Statut" disabled>
+                <option>Tous les statuts</option>
+                <option>En cours</option>
+                <option>En attente</option>
+                <option>Terminé</option>
+            </select>
+
+            <button class="student-primary-btn"
+                    type="button" disabled>
+
+                <i data-lucide="list-filter"></i>
+                Filtrer
+
+            </button>
+
+        </div>
+
+        <!-- TABLEAU -->
+
+        <div class="table-responsive">
+
+            <table class="students-table">
+
+                <thead>
+                    <tr>
+                        <th>Sujet du stage</th>
+                        <th>Étudiant</th>
+                        <th>Entreprise</th>
+                        <th>Encadreur</th>
+                        <th>Période</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="s : ${stages}">
+
+                        <td>
+
+                            <div class="student-identity">
+
+                                <div class="student-avatar">
+                                    <i data-lucide="briefcase"></i>
+                                </div>
+
+                                <div>
+
+                                    <strong th:text="${s.sujet()}">
+                                    </strong>
+
+                                    <small th:text="${s.type()}">
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td th:text="${s.etudiant()}"></td>
+
+                        <td th:text="${s.entreprise()}"></td>
+
+                        <td th:text="${s.encadreur()}"></td>
+
+                        <td>
+
+                            <div class="stage-period">
+
+                                <span th:text="${s.dateDebut()}">
+                                </span>
+
+                                <small th:text="|'au ' + ${s.dateFin()}|">
+                                </small>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <span class="student-status"
+                                  th:classappend="${s.statut() == 'En cours'
+                                      ? 'status-green'
+                                      : (s.statut() == 'En attente'
+                                      ? 'status-orange'
+                                      : 'status-blue')}"
+                                  th:text="${s.statut()}">
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <div class="student-actions">
+
+                                <button type="button"
+                                        title="Consulter"
+                                        aria-label="Consulter"
+                                        disabled>
+                                    <i data-lucide="eye"></i>
+                                </button>
+
+                                <button type="button"
+                                        title="Modifier"
+                                        aria-label="Modifier"
+                                        disabled>
+                                    <i data-lucide="pencil"></i>
+                                </button>
+
+                                <button type="button"
+                                        class="delete-action"
+                                        title="Supprimer"
+                                        aria-label="Supprimer"
+                                        disabled>
+                                    <i data-lucide="trash-2"></i>
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="students-pagination">
+
+            <span th:text="|${totalStages} stages|">
+            </span>
+
+            <div class="student-page-links">
+                <a class="active">1</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL AJOUT -->
+
+    <div class="modal fade"
+         id="addStageModal"
+         tabindex="-1"
+         aria-labelledby="addStageTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered
+                    modal-dialog-scrollable modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title"
+                        id="addStageTitle">
+                        Ajouter un stage
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Fermer">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="alert alert-info">
+                        Formulaire de démonstration.
+                        L'enregistrement sera activé après
+                        l'intégration du backend.
+                    </div>
+
+                    <form>
+
+                        <div class="row g-3">
+
+                            <div class="col-12">
+
+                                <label class="form-label"
+                                       for="stageSujet">
+                                    Sujet du stage
+                                </label>
+
+                                <input type="text"
+                                       id="stageSujet"
+                                       class="form-control"
+                                       placeholder="Intitulé du sujet"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="stageType">
+                                    Type de stage
+                                </label>
+
+                                <select id="stageType"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Sélectionner
+                                    </option>
+
+                                    <option>PFE</option>
+                                    <option>Stage d'été</option>
+                                    <option>Stage de perfectionnement</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="stageEtudiant">
+                                    Étudiant
+                                </label>
+
+                                <select id="stageEtudiant"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Sélectionner
+                                    </option>
+
+                                    <option>Amira Ben Ali</option>
+                                    <option>Yassine Trabelsi</option>
+                                    <option>Ahmed Gharbi</option>
+                                    <option>Sarra Mansour</option>
+                                    <option>Mohamed Haddad</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="stageEntreprise">
+                                    Entreprise
+                                </label>
+
+                                <select id="stageEntreprise"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Sélectionner
+                                    </option>
+
+                                    <option>TechNova</option>
+                                    <option>DataVision</option>
+                                    <option>CyberLink</option>
+                                    <option>DigitalCore</option>
+                                    <option>CloudSoft</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="stageEncadreur">
+                                    Encadreur académique
+                                </label>
+
+                                <select id="stageEncadreur"
+                                        class="form-select">
+
+                                    <option value="">
+                                        Sélectionner
+                                    </option>
+
+                                    <option>Ahmed Ben Salah</option>
+                                    <option>Sonia Mansour</option>
+                                    <option>Mohamed Trabelsi</option>
+                                    <option>Amel Jaziri</option>
+                                    <option>Sami Gharbi</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="stageDebut">
+                                    Date de début
+                                </label>
+
+                                <input type="date"
+                                       id="stageDebut"
+                                       class="form-control"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label"
+                                       for="stageFin">
+                                    Date de fin
+                                </label>
+
+                                <input type="date"
+                                       id="stageFin"
+                                       class="form-control"
+                                       required>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label class="form-label"
+                                       for="stageDescription">
+                                    Description du stage
+                                </label>
+
+                                <textarea id="stageDescription"
+                                          class="form-control"
+                                          rows="3"
+                                          placeholder="Objectifs et missions..."></textarea>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label class="form-label d-block">
+                                    Modalité du stage
+                                </label>
+
+                                <div class="form-check form-check-inline">
+
+                                    <input type="radio"
+                                           class="form-check-input"
+                                           name="modalite"
+                                           id="presentiel"
+                                           value="PRESENTIEL"
+                                           checked>
+
+                                    <label class="form-check-label"
+                                           for="presentiel">
+                                        Présentiel
+                                    </label>
+
+                                </div>
+
+                                <div class="form-check form-check-inline">
+
+                                    <input type="radio"
+                                           class="form-check-input"
+                                           name="modalite"
+                                           id="distance"
+                                           value="DISTANCE">
+
+                                    <label class="form-check-label"
+                                           for="distance">
+                                        À distance
+                                    </label>
+
+                                </div>
+
+                                <div class="form-check form-check-inline">
+
+                                    <input type="radio"
+                                           class="form-check-input"
+                                           name="modalite"
+                                           id="hybride"
+                                           value="HYBRIDE">
+
+                                    <label class="form-check-label"
+                                           for="hybride">
+                                        Hybride
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <div class="form-check">
+
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           id="conventionSignee">
+
+                                    <label class="form-check-label"
+                                           for="conventionSignee">
+                                        Convention de stage signée
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+
+                        Annuler
+
+                    </button>
+
+                    <button type="button"
+                            class="student-primary-btn"
+                            disabled>
+
+                        <i data-lucide="save"></i>
+                        Enregistrer
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

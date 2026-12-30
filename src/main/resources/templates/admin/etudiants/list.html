@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Gestion des étudiants',
+          'etudiants',
+          ~{::section})}">
+
+<body>
+
+<section id="etudiantsPage">
+
+    <!-- PAGE HEADER -->
+
+    <div class="students-heading">
+
+        <div>
+            <span class="students-eyebrow">
+                ESPACE ADMINISTRATION
+            </span>
+
+            <h2>Gestion des étudiants</h2>
+
+            <p>Gérez les étudiants et suivez leurs stages.</p>
+        </div>
+
+        <button class="student-primary-btn"
+                type="button" disabled>
+
+            <i data-lucide="user-plus"></i>
+            Ajouter un étudiant
+
+        </button>
+
+    </div>
+
+    <!-- DEMO NOTICE -->
+
+    <div class="students-demo">
+        <i data-lucide="info"></i>
+        Mode démonstration — données fictives.
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon purple">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+
+                <span>Total étudiants</span>
+                <strong th:text="${totalEtudiants}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon green">
+                    <i data-lucide="briefcase-business"></i>
+                </div>
+
+                <span>En stage</span>
+                <strong th:text="${enStage}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon orange">
+                    <i data-lucide="search"></i>
+                </div>
+
+                <span>En recherche</span>
+                <strong th:text="${enRecherche}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon blue">
+                    <i data-lucide="circle-check"></i>
+                </div>
+
+                <span>Stage terminé</span>
+                <strong th:text="${stageTermine}">0</strong>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- STUDENTS TABLE -->
+
+    <div class="students-panel">
+
+        <div class="students-panel-header">
+            <h5>Liste des étudiants</h5>
+            <p>Consultez les informations académiques.</p>
+        </div>
+
+        <!-- SEARCH AND FILTERS -->
+
+        <form method="get"
+              th:action="@{/admin/etudiants}"
+              class="students-filters">
+
+            <div class="student-search">
+
+                <i data-lucide="search"></i>
+
+                <input type="search"
+                       name="keyword"
+                       th:value="${keyword}"
+                       placeholder="Nom, prénom ou email..."
+                       aria-label="Rechercher un étudiant">
+
+            </div>
+
+            <select name="specialite"
+                    aria-label="Spécialité">
+
+                <option value="">Toutes les spécialités</option>
+
+                <option th:each="s : ${specialites}"
+                        th:value="${s}"
+                        th:text="${s}"
+                        th:selected="${s == specialite}">
+                </option>
+
+            </select>
+
+            <select name="niveau"
+                    aria-label="Niveau">
+
+                <option value="">Tous les niveaux</option>
+
+                <option th:each="n : ${niveaux}"
+                        th:value="${n}"
+                        th:text="${n}"
+                        th:selected="${n == niveau}">
+                </option>
+
+            </select>
+
+            <select name="statut"
+                    aria-label="Statut">
+
+                <option value="">Tous les statuts</option>
+
+                <option th:each="s : ${statuts}"
+                        th:value="${s}"
+                        th:text="${s}"
+                        th:selected="${s == statut}">
+                </option>
+
+            </select>
+
+            <button type="submit"
+                    class="student-primary-btn">
+
+                <i data-lucide="list-filter"></i>
+                Filtrer
+
+            </button>
+
+            <a th:href="@{/admin/etudiants}"
+               class="student-reset"
+               title="Réinitialiser les filtres"
+               aria-label="Réinitialiser les filtres">
+
+                <i data-lucide="rotate-ccw"></i>
+
+            </a>
+
+        </form>
+
+        <!-- TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="students-table">
+
+                <thead>
+                    <tr>
+                        <th>Étudiant</th>
+                        <th>Spécialité</th>
+                        <th>Niveau</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="e : ${etudiants}">
+
+                        <td>
+                            <div class="student-identity">
+
+                                <div class="student-avatar"
+                                     th:text="${e.initiales()}">
+                                    AB
+                                </div>
+
+                                <div>
+                                    <strong th:text="${e.prenom()
+                                            + ' ' + e.nom()}">
+                                    </strong>
+
+                                    <small th:text="${e.email()}">
+                                    </small>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td th:text="${e.specialite()}"></td>
+
+                        <td th:text="${e.niveau()}"></td>
+
+                        <td>
+                            <span class="student-status"
+                                  th:classappend="${e.statut() == 'En stage'
+                                      ? 'status-green'
+                                      : (e.statut() == 'En recherche'
+                                      ? 'status-orange'
+                                      : 'status-blue')}"
+                                  th:text="${e.statut()}">
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="student-actions">
+
+                                <button type="button"
+                                        title="Consulter"
+                                        aria-label="Consulter"
+                                        disabled>
+                                    <i data-lucide="eye"></i>
+                                </button>
+
+                                <button type="button"
+                                        title="Modifier"
+                                        aria-label="Modifier"
+                                        disabled>
+                                    <i data-lucide="pencil"></i>
+                                </button>
+
+                                <button type="button"
+                                        class="delete-action"
+                                        title="Supprimer"
+                                        aria-label="Supprimer"
+                                        disabled>
+                                    <i data-lucide="trash-2"></i>
+                                </button>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    <!-- EMPTY STATE -->
+
+                    <tr th:if="${#lists.isEmpty(etudiants)}">
+
+                        <td colspan="5">
+
+                            <div class="students-empty">
+                                <i data-lucide="search-x"></i>
+                                <h5>Aucun étudiant trouvé</h5>
+                                <p>Essayez de modifier vos filtres.</p>
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGINATION -->
+
+        <div class="students-pagination">
+
+            <span th:text="|Affichage de ${debut} à ${fin}
+                sur ${totalElements} étudiants|">
+            </span>
+
+            <div class="student-page-links"
+                 th:if="${totalPages > 0}">
+
+                <a th:if="${currentPage > 0}"
+                   th:href="@{/admin/etudiants(
+                       page=${currentPage - 1},
+                       keyword=${keyword},
+                       specialite=${specialite},
+                       niveau=${niveau},
+                       statut=${statut})}"
+                   aria-label="Page précédente">
+
+                    <i data-lucide="chevron-left"></i>
+
+                </a>
+
+                <a th:each="p : ${#numbers.sequence(0, totalPages - 1)}"
+                   th:href="@{/admin/etudiants(
+                       page=${p},
+                       keyword=${keyword},
+                       specialite=${specialite},
+                       niveau=${niveau},
+                       statut=${statut})}"
+                   th:classappend="${p == currentPage ? 'active' : ''}"
+                   th:text="${p + 1}">
+                </a>
+
+                <a th:if="${currentPage + 1 < totalPages}"
+                   th:href="@{/admin/etudiants(
+                       page=${currentPage + 1},
+                       keyword=${keyword},
+                       specialite=${specialite},
+                       niveau=${niveau},
+                       statut=${statut})}"
+                   aria-label="Page suivante">
+
+                    <i data-lucide="chevron-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
