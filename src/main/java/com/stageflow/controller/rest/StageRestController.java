@@ -24,4 +24,24 @@ public class StageRestController {
     public StageDTO lireStage(Authentication auth, @PathVariable("id") Long id) {
         return access.require().lireStage(RestActor.from(auth), id);
     }
+
+    @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    @ResponseStatus(HttpStatus.CREATED)
+    public StageDTO creerStage(Authentication auth, @Valid @RequestBody StageRequest request) {
+        return access.require().creerStage(RestActor.from(auth), request);
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public StageDTO modifierStage(Authentication auth, @PathVariable("id") Long id, @Valid @RequestBody StageRequest request) {
+        return access.require().modifierStage(RestActor.from(auth), id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimerStage(Authentication auth, @PathVariable("id") Long id) {
+        access.require().supprimerStage(RestActor.from(auth), id);
+    }
 }

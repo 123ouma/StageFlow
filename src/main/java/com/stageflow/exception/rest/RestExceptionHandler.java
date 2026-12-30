@@ -60,6 +60,26 @@ public class RestExceptionHandler {
         return construire(HttpStatus.CONFLICT, ex.getMessage(), request);
     }
 
+    // Exceptions levées par les services métier
+
+    @ExceptionHandler(com.stageflow.exception.ResourceNotFoundException.class)
+    public ResponseEntity<ApiErrorDTO> gererMetierNonTrouve(com.stageflow.exception.ResourceNotFoundException ex,
+                                                            HttpServletRequest request) {
+        return construire(HttpStatus.NOT_FOUND, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(com.stageflow.exception.BusinessException.class)
+    public ResponseEntity<ApiErrorDTO> gererRegleMetier(com.stageflow.exception.BusinessException ex,
+                                                        HttpServletRequest request) {
+        return construire(HttpStatus.CONFLICT, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(com.stageflow.exception.ForbiddenOperationException.class)
+    public ResponseEntity<ApiErrorDTO> gererOperationInterdite(com.stageflow.exception.ForbiddenOperationException ex,
+                                                               HttpServletRequest request) {
+        return construire(HttpStatus.FORBIDDEN, ex.getMessage(), request);
+    }
+
     @ExceptionHandler(BusinessUnavailableException.class)
     public ResponseEntity<ApiErrorDTO> gererIndisponible(BusinessUnavailableException ex,
                                                        HttpServletRequest request) {

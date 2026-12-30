@@ -65,19 +65,4 @@ public class SsrSecurityConfig {
 
         return http.build();
     }
-
-    // Protection temporaire des API en attendant Islem.
-    @Bean
-    @Order(1)
-    public SecurityFilterChain temporaryApiFilterChain(
-            HttpSecurity http) throws Exception {
-
-        http
-            .securityMatcher("/api", "/api/**")
-            .authorizeHttpRequests(auth -> auth
-                .anyRequest().denyAll()
-            );
-
-        return http.build();
-    }
 }

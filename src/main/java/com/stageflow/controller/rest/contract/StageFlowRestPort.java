@@ -1,10 +1,9 @@
 package com.stageflow.controller.rest.contract;
 import com.stageflow.dto.*;
 import java.util.List;
-/** API d'adaptation provisoire. Marwen ne doit pas implémenter cette interface
- * dans ses services sans concertation. L'adaptateur doit vérifier la propriété
- * et l'affectation à chaque lecture/écriture, à partir du RestActor authentifié.
- * Aucun compte, repository ou service métier fictif n'est fourni. */
+/** Contrat entre les contrôleurs REST et les services métier, implémenté par
+ * StageFlowRestAdapter. L'adaptateur doit vérifier la propriété
+ * et l'affectation à chaque lecture/écriture, à partir du RestActor authentifié. */
 public interface StageFlowRestPort {
     List<EtudiantDTO> listerEtudiants(RestActor actor);
     EtudiantDTO lireEtudiant(RestActor actor, Long id);
@@ -23,6 +22,9 @@ public interface StageFlowRestPort {
     void supprimerEntreprise(RestActor actor, Long id);
     List<StageDTO> listerStages(RestActor actor);
     StageDTO lireStage(RestActor actor, Long id);
+    StageDTO creerStage(RestActor actor, StageRequest request);
+    StageDTO modifierStage(RestActor actor, Long id, StageRequest request);
+    void supprimerStage(RestActor actor, Long id);
     void affecterEnseignant(RestActor actor, AffectationRequest request);
     List<ReunionDTO> listerReunions(RestActor actor);
     ReunionDTO lireReunion(RestActor actor, Long id);
