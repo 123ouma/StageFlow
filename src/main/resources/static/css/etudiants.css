@@ -975,6 +975,168 @@
     }
 }
 
+/* ======================================
+   STAGES CRUD
+====================================== */
+
+#stagesPage .student-primary-btn {
+    text-decoration: none;
+}
+
+#stagesPage .student-form-body {
+    padding: 26px;
+}
+
+#stagesPage .student-form-panel h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#stagesPage .student-form-panel h5 svg {
+    color: var(--primary);
+    width: 20px;
+    height: 20px;
+}
+
+#stagesPage .student-form-panel .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 9px;
+}
+
+#stagesPage .student-form-panel input:not([type="hidden"]),
+#stagesPage .student-form-panel select,
+#stagesPage .student-form-panel textarea {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--text);
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+#stagesPage .student-form-panel textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#stagesPage .student-form-panel input:focus,
+#stagesPage .student-form-panel select:focus,
+#stagesPage .student-form-panel textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(118, 84, 216, .12);
+}
+
+#stagesPage .student-form-panel select:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+#stagesPage .student-form-panel small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+#stagesPage .student-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+}
+
+#stagesPage .student-action-link {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--primary);
+    background: var(--surface);
+    text-decoration: none;
+}
+
+#stagesPage .student-action-link:hover {
+    background: var(--primary-light);
+}
+
+#stagesPage .student-action-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+#stagesPage .student-stat-icon.red {
+    color: #dc2626;
+    background: rgba(220, 38, 38, .1);
+}
+
+#stagesPage .status-red {
+    background: rgba(220, 38, 38, .1);
+    color: #dc2626;
+}
+
+#stagesPage .stage-period {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+#stagesPage .stage-period small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#stagesPage .stage-detail-banner {
+    padding: 20px;
+    background: var(--primary-light);
+    border-radius: 12px;
+}
+
+#stagesPage .stage-detail-banner h5 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+#stagesPage .stage-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+#stagesPage .students-table {
+    min-width: 1100px;
+}
+
+#stagesPage .student-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+#stagesPage .student-actions button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+
+    #stagesPage .student-form-body {
+        padding: 18px;
+    }
+
+    #stagesPage .student-form-actions {
+        flex-wrap: wrap;
+    }
+}
+
 
 
 

@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Formulaire stage',
+          'stages',
+          ~{::section})}">
+
+<body>
+
+<section id="stagesPage">
+
+    <div class="students-heading">
+
+        <div>
+
+            <span class="students-eyebrow">
+                ESPACE ADMINISTRATION
+            </span>
+
+            <h2 th:text="${edition
+                ? 'Modifier un stage'
+                : 'Ajouter un stage'}">
+            </h2>
+
+            <p>Renseignez les informations du stage.</p>
+
+        </div>
+
+        <a th:href="@{/admin/stages}"
+           class="btn btn-outline-secondary">
+
+            <i data-lucide="arrow-left"></i>
+            Retour
+
+        </a>
+
+    </div>
+
+    <form method="post"
+          th:object="${form}"
+          th:action="${edition}
+            ? @{/admin/stages/{id}/modifier(id=${stageId})}
+            : @{/admin/stages/ajouter}">
+
+        <!-- ERREURS -->
+
+        <div class="alert alert-danger"
+             th:if="${#fields.hasGlobalErrors()}">
+
+            <div th:each="err : ${#fields.globalErrors()}"
+                 th:text="${err}">
+            </div>
+
+        </div>
+
+        <!-- INFORMATIONS -->
+
+        <div class="students-panel student-form-panel mb-4">
+
+            <div class="students-panel-header">
+
+                <h5>
+                    <i data-lucide="briefcase"></i>
+                    Informations du stage
+                </h5>
+
+                <p>Intitulé, objectifs et missions du stage.</p>
+
+            </div>
+
+            <div class="student-form-body">
+
+                <div class="row g-4">
+
+                    <div class="col-12">
+
+                        <label for="sujet"
+                               class="form-label">
+
+                            Sujet du stage *
+
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{sujet}"
+                               maxlength="255"
+                               placeholder="Ex : Développement d'un assistant IA"
+                               required>
+
+                        <small class="text-danger"
+                               th:errors="*{sujet}">
+                        </small>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label for="description"
+                               class="form-label">
+
+                            Description
+
+                        </label>
+
+                        <textarea class="form-control"
+                                  th:field="*{description}"
+                                  maxlength="2000"
+                                  rows="5"
+                                  placeholder="Objectifs et missions du stage...">
+                        </textarea>
+
+                        <small class="text-muted">
+                            Maximum 2000 caractères.
+                        </small>
+
+                        <small class="text-danger"
+                               th:errors="*{description}">
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ETUDIANT ET ENTREPRISE -->
+
+        <div class="students-panel student-form-panel mb-4">
+
+            <div class="students-panel-header">
+
+                <h5>
+                    <i data-lucide="users"></i>
+                    Étudiant et entreprise
+                </h5>
+
+                <p>Sélectionnez le stagiaire et son entreprise d'accueil.</p>
+
+            </div>
+
+            <div class="student-form-body">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <label for="etudiantId"
+                               class="form-label">
+
+                            Étudiant *
+
+                        </label>
+
+                        <select class="form-select"
+                                th:field="*{etudiantId}"
+                                th:disabled="${edition}"
+                                required>
+
+                            <option value="">
+                                Sélectionner un étudiant
+                            </option>
+
+                            <option th:each="e : ${etudiants}"
+                                    th:value="${e.id}"
+                                    th:text="|${e.prenom} ${e.nom} - ${e.matricule}|">
+                            </option>
+
+                        </select>
+
+                        <input th:if="${edition}"
+                               type="hidden"
+                               name="etudiantId"
+                               th:value="*{etudiantId}">
+
+                        <small th:if="${edition}"
+                               class="text-muted">
+
+                            L'étudiant ne peut pas être changé
+                            après la création du stage.
+
+                        </small>
+
+                        <small class="text-danger"
+                               th:errors="*{etudiantId}">
+                        </small>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label for="entrepriseId"
+                               class="form-label">
+
+                            Entreprise *
+
+                        </label>
+
+                        <select class="form-select"
+                                th:field="*{entrepriseId}"
+                                required>
+
+                            <option value="">
+                                Sélectionner une entreprise
+                            </option>
+
+                            <option th:each="e : ${entreprises}"
+                                    th:value="${e.id}"
+                                    th:text="${e.nom}">
+                            </option>
+
+                        </select>
+
+                        <small class="text-danger"
+                               th:errors="*{entrepriseId}">
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div th:if="${#lists.isEmpty(etudiants)
+                    || #lists.isEmpty(entreprises)}"
+                     class="alert alert-warning mt-3">
+
+                    Vous devez disposer d'au moins un étudiant
+                    et une entreprise avant de créer un stage.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PERIODE -->
+
+        <div class="students-panel student-form-panel mb-4">
+
+            <div class="students-panel-header">
+
+                <h5>
+                    <i data-lucide="calendar-days"></i>
+                    Période du stage
+                </h5>
+
+                <p>Définissez les dates de début et de fin.</p>
+
+            </div>
+
+            <div class="student-form-body">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <label for="dateDebut"
+                               class="form-label">
+
+                            Date de début *
+
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               th:field="*{dateDebut}"
+                               required>
+
+                        <small class="text-danger"
+                               th:errors="*{dateDebut}">
+                        </small>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label for="dateFin"
+                               class="form-label">
+
+                            Date de fin *
+
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               th:field="*{dateFin}"
+                               required>
+
+                        <small class="text-danger"
+                               th:errors="*{dateFin}">
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- INFORMATION -->
+
+        <div th:if="${!edition}"
+             class="alert alert-info d-flex align-items-center gap-2">
+
+            <i data-lucide="info"></i>
+
+            <span>
+                Le stage sera créé avec le statut Planifié.
+                L'encadrant sera attribué depuis le module
+                Gestion des affectations.
+            </span>
+
+        </div>
+
+        <!-- ACTIONS -->
+
+        <div class="student-form-actions">
+
+            <a th:href="@{/admin/stages}"
+               class="btn btn-outline-secondary">
+
+                Annuler
+
+            </a>
+
+            <button type="submit"
+                    class="student-primary-btn"
+                    th:disabled="${#lists.isEmpty(etudiants)
+                        || #lists.isEmpty(entreprises)}">
+
+                <i data-lucide="save"></i>
+
+                <span th:text="${edition
+                    ? 'Enregistrer les modifications'
+                    : 'Créer le stage'}">
+                </span>
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+</body>
+</html>
