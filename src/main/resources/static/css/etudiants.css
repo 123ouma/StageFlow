@@ -864,5 +864,117 @@
     box-shadow: 0 0 0 3px rgba(118, 84, 216, .12);
 }
 
+/* ======================================
+   ENTREPRISE CRUD
+====================================== */
+
+#entreprisesPage .student-primary-btn {
+    text-decoration: none;
+}
+
+#entreprisesPage .student-form-body {
+    padding: 26px;
+}
+
+#entreprisesPage .student-form-panel h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#entreprisesPage .student-form-panel h5 svg {
+    color: var(--primary);
+    width: 20px;
+    height: 20px;
+}
+
+#entreprisesPage .student-form-panel .form-label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+#entreprisesPage .student-form-panel input {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+#entreprisesPage .student-form-panel input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(118, 84, 216, .12);
+}
+
+#entreprisesPage .student-form-panel small.text-danger {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+#entreprisesPage .student-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+}
+
+#entreprisesPage .student-action-link {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--primary);
+    background: var(--surface);
+    text-decoration: none;
+}
+
+#entreprisesPage .student-action-link:hover {
+    background: var(--primary-light);
+}
+
+#entreprisesPage .student-action-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+#entreprisesPage .entreprise-contact {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#entreprisesPage .entreprise-contact svg {
+    width: 16px;
+    height: 16px;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+#entreprisesPage .students-table {
+    min-width: 850px;
+}
+
+@media (max-width: 576px) {
+
+    #entreprisesPage .student-form-body {
+        padding: 18px;
+    }
+
+    #entreprisesPage .student-form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+
 
 
