@@ -11,8 +11,6 @@
 
 <section id="etudiantsPage">
 
-    <!-- PAGE HEADER -->
-
     <div class="students-heading">
 
         <div>
@@ -22,31 +20,54 @@
 
             <h2>Gestion des étudiants</h2>
 
-            <p>Gérez les étudiants et suivez leurs stages.</p>
+            <p>Gérez les comptes et les informations
+               académiques des étudiants.</p>
         </div>
 
-        <button class="student-primary-btn"
-                type="button" disabled>
+        <a th:href="@{/admin/etudiants/nouveau}"
+           class="student-primary-btn">
 
             <i data-lucide="user-plus"></i>
             Ajouter un étudiant
 
+        </a>
+
+    </div>
+
+    <!-- MESSAGES -->
+
+    <div th:if="${success}"
+         class="alert alert-success alert-dismissible fade show">
+
+        <span th:text="${success}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fermer">
         </button>
 
     </div>
 
-    <!-- DEMO NOTICE -->
+    <div th:if="${error}"
+         class="alert alert-danger alert-dismissible fade show">
 
-    <div class="students-demo">
-        <i data-lucide="info"></i>
-        Mode démonstration — données fictives.
+        <span th:text="${error}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fermer">
+        </button>
+
     </div>
 
-    <!-- STATISTICS -->
+    <!-- STATISTIQUES -->
 
     <div class="row g-3 mb-4">
 
-        <div class="col-12 col-sm-6 col-xl-3">
+        <div class="col-12 col-md-4">
+
             <div class="student-stat">
 
                 <div class="student-stat-icon purple">
@@ -54,62 +75,58 @@
                 </div>
 
                 <span>Total étudiants</span>
+
                 <strong th:text="${totalEtudiants}">0</strong>
 
             </div>
+
         </div>
 
-        <div class="col-12 col-sm-6 col-xl-3">
+        <div class="col-12 col-md-4">
+
             <div class="student-stat">
 
                 <div class="student-stat-icon green">
-                    <i data-lucide="briefcase-business"></i>
+                    <i data-lucide="book-open"></i>
                 </div>
 
-                <span>En stage</span>
-                <strong th:text="${enStage}">0</strong>
+                <span>Filières</span>
+
+                <strong th:text="${totalFilieres}">0</strong>
 
             </div>
+
         </div>
 
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="student-stat">
+        <div class="col-12 col-md-4">
 
-                <div class="student-stat-icon orange">
-                    <i data-lucide="search"></i>
-                </div>
-
-                <span>En recherche</span>
-                <strong th:text="${enRecherche}">0</strong>
-
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
             <div class="student-stat">
 
                 <div class="student-stat-icon blue">
-                    <i data-lucide="circle-check"></i>
+                    <i data-lucide="layers"></i>
                 </div>
 
-                <span>Stage terminé</span>
-                <strong th:text="${stageTermine}">0</strong>
+                <span>Niveaux académiques</span>
+
+                <strong th:text="${totalNiveaux}">0</strong>
 
             </div>
+
         </div>
 
     </div>
 
-    <!-- STUDENTS TABLE -->
-
     <div class="students-panel">
 
         <div class="students-panel-header">
+
             <h5>Liste des étudiants</h5>
-            <p>Consultez les informations académiques.</p>
+
+            <p>Consultez et gérez les étudiants inscrits.</p>
+
         </div>
 
-        <!-- SEARCH AND FILTERS -->
+        <!-- RECHERCHE -->
 
         <form method="get"
               th:action="@{/admin/etudiants}"
@@ -122,20 +139,21 @@
                 <input type="search"
                        name="keyword"
                        th:value="${keyword}"
-                       placeholder="Nom, prénom ou email..."
-                       aria-label="Rechercher un étudiant">
+                       placeholder="Nom, email, matricule...">
 
             </div>
 
-            <select name="specialite"
-                    aria-label="Spécialité">
+            <select name="filiere"
+                    aria-label="Filière">
 
-                <option value="">Toutes les spécialités</option>
+                <option value="">
+                    Toutes les filières
+                </option>
 
-                <option th:each="s : ${specialites}"
-                        th:value="${s}"
-                        th:text="${s}"
-                        th:selected="${s == specialite}">
+                <option th:each="f : ${filieres}"
+                        th:value="${f}"
+                        th:text="${f}"
+                        th:selected="${f == filiere}">
                 </option>
 
             </select>
@@ -143,25 +161,14 @@
             <select name="niveau"
                     aria-label="Niveau">
 
-                <option value="">Tous les niveaux</option>
+                <option value="">
+                    Tous les niveaux
+                </option>
 
                 <option th:each="n : ${niveaux}"
                         th:value="${n}"
                         th:text="${n}"
                         th:selected="${n == niveau}">
-                </option>
-
-            </select>
-
-            <select name="statut"
-                    aria-label="Statut">
-
-                <option value="">Tous les statuts</option>
-
-                <option th:each="s : ${statuts}"
-                        th:value="${s}"
-                        th:text="${s}"
-                        th:selected="${s == statut}">
                 </option>
 
             </select>
@@ -176,8 +183,7 @@
 
             <a th:href="@{/admin/etudiants}"
                class="student-reset"
-               title="Réinitialiser les filtres"
-               aria-label="Réinitialiser les filtres">
+               title="Réinitialiser">
 
                 <i data-lucide="rotate-ccw"></i>
 
@@ -185,7 +191,7 @@
 
         </form>
 
-        <!-- TABLE -->
+        <!-- TABLEAU -->
 
         <div class="table-responsive">
 
@@ -194,9 +200,9 @@
                 <thead>
                     <tr>
                         <th>Étudiant</th>
-                        <th>Spécialité</th>
+                        <th>Matricule</th>
+                        <th>Filière</th>
                         <th>Niveau</th>
-                        <th>Statut</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -206,80 +212,99 @@
                     <tr th:each="e : ${etudiants}">
 
                         <td>
+
                             <div class="student-identity">
 
                                 <div class="student-avatar"
                                      th:text="${e.initiales()}">
-                                    AB
                                 </div>
 
                                 <div>
-                                    <strong th:text="${e.prenom()
-                                            + ' ' + e.nom()}">
+
+                                    <strong
+                                        th:text="|${e.prenom()} ${e.nom()}|">
                                     </strong>
 
                                     <small th:text="${e.email()}">
                                     </small>
+
                                 </div>
 
                             </div>
+
                         </td>
 
-                        <td th:text="${e.specialite()}"></td>
+                        <td th:text="${e.matricule()}"></td>
 
-                        <td th:text="${e.niveau()}"></td>
+                        <td th:text="${e.filiere()}"></td>
 
                         <td>
-                            <span class="student-status"
-                                  th:classappend="${e.statut() == 'En stage'
-                                      ? 'status-green'
-                                      : (e.statut() == 'En recherche'
-                                      ? 'status-orange'
-                                      : 'status-blue')}"
-                                  th:text="${e.statut()}">
+
+                            <span class="student-status status-blue"
+                                  th:text="${e.niveau()}">
                             </span>
+
                         </td>
 
                         <td>
+
                             <div class="student-actions">
+
+                                <!-- CONSULTER -->
 
                                 <button type="button"
                                         title="Consulter"
                                         aria-label="Consulter"
-                                        disabled>
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#details${e.id()}|">
+
                                     <i data-lucide="eye"></i>
+
                                 </button>
 
-                                <button type="button"
-                                        title="Modifier"
-                                        aria-label="Modifier"
-                                        disabled>
+                                <!-- MODIFIER -->
+
+                                <a class="student-action-link"
+                                   th:href="@{/admin/etudiants/{id}/modifier(id=${e.id()})}"
+                                   title="Modifier"
+                                   aria-label="Modifier">
+
                                     <i data-lucide="pencil"></i>
-                                </button>
+
+                                </a>
+
+                                <!-- SUPPRIMER -->
 
                                 <button type="button"
                                         class="delete-action"
                                         title="Supprimer"
                                         aria-label="Supprimer"
-                                        disabled>
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#delete${e.id()}|">
+
                                     <i data-lucide="trash-2"></i>
+
                                 </button>
 
                             </div>
+
                         </td>
 
                     </tr>
-
-                    <!-- EMPTY STATE -->
 
                     <tr th:if="${#lists.isEmpty(etudiants)}">
 
                         <td colspan="5">
 
                             <div class="students-empty">
-                                <i data-lucide="search-x"></i>
+
+                                <i data-lucide="users"></i>
+
                                 <h5>Aucun étudiant trouvé</h5>
-                                <p>Essayez de modifier vos filtres.</p>
+
+                                <p>Ajoutez un étudiant ou
+                                   modifiez vos filtres.</p>
+
                             </div>
 
                         </td>
@@ -307,10 +332,8 @@
                    th:href="@{/admin/etudiants(
                        page=${currentPage - 1},
                        keyword=${keyword},
-                       specialite=${specialite},
-                       niveau=${niveau},
-                       statut=${statut})}"
-                   aria-label="Page précédente">
+                       filiere=${filiere},
+                       niveau=${niveau})}">
 
                     <i data-lucide="chevron-left"></i>
 
@@ -320,9 +343,8 @@
                    th:href="@{/admin/etudiants(
                        page=${p},
                        keyword=${keyword},
-                       specialite=${specialite},
-                       niveau=${niveau},
-                       statut=${statut})}"
+                       filiere=${filiere},
+                       niveau=${niveau})}"
                    th:classappend="${p == currentPage ? 'active' : ''}"
                    th:text="${p + 1}">
                 </a>
@@ -331,14 +353,165 @@
                    th:href="@{/admin/etudiants(
                        page=${currentPage + 1},
                        keyword=${keyword},
-                       specialite=${specialite},
-                       niveau=${niveau},
-                       statut=${statut})}"
-                   aria-label="Page suivante">
+                       filiere=${filiere},
+                       niveau=${niveau})}">
 
                     <i data-lucide="chevron-right"></i>
 
                 </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODALS -->
+
+    <div th:each="e : ${etudiants}">
+
+        <!-- DETAILS -->
+
+        <div class="modal fade"
+             th:id="|details${e.id()}|"
+             tabindex="-1">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">
+                            Informations de l'étudiant
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="student-identity mb-4">
+
+                            <div class="student-avatar"
+                                 th:text="${e.initiales()}">
+                            </div>
+
+                            <div>
+
+                                <strong
+                                    th:text="|${e.prenom()} ${e.nom()}|">
+                                </strong>
+
+                                <small th:text="${e.email()}"></small>
+
+                            </div>
+
+                        </div>
+
+                        <dl class="row">
+
+                            <dt class="col-5">Matricule</dt>
+                            <dd class="col-7"
+                                th:text="${e.matricule()}"></dd>
+
+                            <dt class="col-5">Filière</dt>
+                            <dd class="col-7"
+                                th:text="${e.filiere()}"></dd>
+
+                            <dt class="col-5">Niveau</dt>
+                            <dd class="col-7"
+                                th:text="${e.niveau()}"></dd>
+
+                        </dl>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+
+                            Fermer
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CONFIRMATION SUPPRESSION -->
+
+        <div class="modal fade"
+             th:id="|delete${e.id()}|"
+             tabindex="-1">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title text-danger">
+                            Supprimer un étudiant
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <p>
+                            Voulez-vous vraiment supprimer
+                            <strong
+                                th:text="|${e.prenom()} ${e.nom()}|">
+                            </strong> ?
+                        </p>
+
+                        <p class="text-danger">
+                            Cette action est irréversible.
+                        </p>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+
+                            Annuler
+
+                        </button>
+
+                        <form method="post"
+                              th:action="@{/admin/etudiants/{id}/supprimer(id=${e.id()})}">
+
+                            <button type="submit"
+                                    class="btn btn-danger">
+
+                                Supprimer
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
 
             </div>
 
