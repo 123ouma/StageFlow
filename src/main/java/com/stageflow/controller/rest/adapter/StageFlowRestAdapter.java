@@ -222,6 +222,10 @@ public class StageFlowRestAdapter implements StageFlowRestPort {
     public void affecterEnseignant(
             RestActor actor, AffectationRequest r) {
 
+        if (r.stageId() != null) {
+            stages.affecterEncadrant(r.stageId(), r.enseignantId());
+            return;
+        }
         List<Stage> actifs = stages.findByEtudiant(r.etudiantId())
                 .stream()
                 .filter(s -> s.getStatut() == StatutStage.PLANIFIE
@@ -331,6 +335,21 @@ public class StageFlowRestAdapter implements StageFlowRestPort {
     public ProgressionDTO validerProgression(
             RestActor actor, Long id) {
         return versDto(progressions.valider(id));
+    }
+
+    @Override
+    public ProgressionDTO modifierProgression(RestActor actor, Long id, ProgressionRequest r) {
+        verifierMemeStage(progressions.findById(id).getStage(), r.stageId());
+        Progression p = new Progression();
+        p.setTitre(r.titre());
+        p.setDescription(r.description());
+        p.setPourcentage(r.pourcentage());
+        return versDto(progressions.modifier(id, p));
+    }
+
+    @Override
+    public ProgressionDTO demanderCorrection(RestActor actor, Long id) {
+        return versDto(progressions.demanderCorrection(id));
     }
 
     // Livrables
@@ -524,7 +543,7 @@ public class StageFlowRestAdapter implements StageFlowRestPort {
         return new ProgressionDTO(p.getId(), p.getStage().getId(),
                 p.getTitre(), p.getPourcentage(), p.getDescription(),
                 p.getStatut() == StatutProgression.VALIDEE,
-                p.getDateDeclaration());
+                p.getDateDeclaration(), p.getStatut().name());
     }
 
     private LivrableDTO versDto(Livrable l) {

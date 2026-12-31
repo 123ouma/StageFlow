@@ -38,6 +38,8 @@ public interface StageFlowRestPort {
     ProgressionDTO lireProgression(RestActor actor, Long id);
     ProgressionDTO creerProgression(RestActor actor, ProgressionRequest request);
     ProgressionDTO validerProgression(RestActor actor, Long id);
+    ProgressionDTO modifierProgression(RestActor actor, Long id, ProgressionRequest request);
+    ProgressionDTO demanderCorrection(RestActor actor, Long id);
     List<LivrableDTO> listerLivrables(RestActor actor);
     LivrableDTO lireLivrable(RestActor actor, Long id);
     LivrableDTO creerLivrable(RestActor actor, LivrableRequest request);

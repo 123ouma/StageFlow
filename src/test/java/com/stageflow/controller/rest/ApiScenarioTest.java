@@ -117,8 +117,11 @@ class ApiScenarioTest {
                 .andExpect(jsonPath("$.statut").value("EN_COURS"));
         appeler(put("/api/stages/" + id), admin, stage(etu, ent, "PLANIFIE"))
                 .andExpect(status().isConflict());
-        appeler(post("/api/affectations"), admin, affectation)
+        appeler(post("/api/affectations"), admin, "{'stageId':" + id
+                + ",'enseignantId':" + ens + "}")
                 .andExpect(status().isNoContent());
+        appeler(post("/api/affectations"), admin, "{'enseignantId':" + ens + "}")
+                .andExpect(status().isBadRequest());
 
         String jEtu = connecter("etu-" + x + "@example.com");
         String jAutre = connecter("autre-" + x + "@example.com");
@@ -143,10 +146,25 @@ class ApiScenarioTest {
 
         int reu = creer("/api/reunions", jEns, "{'stageId':" + id
                 + ",'dateHeure':'2027-03-01T10:00','sujet':'Suivi'}");
+        appeler(get("/api/reunions/" + reu), jEtu, null)
+                .andExpect(status().isOk());
+        appeler(get("/api/reunions/" + reu), jAutre, null)
+                .andExpect(status().isForbidden());
+        appeler(delete("/api/reunions/" + reu), jEtu, null)
+                .andExpect(status().isForbidden());
         appeler(delete("/api/reunions/" + reu), jEns, null)
                 .andExpect(status().isNoContent());
         creer("/api/observations", jEns, "{'stageId':" + id
                 + ",'contenu':'Bien','recommandation':'Tester'}");
+        appeler(post("/api/progressions/" + prog + "/correction"), jEns, null)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.statut").value("A_CORRIGER"));
+        appeler(put("/api/progressions/" + prog), jEtu, "{'stageId':" + id
+                + ",'titre':'Backend corrigé','pourcentage':80,'description':'Corrigé'}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.statut").value("EN_ATTENTE"));
+        appeler(get("/api/etapes-progression/" + prog), jEtu, null)
+                .andExpect(status().isOk());
         appeler(post("/api/progressions/" + prog + "/validation"), jEns, null)
                 .andExpect(jsonPath("$.validee").value(true));
 
@@ -163,6 +181,20 @@ class ApiScenarioTest {
         appeler(get("/api/progressions/" + prog), jAutre, null)
                 .andExpect(status().isForbidden());
         appeler(post("/api/stages"), jEtu, stage(etu, ent, null))
+                .andExpect(status().isForbidden());
+
+        appeler(get("/api/dashboard"), jEtu, null)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.nombreStages").value(1));
+        appeler(get("/api/dashboard"), jAutre, null)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.nombreStages").value(0));
+        appeler(get("/api/dashboard"), jEns, null)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.nombreEtudiants").value(1));
+        appeler(get("/api/demandes-interruption"), jEtu, null)
+                .andExpect(status().isServiceUnavailable());
+        appeler(post("/api/demandes-interruption"), jEns, "{'stageId':" + id + ",'motif':'Test'}")
                 .andExpect(status().isForbidden());
 
         appeler(get("/api/statistiques"), admin, null)

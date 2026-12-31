@@ -14,13 +14,13 @@ public class ReunionRestController {
     public ReunionRestController(RestPortAccess access) { this.access = access; }
 
     @GetMapping
-    @PreAuthorize("hasRole('ENSEIGNANT')")
+    @PreAuthorize("hasAnyRole('ENSEIGNANT','ETUDIANT')")
     public List<ReunionDTO> listerReunions(Authentication auth) {
         return access.require().listerReunions(RestActor.from(auth));
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasRole('ENSEIGNANT')")
+    @PreAuthorize("hasAnyRole('ENSEIGNANT','ETUDIANT')")
     public ReunionDTO lireReunion(Authentication auth, @PathVariable("id") Long id) {
         return access.require().lireReunion(RestActor.from(auth), id);
     }

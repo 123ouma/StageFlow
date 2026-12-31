@@ -32,9 +32,25 @@ public class ProgressionRestController {
         return access.require().creerProgression(RestActor.from(auth), request);
     }
 
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ETUDIANT')")
+    public ProgressionDTO modifierProgression(Authentication auth, @PathVariable("id") Long id,
+                                             @Valid @RequestBody ProgressionRequest request) {
+        return access.require().modifierProgression(RestActor.from(auth), id, request);
+    }
+
+    @PostMapping("/{id}/correction")
+    @PreAuthorize("hasRole('ENSEIGNANT')")
+    public ProgressionDTO demanderCorrection(Authentication auth, @PathVariable("id") Long id) {
+        return access.require().demanderCorrection(RestActor.from(auth), id);
+    }
+
     @PostMapping("/{id}/validation")
     @PreAuthorize("hasRole('ENSEIGNANT')")
-    public ProgressionDTO validerProgression(Authentication auth, @PathVariable("id") Long id) {
-        return access.require().validerProgression(RestActor.from(auth), id);
+    public ProgressionDTO validerProgression(Authentication auth, @PathVariable("id") Long id,
+                                             @Valid @RequestBody(required=false) ValidationProgressionRequest request) {
+        var actor = RestActor.from(auth);
+        if (request != null && !request.validee()) return access.require().demanderCorrection(actor, id);
+        return access.require().validerProgression(actor, id);
     }
 }
