@@ -523,3 +523,113 @@
     }
 
 }
+
+/* ======================================
+   DYNAMIC ADMIN DASHBOARD
+====================================== */
+
+#adminDashboard .metric-link {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+#adminDashboard .metric-link .metric-card {
+    height: 100%;
+    transition: transform .2s ease,
+                box-shadow .2s ease;
+}
+
+#adminDashboard .metric-link:hover .metric-card {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(118, 84, 216, .12);
+}
+
+#adminDashboard a.quick-action {
+    width: 100%;
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#adminDashboard a.quick-action:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+#adminDashboard .assignment-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 100px;
+}
+
+#adminDashboard .assignment-summary small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#adminDashboard .assignment-summary h3 {
+    margin: 6px 0 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+#adminDashboard .assignment-summary a {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#adminDashboard .assignment-summary a svg {
+    width: 16px;
+    height: 16px;
+}
+
+#adminDashboard .dashboard-view-all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#adminDashboard .dashboard-view-all svg {
+    width: 16px;
+    height: 16px;
+}
+
+#adminDashboard .status-pill.completed {
+    background: rgba(16, 185, 129, .12);
+    color: #059669;
+}
+
+#adminDashboard .status-pill.cancelled {
+    background: rgba(239, 68, 68, .12);
+    color: #ef4444;
+}
+
+#adminDashboard .stageflow-table {
+    min-width: 700px;
+}
+
+@media (max-width: 576px) {
+
+    #adminDashboard .assignment-summary {
+        flex-wrap: wrap;
+    }
+
+    #adminDashboard .dashboard-view-all {
+        font-size: 11px;
+    }
+}
+
