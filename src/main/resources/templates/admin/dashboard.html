@@ -5,12 +5,25 @@
       th:replace="~{fragments/layout :: layout(
           'Vue d’ensemble',
           'dashboard',
-          ~{::section}
-      )}">
+          ~{::section})}">
 
 <body>
 
 <section id="adminDashboard">
+
+    <!-- DONNEES POUR CHART.JS -->
+
+    <div id="dashboardData"
+         hidden
+         th:attr="
+            data-months=${chartMonths},
+            data-debuts=${chartDebuts},
+            data-fins=${chartFins},
+            data-planifies=${planifies},
+            data-en-cours=${enCours},
+            data-termines=${termines},
+            data-annules=${annules}">
+    </div>
 
     <!-- WELCOME BANNER -->
 
@@ -42,6 +55,7 @@
         </div>
 
         <div class="welcome-art">
+
             <div class="orbit orbit-one"></div>
             <div class="orbit orbit-two"></div>
             <div class="orbit orbit-three"></div>
@@ -49,115 +63,199 @@
             <div class="floating-symbol">
                 <i data-lucide="graduation-cap"></i>
             </div>
+
         </div>
 
     </div>
 
-    <!-- DEMO NOTICE -->
-
-    <div class="demo-notice mb-4">
-        <i data-lucide="info"></i>
-        Mode démonstration — données fictives en attendant
-        l'intégration des services métier.
-    </div>
-
-    <!-- STATISTICS -->
+    <!-- STATISTIQUES -->
 
     <div class="row g-3 mb-4">
 
+        <!-- ETUDIANTS -->
+
         <div class="col-12 col-sm-6 col-xl-3">
 
-            <div class="metric-card">
+            <a th:href="@{/admin/etudiants}"
+               class="metric-link">
 
-                <div class="metric-top">
-                    <div class="metric-icon purple">
-                        <i data-lucide="graduation-cap"></i>
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <div class="metric-icon purple">
+                            <i data-lucide="graduation-cap"></i>
+                        </div>
+
+                        <i class="metric-arrow"
+                           data-lucide="arrow-up-right"></i>
+
                     </div>
-                    <i class="metric-arrow"
-                       data-lucide="arrow-up-right"></i>
+
+                    <p>Étudiants inscrits</p>
+
+                    <h2 th:text="${totalEtudiants}">0</h2>
+
+                    <div class="metric-bottom">
+                        <small>Étudiants enregistrés</small>
+                    </div>
+
                 </div>
 
-                <p>Étudiants inscrits</p>
-                <h2>128</h2>
+            </a>
 
-                <div class="metric-bottom">
-                    <span class="trend">
-                        <i data-lucide="trending-up"></i>
-                        +12 %
-                    </span>
-                    <small>ce semestre</small>
+        </div>
+
+        <!-- ENSEIGNANTS -->
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <a th:href="@{/admin/enseignants}"
+               class="metric-link">
+
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <div class="metric-icon blue">
+                            <i data-lucide="users"></i>
+                        </div>
+
+                        <i class="metric-arrow"
+                           data-lucide="arrow-up-right"></i>
+
+                    </div>
+
+                    <p>Enseignants</p>
+
+                    <h2 th:text="${totalEnseignants}">0</h2>
+
+                    <div class="metric-bottom">
+                        <small>Équipe pédagogique</small>
+                    </div>
+
                 </div>
+
+            </a>
+
+        </div>
+
+        <!-- ENTREPRISES -->
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <a th:href="@{/admin/entreprises}"
+               class="metric-link">
+
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <div class="metric-icon orange">
+                            <i data-lucide="building-2"></i>
+                        </div>
+
+                        <i class="metric-arrow"
+                           data-lucide="arrow-up-right"></i>
+
+                    </div>
+
+                    <p>Entreprises partenaires</p>
+
+                    <h2 th:text="${totalEntreprises}">0</h2>
+
+                    <div class="metric-bottom">
+                        <small>Entreprises enregistrées</small>
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        <!-- STAGES -->
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <a th:href="@{/admin/stages}"
+               class="metric-link">
+
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <div class="metric-icon green">
+                            <i data-lucide="briefcase-business"></i>
+                        </div>
+
+                        <i class="metric-arrow"
+                           data-lucide="arrow-up-right"></i>
+
+                    </div>
+
+                    <p>Stages actifs</p>
+
+                    <h2 th:text="${enCours}">0</h2>
+
+                    <div class="metric-bottom">
+
+                        <small th:text="|Sur ${totalStages} stages enregistrés|">
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ENCADREMENT -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+
+            <div class="surface-card assignment-summary">
+
+                <div class="metric-icon green">
+                    <i data-lucide="user-check"></i>
+                </div>
+
+                <div>
+                    <small>Stages avec encadreur</small>
+                    <h3 th:text="${affectes}">0</h3>
+                </div>
+
+                <a th:href="@{/admin/affectations(statut='Affectée')}">
+                    Consulter
+                    <i data-lucide="chevron-right"></i>
+                </a>
 
             </div>
 
         </div>
 
-        <div class="col-12 col-sm-6 col-xl-3">
+        <div class="col-md-6">
 
-            <div class="metric-card">
+            <div class="surface-card assignment-summary">
 
-                <div class="metric-top">
-                    <div class="metric-icon blue">
-                        <i data-lucide="users"></i>
-                    </div>
-                    <i class="metric-arrow"
-                       data-lucide="arrow-up-right"></i>
+                <div class="metric-icon orange">
+                    <i data-lucide="user-round-plus"></i>
                 </div>
 
-                <p>Enseignants</p>
-                <h2>24</h2>
-
-                <div class="metric-bottom">
-                    <small>Équipe pédagogique</small>
+                <div>
+                    <small>Stages sans encadreur</small>
+                    <h3 th:text="${nonAffectes}">0</h3>
                 </div>
 
-            </div>
-
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
-
-            <div class="metric-card">
-
-                <div class="metric-top">
-                    <div class="metric-icon orange">
-                        <i data-lucide="building-2"></i>
-                    </div>
-                    <i class="metric-arrow"
-                       data-lucide="arrow-up-right"></i>
-                </div>
-
-                <p>Entreprises partenaires</p>
-                <h2>36</h2>
-
-                <div class="metric-bottom">
-                    <span class="trend">+4</span>
-                    <small>nouveaux partenaires</small>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
-
-            <div class="metric-card">
-
-                <div class="metric-top">
-                    <div class="metric-icon green">
-                        <i data-lucide="briefcase-business"></i>
-                    </div>
-                    <i class="metric-arrow"
-                       data-lucide="arrow-up-right"></i>
-                </div>
-
-                <p>Stages actifs</p>
-                <h2>96</h2>
-
-                <div class="metric-bottom">
-                    <span class="trend">75 %</span>
-                    <small>des étudiants</small>
-                </div>
+                <a th:href="@{/admin/affectations(statut='Non affectée')}">
+                    Consulter
+                    <i data-lucide="chevron-right"></i>
+                </a>
 
             </div>
 
@@ -165,7 +263,7 @@
 
     </div>
 
-    <!-- CHARTS -->
+    <!-- GRAPHIQUES -->
 
     <div class="row g-4 mb-4">
 
@@ -176,15 +274,20 @@
                 <div class="section-heading">
 
                     <div>
+
                         <h5>Évolution des stages</h5>
-                        <p>Suivi des affectations mensuelles</p>
+
+                        <p>Répartition selon les dates de début et de fin prévues</p>
+
                     </div>
 
                     <select id="chartPeriod"
                             class="form-select chart-select"
                             aria-label="Période du graphique">
+
                         <option value="6">6 derniers mois</option>
                         <option value="3">3 derniers mois</option>
+
                     </select>
 
                 </div>
@@ -202,10 +305,12 @@
             <div class="surface-card h-100">
 
                 <div class="section-heading">
+
                     <div>
                         <h5>Statut des stages</h5>
                         <p>Répartition globale</p>
                     </div>
+
                 </div>
 
                 <div class="donut-container">
@@ -213,8 +318,11 @@
                     <canvas id="statusChart"></canvas>
 
                     <div class="donut-center">
-                        <strong>128</strong>
+
+                        <strong th:text="${totalStages}">0</strong>
+
                         <span>Total stages</span>
+
                     </div>
 
                 </div>
@@ -222,24 +330,47 @@
                 <div class="chart-legend">
 
                     <div>
+
                         <span class="legend-dot"
                               style="background:#7654d8"></span>
+
                         En cours
-                        <strong>96</strong>
+
+                        <strong th:text="${enCours}">0</strong>
+
                     </div>
 
                     <div>
+
                         <span class="legend-dot"
                               style="background:#10b981"></span>
+
                         Terminés
-                        <strong>24</strong>
+
+                        <strong th:text="${termines}">0</strong>
+
                     </div>
 
                     <div>
+
                         <span class="legend-dot"
                               style="background:#f59e0b"></span>
-                        En attente
-                        <strong>8</strong>
+
+                        Planifiés
+
+                        <strong th:text="${planifies}">0</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span class="legend-dot"
+                              style="background:#ef4444"></span>
+
+                        Annulés
+
+                        <strong th:text="${annules}">0</strong>
+
                     </div>
 
                 </div>
@@ -250,24 +381,25 @@
 
     </div>
 
-    <!-- QUICK ACTIONS -->
+    <!-- ACTIONS RAPIDES -->
 
     <div class="surface-card mb-4">
 
         <div class="section-heading">
+
             <div>
                 <h5>Actions rapides</h5>
                 <p>Accédez aux opérations essentielles</p>
             </div>
+
         </div>
 
         <div class="row g-3">
 
             <div class="col-12 col-md-4">
 
-                <button class="quick-action"
-                        type="button"
-                        disabled>
+                <a class="quick-action"
+                   th:href="@{/admin/etudiants/nouveau}">
 
                     <div class="metric-icon purple">
                         <i data-lucide="user-plus"></i>
@@ -275,20 +407,19 @@
 
                     <div>
                         <strong>Ajouter un étudiant</strong>
-                        <small>Bientôt disponible</small>
+                        <small>Nouvelle inscription</small>
                     </div>
 
                     <i data-lucide="chevron-right"></i>
 
-                </button>
+                </a>
 
             </div>
 
             <div class="col-12 col-md-4">
 
-                <button class="quick-action"
-                        type="button"
-                        disabled>
+                <a class="quick-action"
+                   th:href="@{/admin/affectations/nouveau}">
 
                     <div class="metric-icon blue">
                         <i data-lucide="clipboard-list"></i>
@@ -296,33 +427,32 @@
 
                     <div>
                         <strong>Affecter un stage</strong>
-                        <small>Bientôt disponible</small>
+                        <small>Attribuer un encadreur</small>
                     </div>
 
                     <i data-lucide="chevron-right"></i>
 
-                </button>
+                </a>
 
             </div>
 
             <div class="col-12 col-md-4">
 
-                <button class="quick-action"
-                        type="button"
-                        disabled>
+                <a class="quick-action"
+                   th:href="@{/admin/stages/nouveau}">
 
                     <div class="metric-icon orange">
-                        <i data-lucide="file-check"></i>
+                        <i data-lucide="briefcase"></i>
                     </div>
 
                     <div>
-                        <strong>Gérer les demandes</strong>
-                        <small>Bientôt disponible</small>
+                        <strong>Ajouter un stage</strong>
+                        <small>Créer un dossier de stage</small>
                     </div>
 
                     <i data-lucide="chevron-right"></i>
 
-                </button>
+                </a>
 
             </div>
 
@@ -330,17 +460,28 @@
 
     </div>
 
-    <!-- RECENT ASSIGNMENTS -->
+    <!-- STAGES RECENTS -->
 
     <div class="surface-card">
 
         <div class="section-heading">
+
             <div>
-                <h5>Dernières affectations</h5>
-                <p>Les activités les plus récentes</p>
+
+                <h5>Derniers stages enregistrés</h5>
+
+                <p>Les cinq derniers dossiers de stage</p>
+
             </div>
 
-            <span class="demo-tag">Démonstration</span>
+            <a th:href="@{/admin/stages}"
+               class="dashboard-view-all">
+
+                Voir tous les stages
+                <i data-lucide="arrow-right"></i>
+
+            </a>
+
         </div>
 
         <div class="table-responsive">
@@ -348,6 +489,7 @@
             <table class="table stageflow-table align-middle">
 
                 <thead>
+
                     <tr>
                         <th>Étudiant</th>
                         <th>Entreprise</th>
@@ -355,68 +497,72 @@
                         <th>Date de début</th>
                         <th>Statut</th>
                     </tr>
+
                 </thead>
 
                 <tbody>
 
-                    <tr>
+                    <tr th:each="s : ${recentStages}">
+
                         <td>
+
                             <div class="table-person">
-                                <div class="avatar">AB</div>
-                                <div>
-                                    <strong>Ahmed Ben Ali</strong>
-                                    <small>Génie informatique</small>
+
+                                <div class="avatar"
+                                     th:text="${s.initiales()}">
                                 </div>
+
+                                <div>
+
+                                    <strong th:text="${s.etudiant()}">
+                                    </strong>
+
+                                    <small th:text="${s.filiere()}">
+                                    </small>
+
+                                </div>
+
                             </div>
+
                         </td>
-                        <td>Tech Solutions</td>
-                        <td>M. Mansour</td>
-                        <td>01/12/2026</td>
+
+                        <td th:text="${s.entreprise()}"></td>
+
+                        <td th:text="${s.encadreur()}"></td>
+
+                        <td th:text="${s.dateDebut()}"></td>
+
                         <td>
-                            <span class="status-pill ongoing">
-                                En cours
+
+                            <span class="status-pill"
+                                  th:classappend="${s.statutClass()}"
+                                  th:text="${s.statut()}">
                             </span>
+
                         </td>
+
                     </tr>
 
-                    <tr>
-                        <td>
-                            <div class="table-person">
-                                <div class="avatar">MS</div>
-                                <div>
-                                    <strong>Mariem Salah</strong>
-                                    <small>Génie logiciel</small>
-                                </div>
-                            </div>
-                        </td>
-                        <td>Digital Lab</td>
-                        <td>Mme Trabelsi</td>
-                        <td>10/12/2026</td>
-                        <td>
-                            <span class="status-pill ongoing">
-                                En cours
-                            </span>
-                        </td>
-                    </tr>
+                    <tr th:if="${#lists.isEmpty(recentStages)}">
 
-                    <tr>
-                        <td>
-                            <div class="table-person">
-                                <div class="avatar">YM</div>
-                                <div>
-                                    <strong>Yassine Mohamed</strong>
-                                    <small>Data Science</small>
-                                </div>
-                            </div>
+                        <td colspan="5"
+                            class="text-center py-5">
+
+                            <i data-lucide="briefcase"></i>
+
+                            <p class="mt-3 text-muted">
+                                Aucun stage enregistré pour le moment.
+                            </p>
+
+                            <a th:href="@{/admin/stages/nouveau}"
+                               class="btn btn-outline-secondary">
+
+                                Créer un premier stage
+
+                            </a>
+
                         </td>
-                        <td>Smart Systems</td>
-                        <td>M. Kacem</td>
-                        <td>04/01/2027</td>
-                        <td>
-                            <span class="status-pill pending">
-                                En attente
-                            </span>
-                        </td>
+
                     </tr>
 
                 </tbody>

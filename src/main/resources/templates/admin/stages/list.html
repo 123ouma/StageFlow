@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Gestion des stages',
+          'stages',
+          ~{::section})}">
+
+<body>
+
+<section id="stagesPage">
+
+    <!-- HEADER -->
+
+    <div class="students-heading">
+
+        <div>
+            <span class="students-eyebrow">
+                ESPACE ADMINISTRATION
+            </span>
+
+            <h2>Gestion des stages</h2>
+
+            <p>Organisez et suivez les stages des étudiants.</p>
+        </div>
+
+        <a th:href="@{/admin/stages/nouveau}"
+           class="student-primary-btn">
+
+            <i data-lucide="plus"></i>
+            Ajouter un stage
+
+        </a>
+
+    </div>
+
+    <!-- MESSAGES -->
+
+    <div th:if="${success}"
+         class="alert alert-success alert-dismissible fade show">
+
+        <span th:text="${success}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fermer">
+        </button>
+
+    </div>
+
+    <div th:if="${error}"
+         class="alert alert-danger alert-dismissible fade show">
+
+        <span th:text="${error}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fermer">
+        </button>
+
+    </div>
+
+    <!-- STATISTIQUES -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl">
+            <div class="student-stat">
+                <div class="student-stat-icon purple">
+                    <i data-lucide="briefcase"></i>
+                </div>
+                <span>Total stages</span>
+                <strong th:text="${totalStages}">0</strong>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl">
+            <div class="student-stat">
+                <div class="student-stat-icon orange">
+                    <i data-lucide="calendar-clock"></i>
+                </div>
+                <span>Planifiés</span>
+                <strong th:text="${planifies}">0</strong>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl">
+            <div class="student-stat">
+                <div class="student-stat-icon green">
+                    <i data-lucide="activity"></i>
+                </div>
+                <span>En cours</span>
+                <strong th:text="${enCours}">0</strong>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl">
+            <div class="student-stat">
+                <div class="student-stat-icon blue">
+                    <i data-lucide="circle-check"></i>
+                </div>
+                <span>Terminés</span>
+                <strong th:text="${termines}">0</strong>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl">
+            <div class="student-stat">
+                <div class="student-stat-icon red">
+                    <i data-lucide="circle-x"></i>
+                </div>
+                <span>Annulés</span>
+                <strong th:text="${annules}">0</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LISTE -->
+
+    <div class="students-panel">
+
+        <div class="students-panel-header">
+
+            <h5>Liste des stages</h5>
+
+            <p>Consultez les sujets, les encadrements
+               et les périodes de stage.</p>
+
+        </div>
+
+        <!-- FILTRES -->
+
+        <form method="get"
+              th:action="@{/admin/stages}"
+              class="students-filters">
+
+            <div class="student-search">
+
+                <i data-lucide="search"></i>
+
+                <input type="search"
+                       name="keyword"
+                       th:value="${keyword}"
+                       placeholder="Sujet, étudiant, entreprise...">
+
+            </div>
+
+            <select name="statut"
+                    aria-label="Statut du stage">
+
+                <option value="">Tous les statuts</option>
+
+                <option value="PLANIFIE"
+                        th:selected="${statut == 'PLANIFIE'}">
+                    Planifié
+                </option>
+
+                <option value="EN_COURS"
+                        th:selected="${statut == 'EN_COURS'}">
+                    En cours
+                </option>
+
+                <option value="TERMINE"
+                        th:selected="${statut == 'TERMINE'}">
+                    Terminé
+                </option>
+
+                <option value="ANNULE"
+                        th:selected="${statut == 'ANNULE'}">
+                    Annulé
+                </option>
+
+            </select>
+
+            <button type="submit"
+                    class="student-primary-btn">
+
+                <i data-lucide="list-filter"></i>
+                Filtrer
+
+            </button>
+
+            <a th:href="@{/admin/stages}"
+               class="student-reset"
+               title="Réinitialiser">
+
+                <i data-lucide="rotate-ccw"></i>
+
+            </a>
+
+        </form>
+
+        <!-- TABLEAU -->
+
+        <div class="table-responsive">
+
+            <table class="students-table">
+
+                <thead>
+                    <tr>
+                        <th>Sujet du stage</th>
+                        <th>Étudiant</th>
+                        <th>Entreprise</th>
+                        <th>Encadreur</th>
+                        <th>Période</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="s : ${stages}">
+
+                        <td>
+                            <div class="student-identity">
+
+                                <div class="student-avatar">
+                                    <i data-lucide="briefcase"></i>
+                                </div>
+
+                                <div>
+                                    <strong th:text="${s.sujet()}">
+                                    </strong>
+
+                                    <small th:text="|Stage #${s.id()}|">
+                                    </small>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td th:text="${s.etudiant()}"></td>
+
+                        <td th:text="${s.entreprise()}"></td>
+
+                        <td>
+
+                            <span th:text="${s.encadreur()}"
+                                  th:classappend="${s.encadreur() == 'Non affecté'
+                                      ? 'text-warning' : ''}">
+                            </span>
+
+                        </td>
+
+                        <td>
+                            <div class="stage-period">
+
+                                <span th:text="${s.dateDebut()}">
+                                </span>
+
+                                <small th:text="|au ${s.dateFin()}|">
+                                </small>
+
+                            </div>
+                        </td>
+
+                        <td>
+
+                            <span class="student-status"
+                                  th:classappend="${s.statutClass()}"
+                                  th:text="${s.statutLabel()}">
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <div class="student-actions">
+
+                                <button type="button"
+                                        title="Consulter"
+                                        aria-label="Consulter"
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#detailsStage${s.id()}|">
+
+                                    <i data-lucide="eye"></i>
+
+                                </button>
+
+                                <a class="student-action-link"
+                                   th:href="@{/admin/stages/{id}/modifier(id=${s.id()})}"
+                                   title="Modifier"
+                                   aria-label="Modifier">
+
+                                    <i data-lucide="pencil"></i>
+
+                                </a>
+
+                                <button type="button"
+                                        title="Changer le statut"
+                                        aria-label="Changer le statut"
+                                        th:disabled="${#lists.isEmpty(s.transitions())}"
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#statutStage${s.id()}|">
+
+                                    <i data-lucide="refresh-cw"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        class="delete-action"
+                                        title="Supprimer"
+                                        aria-label="Supprimer"
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#deleteStage${s.id()}|">
+
+                                    <i data-lucide="trash-2"></i>
+
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(stages)}">
+
+                        <td colspan="7">
+
+                            <div class="students-empty">
+
+                                <i data-lucide="briefcase"></i>
+
+                                <h5>Aucun stage trouvé</h5>
+
+                                <p>Ajoutez un stage ou modifiez
+                                   vos critères de recherche.</p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGINATION -->
+
+        <div class="students-pagination">
+
+            <span th:text="|Affichage de ${debut} à ${fin}
+                sur ${totalElements} stages|">
+            </span>
+
+            <div class="student-page-links"
+                 th:if="${totalPages > 0}">
+
+                <a th:if="${currentPage > 0}"
+                   th:href="@{/admin/stages(
+                       page=${currentPage - 1},
+                       keyword=${keyword},
+                       statut=${statut})}">
+
+                    <i data-lucide="chevron-left"></i>
+
+                </a>
+
+                <a th:each="p : ${#numbers.sequence(0, totalPages - 1)}"
+                   th:href="@{/admin/stages(
+                       page=${p},
+                       keyword=${keyword},
+                       statut=${statut})}"
+                   th:classappend="${p == currentPage ? 'active' : ''}"
+                   th:text="${p + 1}">
+                </a>
+
+                <a th:if="${currentPage + 1 < totalPages}"
+                   th:href="@{/admin/stages(
+                       page=${currentPage + 1},
+                       keyword=${keyword},
+                       statut=${statut})}">
+
+                    <i data-lucide="chevron-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODALS -->
+
+    <div th:each="s : ${stages}">
+
+        <!-- DETAILS -->
+
+        <div class="modal fade"
+             th:id="|detailsStage${s.id()}|"
+             tabindex="-1">
+
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">
+                            Informations du stage
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Fermer">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="stage-detail-banner mb-4">
+
+                            <h5 th:text="${s.sujet()}"></h5>
+
+                            <span class="student-status"
+                                  th:classappend="${s.statutClass()}"
+                                  th:text="${s.statutLabel()}">
+                            </span>
+
+                        </div>
+
+                        <dl class="row g-3">
+
+                            <dt class="col-4">Étudiant</dt>
+                            <dd class="col-8"
+                                th:text="${s.etudiant()}">
+                            </dd>
+
+                            <dt class="col-4">Entreprise</dt>
+                            <dd class="col-8"
+                                th:text="${s.entreprise()}">
+                            </dd>
+
+                            <dt class="col-4">Encadreur</dt>
+                            <dd class="col-8"
+                                th:text="${s.encadreur()}">
+                            </dd>
+
+                            <dt class="col-4">Date de début</dt>
+                            <dd class="col-8"
+                                th:text="${s.dateDebut()}">
+                            </dd>
+
+                            <dt class="col-4">Date de fin</dt>
+                            <dd class="col-8"
+                                th:text="${s.dateFin()}">
+                            </dd>
+
+                        </dl>
+
+                        <hr>
+
+                        <h6>Description du stage</h6>
+
+                        <p class="stage-description"
+                           th:text="${#strings.isEmpty(s.description())
+                               ? 'Aucune description renseignée.'
+                               : s.description()}">
+                        </p>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+
+                            Fermer
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CHANGEMENT DE STATUT -->
+
+        <div class="modal fade"
+             th:id="|statutStage${s.id()}|"
+             tabindex="-1"
+             th:if="${!#lists.isEmpty(s.transitions())}">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">
+                            Changer le statut
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Fermer">
+                        </button>
+
+                    </div>
+
+                    <form method="post"
+                          th:action="@{/admin/stages/{id}/statut(id=${s.id()})}">
+
+                        <div class="modal-body">
+
+                            <p th:text="${s.sujet()}"></p>
+
+                            <p>
+                                Statut actuel :
+
+                                <strong th:text="${s.statutLabel()}">
+                                </strong>
+                            </p>
+
+                            <label class="form-label">
+                                Nouveau statut
+                            </label>
+
+                            <select name="statut"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+                                    Sélectionner
+                                </option>
+
+                                <option th:each="t : ${s.transitions()}"
+                                        th:value="${t.name()}"
+                                        th:text="${t.name() == 'EN_COURS'
+                                            ? 'En cours'
+                                            : (t.name() == 'TERMINE'
+                                            ? 'Terminé' : 'Annulé')}">
+                                </option>
+
+                            </select>
+
+                            <div class="alert alert-warning mt-3">
+
+                                Les statuts Terminé et Annulé
+                                sont définitifs.
+
+                            </div>
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    data-bs-dismiss="modal">
+
+                                Fermer
+
+                            </button>
+
+                            <button type="submit"
+                                    class="student-primary-btn">
+
+                                Confirmer
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SUPPRESSION -->
+
+        <div class="modal fade"
+             th:id="|deleteStage${s.id()}|"
+             tabindex="-1">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title text-danger">
+                            Supprimer un stage
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Fermer">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <p>Voulez-vous supprimer le stage :</p>
+
+                        <strong th:text="${s.sujet()}"></strong>
+
+                        <p class="text-danger mt-3">
+                            Cette action est irréversible.
+                        </p>
+
+                        <div th:if="${!s.supprimable()}"
+                             class="alert alert-warning">
+
+                            Ce stage contient des éléments
+                            de suivi et ne peut pas être supprimé.
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+
+                            Annuler
+
+                        </button>
+
+                        <form method="post"
+                              th:action="@{/admin/stages/{id}/supprimer(id=${s.id()})}">
+
+                            <button type="submit"
+                                    class="btn btn-danger"
+                                    th:disabled="${!s.supprimable()}">
+
+                                Supprimer
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Gestion des affectations',
+          'affectations',
+          ~{::section})}">
+
+<body>
+
+<section id="affectationsPage">
+
+    <!-- HEADER -->
+
+    <div class="students-heading">
+
+        <div>
+
+            <span class="students-eyebrow">
+                ESPACE ADMINISTRATION
+            </span>
+
+            <h2>Gestion des affectations</h2>
+
+            <p>Associez les étudiants à leurs encadreurs
+               et organisez le suivi des stages.</p>
+
+        </div>
+
+        <a th:href="@{/admin/affectations/nouveau}"
+           class="student-primary-btn">
+
+            <i data-lucide="user-round-plus"></i>
+            Nouvelle affectation
+
+        </a>
+
+    </div>
+
+    <!-- MESSAGES -->
+
+    <div th:if="${success}"
+         class="alert alert-success alert-dismissible fade show">
+
+        <span th:text="${success}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fermer">
+        </button>
+
+    </div>
+
+    <div th:if="${error}"
+         class="alert alert-danger alert-dismissible fade show">
+
+        <span th:text="${error}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fermer">
+        </button>
+
+    </div>
+
+    <!-- STATISTIQUES -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon purple">
+                    <i data-lucide="clipboard-list"></i>
+                </div>
+
+                <span>Dossiers de stage</span>
+
+                <strong th:text="${totalAffectations}">
+                    0
+                </strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon green">
+                    <i data-lucide="user-check"></i>
+                </div>
+
+                <span>Stages affectés</span>
+
+                <strong th:text="${affectees}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon orange">
+                    <i data-lucide="user-x"></i>
+                </div>
+
+                <span>Stages non affectés</span>
+
+                <strong th:text="${nonAffectees}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon blue">
+                    <i data-lucide="users"></i>
+                </div>
+
+                <span>Enseignants avec stages</span>
+
+                <strong th:text="${encadreursActifs}">0</strong>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LISTE -->
+
+    <div class="students-panel">
+
+        <div class="students-panel-header">
+
+            <h5>Liste des affectations</h5>
+
+            <p>Consultez les associations entre les stages
+               et leurs encadreurs académiques.</p>
+
+        </div>
+
+        <!-- FILTRES -->
+
+        <form method="get"
+              th:action="@{/admin/affectations}"
+              class="students-filters">
+
+            <div class="student-search">
+
+                <i data-lucide="search"></i>
+
+                <input type="search"
+                       name="keyword"
+                       th:value="${keyword}"
+                       placeholder="Étudiant, encadreur, sujet...">
+
+            </div>
+
+            <select name="enseignantId"
+                    aria-label="Encadreur">
+
+                <option value="">
+                    Tous les encadreurs
+                </option>
+
+                <option th:each="e : ${enseignants}"
+                        th:value="${e.id()}"
+                        th:text="${e.nom()}"
+                        th:selected="${enseignantId == e.id()}">
+                </option>
+
+            </select>
+
+            <select name="statut"
+                    aria-label="Situation">
+
+                <option value="">
+                    Toutes les situations
+                </option>
+
+                <option value="Affectée"
+                        th:selected="${statut == 'Affectée'}">
+
+                    Affectée
+
+                </option>
+
+                <option value="Non affectée"
+                        th:selected="${statut == 'Non affectée'}">
+
+                    Non affectée
+
+                </option>
+
+            </select>
+
+            <button type="submit"
+                    class="student-primary-btn">
+
+                <i data-lucide="list-filter"></i>
+                Filtrer
+
+            </button>
+
+            <a th:href="@{/admin/affectations}"
+               class="student-reset"
+               title="Réinitialiser">
+
+                <i data-lucide="rotate-ccw"></i>
+
+            </a>
+
+        </form>
+
+        <!-- TABLEAU -->
+
+        <div class="table-responsive">
+
+            <table class="students-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Étudiant</th>
+                        <th>Encadreur</th>
+                        <th>Sujet du stage</th>
+                        <th>Statut du stage</th>
+                        <th>Affectation</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="a : ${affectations}">
+
+                        <td>
+
+                            <div class="student-identity">
+
+                                <div class="student-avatar"
+                                     th:text="${a.initiales()}">
+                                </div>
+
+                                <div>
+
+                                    <strong th:text="${a.etudiant()}">
+                                    </strong>
+
+                                    <small th:text="${a.filiere()}">
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <div class="affectation-teacher">
+
+                                <i data-lucide="user-round"></i>
+
+                                <span th:text="${a.encadreur()}"
+                                      th:classappend="${!a.affectee()
+                                          ? 'text-warning' : ''}">
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <div class="affectation-subject">
+
+                                <strong th:text="${a.sujet()}">
+                                </strong>
+
+                                <small th:text="${a.entreprise()}">
+                                </small>
+
+                            </div>
+
+                        </td>
+
+                        <td th:text="${a.statutStage()}"></td>
+
+                        <td>
+
+                            <span class="student-status"
+                                  th:classappend="${a.affectee()
+                                      ? 'status-green'
+                                      : 'status-orange'}"
+                                  th:text="${a.statut()}">
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <div class="student-actions">
+
+                                <button type="button"
+                                        title="Consulter"
+                                        aria-label="Consulter"
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#detailsAffectation${a.id()}|">
+
+                                    <i data-lucide="eye"></i>
+
+                                </button>
+
+                                <a class="student-action-link"
+                                   th:href="@{/admin/affectations/{id}/modifier(id=${a.id()})}"
+                                   th:title="${a.affectee()
+                                       ? 'Réaffecter'
+                                       : 'Affecter'}"
+                                   th:aria-label="${a.affectee()
+                                       ? 'Réaffecter'
+                                       : 'Affecter'}">
+
+                                    <i th:attr="data-lucide=${a.affectee()
+                                        ? 'refresh-cw'
+                                        : 'user-round-plus'}">
+                                    </i>
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(affectations)}">
+
+                        <td colspan="6">
+
+                            <div class="students-empty">
+
+                                <i data-lucide="clipboard-list"></i>
+
+                                <h5>Aucun dossier trouvé</h5>
+
+                                <p>Créez un stage ou modifiez
+                                   vos critères de recherche.</p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGINATION -->
+
+        <div class="students-pagination">
+
+            <span th:text="|Affichage de ${debut} à ${fin}
+                sur ${totalElements} dossiers|">
+            </span>
+
+            <div class="student-page-links"
+                 th:if="${totalPages > 0}">
+
+                <a th:if="${currentPage > 0}"
+                   th:href="@{/admin/affectations(
+                       page=${currentPage - 1},
+                       keyword=${keyword},
+                       enseignantId=${enseignantId},
+                       statut=${statut})}">
+
+                    <i data-lucide="chevron-left"></i>
+
+                </a>
+
+                <a th:each="p : ${#numbers.sequence(0, totalPages - 1)}"
+                   th:href="@{/admin/affectations(
+                       page=${p},
+                       keyword=${keyword},
+                       enseignantId=${enseignantId},
+                       statut=${statut})}"
+                   th:classappend="${p == currentPage
+                       ? 'active' : ''}"
+                   th:text="${p + 1}">
+                </a>
+
+                <a th:if="${currentPage + 1 < totalPages}"
+                   th:href="@{/admin/affectations(
+                       page=${currentPage + 1},
+                       keyword=${keyword},
+                       enseignantId=${enseignantId},
+                       statut=${statut})}">
+
+                    <i data-lucide="chevron-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CHARGE D'ENCADREMENT -->
+
+    <div class="students-panel mt-4">
+
+        <div class="students-panel-header">
+
+            <h5>Charge d'encadrement</h5>
+
+            <p>Nombre total de stages associés
+               à chaque enseignant.</p>
+
+        </div>
+
+        <div class="affectation-workload">
+
+            <div th:each="e : ${enseignants}"
+                 class="workload-row">
+
+                <div class="student-avatar">
+                    <i data-lucide="user-round"></i>
+                </div>
+
+                <div class="workload-info">
+
+                    <strong th:text="${e.nom()}"></strong>
+
+                    <small th:text="${e.specialite()}"></small>
+
+                </div>
+
+                <span class="student-status status-blue"
+                      th:text="|${e.nombreStages()} stage(s)|">
+                </span>
+
+            </div>
+
+            <p th:if="${#lists.isEmpty(enseignants)}"
+               class="text-muted">
+
+                Aucun enseignant enregistré.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- MODALS DETAILS -->
+
+    <div th:each="a : ${affectations}">
+
+        <div class="modal fade"
+             th:id="|detailsAffectation${a.id()}|"
+             tabindex="-1">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">
+                            Détails de l'affectation
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Fermer">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="student-identity mb-4">
+
+                            <div class="student-avatar"
+                                 th:text="${a.initiales()}">
+                            </div>
+
+                            <div>
+
+                                <strong th:text="${a.etudiant()}">
+                                </strong>
+
+                                <small th:text="${a.filiere()}">
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <dl class="row g-2">
+
+                            <dt class="col-4">Stage</dt>
+                            <dd class="col-8"
+                                th:text="${a.sujet()}">
+                            </dd>
+
+                            <dt class="col-4">Entreprise</dt>
+                            <dd class="col-8"
+                                th:text="${a.entreprise()}">
+                            </dd>
+
+                            <dt class="col-4">Encadreur</dt>
+                            <dd class="col-8"
+                                th:text="${a.encadreur()}">
+                            </dd>
+
+                            <dt class="col-4">Statut du stage</dt>
+                            <dd class="col-8"
+                                th:text="${a.statutStage()}">
+                            </dd>
+
+                            <dt class="col-4">Affectation</dt>
+                            <dd class="col-8"
+                                th:text="${a.statut()}">
+                            </dd>
+
+                        </dl>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+
+                            Fermer
+
+                        </button>
+
+                        <a th:href="@{/admin/affectations/{id}/modifier(id=${a.id()})}"
+                           class="student-primary-btn">
+
+                            <span th:text="${a.affectee()
+                                ? 'Réaffecter'
+                                : 'Affecter'}">
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

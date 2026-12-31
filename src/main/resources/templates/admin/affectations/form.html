@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Formulaire affectation',
+          'affectations',
+          ~{::section})}">
+
+<body>
+
+<section id="affectationsPage">
+
+    <div class="students-heading">
+
+        <div>
+
+            <span class="students-eyebrow">
+                ESPACE ADMINISTRATION
+            </span>
+
+            <h2>Gestion de l'encadrement</h2>
+
+            <p>Attribuez un encadreur académique à un stage.</p>
+
+        </div>
+
+        <a th:href="@{/admin/affectations}"
+           class="btn btn-outline-secondary">
+
+            <i data-lucide="arrow-left"></i>
+            Retour
+
+        </a>
+
+    </div>
+
+    <form method="post"
+          th:object="${form}"
+          th:action="@{/admin/affectations/enregistrer}">
+
+        <!-- ERREURS -->
+
+        <div class="alert alert-danger"
+             th:if="${#fields.hasGlobalErrors()}">
+
+            <div th:each="err : ${#fields.globalErrors()}"
+                 th:text="${err}">
+            </div>
+
+        </div>
+
+        <!-- STAGE -->
+
+        <div class="students-panel student-form-panel mb-4">
+
+            <div class="students-panel-header">
+
+                <h5>
+                    <i data-lucide="briefcase"></i>
+                    Stage concerné
+                </h5>
+
+                <p>Sélectionnez le dossier de stage.</p>
+
+            </div>
+
+            <div class="student-form-body">
+
+                <label for="stageId"
+                       class="form-label">
+
+                    Stage *
+
+                </label>
+
+                <select class="form-select"
+                        th:field="*{stageId}"
+                        required>
+
+                    <option value="">
+                        Sélectionner un stage
+                    </option>
+
+                    <option th:each="s : ${stages}"
+                            th:value="${s.id()}"
+                            th:text="|${s.etudiant()} — ${s.sujet()} (${s.statut()})|">
+                    </option>
+
+                </select>
+
+                <small class="text-danger"
+                       th:errors="*{stageId}">
+                </small>
+
+                <small class="text-muted">
+
+                    L'étudiant et l'entreprise sont déjà
+                    associés au stage sélectionné.
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <!-- ENCADREUR -->
+
+        <div class="students-panel student-form-panel mb-4">
+
+            <div class="students-panel-header">
+
+                <h5>
+                    <i data-lucide="user-round-check"></i>
+                    Encadreur académique
+                </h5>
+
+                <p>Choisissez un enseignant selon sa spécialité
+                   et sa charge d'encadrement.</p>
+
+            </div>
+
+            <div class="student-form-body">
+
+                <label for="enseignantId"
+                       class="form-label">
+
+                    Enseignant *
+
+                </label>
+
+                <select class="form-select"
+                        th:field="*{enseignantId}"
+                        required>
+
+                    <option value="">
+                        Sélectionner un encadreur
+                    </option>
+
+                    <option th:each="e : ${enseignants}"
+                            th:value="${e.id()}"
+                            th:text="${e.label()}">
+                    </option>
+
+                </select>
+
+                <small class="text-danger"
+                       th:errors="*{enseignantId}">
+                </small>
+
+                <small class="text-muted">
+
+                    Le nombre affiché correspond au total
+                    des stages associés à cet enseignant.
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <!-- INFORMATION -->
+
+        <div class="alert alert-info d-flex align-items-center gap-2">
+
+            <i data-lucide="info"></i>
+
+            <span>
+
+                Si le stage possède déjà un encadreur,
+                cette opération remplacera son affectation actuelle.
+
+            </span>
+
+        </div>
+
+        <div th:if="${#lists.isEmpty(stages)
+            || #lists.isEmpty(enseignants)}"
+             class="alert alert-warning">
+
+            Vous devez disposer d'au moins un stage
+            et un enseignant pour réaliser une affectation.
+
+        </div>
+
+        <!-- ACTIONS -->
+
+        <div class="student-form-actions">
+
+            <a th:href="@{/admin/affectations}"
+               class="btn btn-outline-secondary">
+
+                Annuler
+
+            </a>
+
+            <button type="submit"
+                    class="student-primary-btn"
+                    th:disabled="${#lists.isEmpty(stages)
+                        || #lists.isEmpty(enseignants)}">
+
+                <i data-lucide="check"></i>
+                Confirmer l'affectation
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+</body>
+</html>

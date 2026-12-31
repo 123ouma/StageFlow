@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(${titre}, ${module}, ~{::section})}">
+<head><meta charset="UTF-8"><title>Suivi | StageFlow</title></head>
+<body>
+<section class="sf-followup">
+    <div class="sf-heading">
+        <div><p class="sf-eyebrow" th:text="${enseignant ? 'ENCADREMENT' : 'MON PARCOURS'}">Suivi</p>
+            <h1 th:text="${titre}">Suivi</h1>
+            <p th:text="${enseignant ? 'Pilotez le suivi de vos stages et accompagnez vos étudiants.' : 'Retrouvez les informations et les étapes de votre stage.'}"></p>
+        </div>
+        <a class="sf-button secondary" th:href="@{/dashboard}"><i data-lucide="layout-dashboard"></i> Tableau de bord</a>
+    </div>
+
+    <div th:if="${success}" class="sf-alert success" role="status" th:text="${success}"></div>
+    <div th:if="${error}" class="sf-alert error" role="alert" th:text="${error}"></div>
+
+    <div th:if="${#lists.isEmpty(stages)}" class="sf-empty">
+        <i data-lucide="briefcase-business"></i><h2>Aucun stage disponible</h2>
+        <p>Les informations apparaîtront après une affectation par l’administrateur.</p>
+    </div>
+
+    <div th:if="${!#lists.isEmpty(stages)}">
+        <div th:if="${module != 'stages' and module != 'etudiants'}" class="sf-panel sf-selector">
+            <form method="get" th:action="@{/{espace}/suivi/{module}(espace=${espace},module=${module})}">
+                <label for="stageId">Stage à consulter</label>
+                <div class="sf-inline">
+                    <select id="stageId" name="stageId" class="sf-input">
+                        <option th:each="s : ${stages}" th:value="${s.id}" th:selected="${s.id == selection.id}"
+                                th:text="${s.etudiant + ' — ' + s.sujet}"></option>
+                    </select>
+                    <button type="submit" class="sf-button secondary">Afficher</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Stages et étudiants encadrés -->
+        <div th:if="${module == 'stages' or module == 'etudiants'}" class="sf-grid">
+            <article th:each="s : ${stages}" class="sf-panel">
+                <div class="sf-row">
+                    <div class="sf-icon"><i th:attr="data-lucide=${module == 'etudiants' ? 'graduation-cap' : 'briefcase-business'}"></i></div>
+                    <span class="sf-badge" th:attr="data-status=${s.statut}" th:text="${s.statut == 'EN_COURS' ? 'En cours' : (s.statut == 'TERMINE' ? 'Terminé' : (s.statut == 'ANNULE' ? 'Annulé' : 'Planifié'))}"></span>
+                </div>
+                <h2 th:text="${module == 'etudiants' ? s.etudiant : s.sujet}"></h2>
+                <p th:text="${module == 'etudiants' ? s.sujet : s.description}"></p>
+                <dl class="sf-facts">
+                    <div th:if="${enseignant}"><dt>Étudiant</dt><dd th:text="${s.etudiant}"></dd></div>
+                    <div th:if="${enseignant}"><dt>Email</dt><dd th:text="${s.email}"></dd></div>
+                    <div><dt>Matricule</dt><dd th:text="${s.matricule}"></dd></div>
+                    <div><dt>Formation</dt><dd th:text="${s.filiere + ' · ' + s.niveau}"></dd></div>
+                    <div><dt>Entreprise</dt><dd th:text="${s.entreprise}"></dd></div>
+                    <div><dt>Encadrant</dt><dd th:text="${s.encadrant}"></dd></div>
+                    <div><dt>Période</dt><dd th:text="${s.debut + ' – ' + s.fin}"></dd></div>
+                </dl>
+                <div class="sf-actions">
+                    <a class="sf-button" th:href="@{/{espace}/suivi/progressions(espace=${espace},stageId=${s.id})}">Progression</a>
+                    <a class="sf-button secondary" th:href="@{/{espace}/suivi/reunions(espace=${espace},stageId=${s.id})}">Réunions</a>
+                    <a class="sf-button secondary" th:href="@{/{espace}/suivi/livrables(espace=${espace},stageId=${s.id})}">Livrables</a>
+                    <a class="sf-button secondary" th:href="@{/{espace}/suivi/observations(espace=${espace},stageId=${s.id})}">Observations</a>
+                </div>
+            </article>
+        </div>
+
+        <!-- Réunions -->
+        <div th:if="${module == 'reunions'}">
+            <details th:if="${enseignant}" class="sf-panel sf-form-panel">
+                <summary><i data-lucide="calendar-plus"></i> Planifier une réunion</summary>
+                <form th:action="@{/{espace}/suivi/reunions/enregistrer(espace=${espace})}" method="post" class="sf-form">
+                    <input type="hidden" name="stageId" th:value="${selection.id}">
+                    <label>Objet<input class="sf-input" name="objet" required maxlength="255"></label>
+                    <label>Date et heure<input class="sf-input" type="datetime-local" name="dateHeure" required></label>
+                    <label>Compte rendu (facultatif)<textarea class="sf-input" name="compteRendu" rows="3" maxlength="3000"></textarea></label>
+                    <button class="sf-button" type="submit">Enregistrer</button>
+                </form>
+            </details>
+            <div th:if="${#lists.isEmpty(reunions)}" class="sf-empty"><i data-lucide="calendar-days"></i><h2>Aucune réunion</h2><p>Les réunions planifiées apparaîtront ici.</p></div>
+            <div class="sf-grid">
+                <article th:each="r : ${reunions}" class="sf-panel">
+                    <div class="sf-row"><div class="sf-icon"><i data-lucide="calendar-days"></i></div><span class="sf-meta" th:text="${r.date}"></span></div>
+                    <h2 th:text="${r.objet}"></h2>
+                    <p class="sf-pre" th:text="${#strings.isEmpty(r.compteRendu) ? 'Aucun compte rendu.' : r.compteRendu}"></p>
+                    <details th:if="${enseignant}" class="sf-edit">
+                        <summary>Modifier la réunion</summary>
+                        <form th:action="@{/{espace}/suivi/reunions/enregistrer(espace=${espace})}" method="post" class="sf-form">
+                            <input type="hidden" name="stageId" th:value="${selection.id}"><input type="hidden" name="id" th:value="${r.id}">
+                            <label>Objet<input class="sf-input" name="objet" th:value="${r.objet}" required maxlength="255"></label>
+                            <label>Date et heure<input class="sf-input" type="datetime-local" name="dateHeure" th:value="${r.dateInput}" required></label>
+                            <label>Compte rendu<textarea class="sf-input" name="compteRendu" rows="3" maxlength="3000" th:text="${r.compteRendu}"></textarea></label>
+                            <button class="sf-button" type="submit">Enregistrer</button>
+                        </form>
+                    </details>
+                    <form th:if="${enseignant}" th:action="@{/{espace}/suivi/reunions/{id}/supprimer(espace=${espace},id=${r.id})}" method="post" onsubmit="return confirm('Supprimer cette réunion ?')">
+                        <input type="hidden" name="stageId" th:value="${selection.id}"><button class="sf-button danger" type="submit">Supprimer</button>
+                    </form>
+                </article>
+            </div>
+        </div>
+
+        <!-- Progressions -->
+        <div th:if="${module == 'progressions'}">
+            <details th:if="${!enseignant}" class="sf-panel sf-form-panel">
+                <summary><i data-lucide="plus-circle"></i> Déclarer une progression</summary>
+                <form th:action="@{/{espace}/suivi/progressions/enregistrer(espace=${espace})}" method="post" class="sf-form">
+                    <input type="hidden" name="stageId" th:value="${selection.id}">
+                    <label>Titre<input class="sf-input" name="titre" required maxlength="255"></label>
+                    <label>Description<textarea class="sf-input" name="description" required maxlength="3000" rows="4"></textarea></label>
+                    <label>Avancement (%)<input class="sf-input" type="number" name="pourcentage" min="0" max="100"></label>
+                    <button class="sf-button" type="submit">Soumettre</button>
+                </form>
+            </details>
+            <div th:if="${#lists.isEmpty(progressions)}" class="sf-empty"><i data-lucide="chart-no-axes-combined"></i><h2>Aucune progression</h2><p>Les déclarations de progression apparaîtront ici.</p></div>
+            <div class="sf-grid">
+                <article th:each="p : ${progressions}" class="sf-panel">
+                    <div class="sf-row"><div class="sf-icon"><i data-lucide="chart-no-axes-combined"></i></div>
+                        <span class="sf-badge" th:attr="data-status=${p.statut}" th:text="${p.statut == 'VALIDEE' ? 'Validée' : (p.statut == 'A_CORRIGER' ? 'À corriger' : 'En attente')}"></span></div>
+                    <h2 th:text="${p.titre}"></h2><p class="sf-meta" th:text="${p.date}"></p><p class="sf-pre" th:text="${p.description}"></p>
+                    <div th:if="${p.pourcentage != null}" class="sf-progress">
+                        <span th:text="${p.pourcentage + '%'}"></span>
+                        <progress max="100" th:value="${p.pourcentage}"></progress>
+                    </div>
+                    <details th:if="${!enseignant and p.modifiable}" class="sf-edit">
+                        <summary>Modifier et soumettre</summary>
+                        <form th:action="@{/{espace}/suivi/progressions/enregistrer(espace=${espace})}" method="post" class="sf-form">
+                            <input type="hidden" name="stageId" th:value="${selection.id}"><input type="hidden" name="id" th:value="${p.id}">
+                            <label>Titre<input class="sf-input" name="titre" th:value="${p.titre}" required maxlength="255"></label>
+                            <label>Description<textarea class="sf-input" name="description" required maxlength="3000" rows="4" th:text="${p.description}"></textarea></label>
+                            <label>Avancement (%)<input class="sf-input" type="number" name="pourcentage" min="0" max="100" th:value="${p.pourcentage}"></label>
+                            <button class="sf-button" type="submit">Soumettre</button>
+                        </form>
+                    </details>
+                    <div class="sf-actions" th:if="${enseignant and p.enAttente}">
+                        <form th:action="@{/{espace}/suivi/progressions/{id}/valider(espace=${espace},id=${p.id})}" method="post" onsubmit="return confirm('Valider définitivement cette progression ?')">
+                            <input type="hidden" name="stageId" th:value="${selection.id}"><button class="sf-button" type="submit">Valider</button>
+                        </form>
+                        <form th:action="@{/{espace}/suivi/progressions/{id}/corriger(espace=${espace},id=${p.id})}" method="post">
+                            <input type="hidden" name="stageId" th:value="${selection.id}"><button class="sf-button secondary" type="submit">Demander correction</button>
+                        </form>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Livrables -->
+        <div th:if="${module == 'livrables'}">
+            <details th:if="${!enseignant}" class="sf-panel sf-form-panel">
+                <summary><i data-lucide="file-plus"></i> Déposer un livrable</summary>
+                <form th:action="@{/{espace}/suivi/livrables/enregistrer(espace=${espace})}" method="post" class="sf-form">
+                    <input type="hidden" name="stageId" th:value="${selection.id}">
+                    <label>Titre<input class="sf-input" name="titre" required maxlength="255"></label>
+                    <label>Description<textarea class="sf-input" name="description" maxlength="2000" rows="3"></textarea></label>
+                    <label>Lien HTTP(S)<input type="url" class="sf-input" name="lien" maxlength="2048" placeholder="https://..."></label>
+                    <small>Une description ou un lien est obligatoire.</small>
+                    <label>Associer à une progression<select class="sf-input" name="progressionId">
+                        <option value="">Livrable général</option><option th:each="p : ${progressions}" th:if="${p.modifiable}" th:value="${p.id}" th:text="${p.titre}"></option>
+                    </select></label>
+                    <button class="sf-button" type="submit">Déposer</button>
+                </form>
+            </details>
+            <div th:if="${#lists.isEmpty(livrables)}" class="sf-empty"><i data-lucide="folder-open"></i><h2>Aucun livrable</h2><p>Les documents et liens déposés apparaîtront ici.</p></div>
+            <div class="sf-grid">
+                <article th:each="l : ${livrables}" class="sf-panel">
+                    <div class="sf-row"><div class="sf-icon"><i data-lucide="file-text"></i></div><span class="sf-meta" th:text="${l.date}"></span></div>
+                    <h2 th:text="${l.titre}"></h2><p class="sf-meta" th:text="${l.progression}"></p>
+                    <p class="sf-pre" th:text="${l.description}"></p>
+                    <a th:if="${l.lien != null}" class="sf-button secondary" th:href="${l.lien}" target="_blank" rel="noopener noreferrer">Ouvrir le lien <i data-lucide="external-link"></i></a>
+                    <details th:if="${!enseignant and l.modifiable}" class="sf-edit">
+                        <summary>Modifier le livrable</summary>
+                        <form th:action="@{/{espace}/suivi/livrables/enregistrer(espace=${espace})}" method="post" class="sf-form">
+                            <input type="hidden" name="stageId" th:value="${selection.id}"><input type="hidden" name="id" th:value="${l.id}">
+                            <label>Titre<input class="sf-input" name="titre" required maxlength="255" th:value="${l.titre}"></label>
+                            <label>Description<textarea class="sf-input" name="description" maxlength="2000" rows="3" th:text="${l.description}"></textarea></label>
+                            <label>Lien<input type="url" class="sf-input" name="lien" maxlength="2048" th:value="${l.lien}"></label>
+                            <button class="sf-button" type="submit">Enregistrer</button>
+                        </form>
+                    </details>
+                    <details th:if="${!enseignant and l.modifiable and !#lists.isEmpty(progressions)}" class="sf-edit">
+                        <summary>Associer à une progression</summary>
+                        <form th:action="@{/{espace}/suivi/livrables/{id}/associer(espace=${espace},id=${l.id})}" method="post" class="sf-form">
+                            <input type="hidden" name="stageId" th:value="${selection.id}">
+                            <label>Progression<select class="sf-input" name="progressionId" required>
+                                <option value="">Sélectionner</option><option th:each="p : ${progressions}" th:if="${p.modifiable}" th:value="${p.id}" th:text="${p.titre}"></option>
+                            </select></label>
+                            <button class="sf-button" type="submit">Associer</button>
+                        </form>
+                    </details>
+                    <form th:if="${!enseignant and l.supprimable}" th:action="@{/{espace}/suivi/livrables/{id}/supprimer(espace=${espace},id=${l.id})}" method="post" onsubmit="return confirm('Supprimer ce livrable ?')">
+                        <input type="hidden" name="stageId" th:value="${selection.id}"><button class="sf-button danger" type="submit">Supprimer</button>
+                    </form>
+                </article>
+            </div>
+        </div>
+
+        <!-- Observations -->
+        <div th:if="${module == 'observations'}">
+            <details th:if="${enseignant}" class="sf-panel sf-form-panel">
+                <summary><i data-lucide="message-square-plus"></i> Ajouter une observation</summary>
+                <form th:action="@{/{espace}/suivi/observations/ajouter(espace=${espace})}" method="post" class="sf-form">
+                    <input type="hidden" name="stageId" th:value="${selection.id}">
+                    <label>Observation<textarea class="sf-input" name="contenu" required maxlength="3000" rows="4"></textarea></label>
+                    <label>Sur une progression (facultatif)<select class="sf-input" name="progressionId">
+                        <option value="">Aucune</option><option th:each="p : ${progressions}" th:value="${p.id}" th:text="${p.titre}"></option>
+                    </select></label>
+                    <label>Sur un livrable (facultatif)<select class="sf-input" name="livrableId">
+                        <option value="">Aucun</option><option th:each="l : ${livrables}" th:value="${l.id}" th:text="${l.titre}"></option>
+                    </select></label>
+                    <small>Choisissez au maximum une cible. Sans cible, l’observation concerne le stage.</small>
+                    <label>Recommandation (observation générale uniquement)<textarea class="sf-input" name="recommandation" maxlength="3000" rows="2"></textarea></label>
+                    <button class="sf-button" type="submit">Publier</button>
+                </form>
+            </details>
+            <div th:if="${#lists.isEmpty(observations)}" class="sf-empty"><i data-lucide="message-square"></i><h2>Aucune observation</h2><p>Les retours de l’encadrant apparaîtront ici.</p></div>
+            <div class="sf-grid">
+                <article th:each="o : ${observations}" class="sf-panel">
+                    <div class="sf-row"><div class="sf-icon"><i data-lucide="message-square"></i></div><span class="sf-meta" th:text="${o.date}"></span></div>
+                    <h2 th:text="${o.cible}"></h2><p class="sf-meta" th:text="${o.auteur}"></p>
+                    <p class="sf-pre" th:text="${o.contenu}"></p>
+                    <div class="sf-recommendation" th:if="${!#strings.isEmpty(o.recommandation)}"><strong>Recommandation</strong><p class="sf-pre" th:text="${o.recommandation}"></p></div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

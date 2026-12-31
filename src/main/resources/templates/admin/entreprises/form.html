@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Formulaire entreprise',
+          'entreprises',
+          ~{::section})}">
+
+<body>
+
+<section id="entreprisesPage">
+
+    <div class="students-heading">
+
+        <div>
+
+            <span class="students-eyebrow">
+                ESPACE ADMINISTRATION
+            </span>
+
+            <h2 th:text="${edition
+                ? 'Modifier une entreprise'
+                : 'Ajouter une entreprise'}">
+            </h2>
+
+            <p>Renseignez les informations de l'entreprise.</p>
+
+        </div>
+
+        <a th:href="@{/admin/entreprises}"
+           class="btn btn-outline-secondary">
+
+            <i data-lucide="arrow-left"></i>
+            Retour
+
+        </a>
+
+    </div>
+
+    <form method="post"
+          th:object="${form}"
+          th:action="${edition}
+            ? @{/admin/entreprises/{id}/modifier(id=${entrepriseId})}
+            : @{/admin/entreprises/ajouter}">
+
+        <!-- ERREURS -->
+
+        <div class="alert alert-danger"
+             th:if="${#fields.hasGlobalErrors()}">
+
+            <div th:each="err : ${#fields.globalErrors()}"
+                 th:text="${err}">
+            </div>
+
+        </div>
+
+        <!-- IDENTIFICATION -->
+
+        <div class="students-panel student-form-panel mb-4">
+
+            <div class="students-panel-header">
+
+                <h5>
+                    <i data-lucide="building-2"></i>
+                    Informations générales
+                </h5>
+
+                <p>Identification et localisation de l'entreprise.</p>
+
+            </div>
+
+            <div class="student-form-body">
+
+                <div class="row g-4">
+
+                    <div class="col-12">
+
+                        <label for="nom"
+                               class="form-label">
+
+                            Nom de l'entreprise *
+
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{nom}"
+                               maxlength="255"
+                               placeholder="Ex : TechNova"
+                               required>
+
+                        <small class="text-danger"
+                               th:errors="*{nom}">
+                        </small>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label for="adresse"
+                               class="form-label">
+
+                            Adresse complète *
+
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{adresse}"
+                               maxlength="255"
+                               placeholder="Ex : Route de Tunis, Sfax"
+                               required>
+
+                        <small class="text-danger"
+                               th:errors="*{adresse}">
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CONTACT -->
+
+        <div class="students-panel student-form-panel mb-4">
+
+            <div class="students-panel-header">
+
+                <h5>
+                    <i data-lucide="contact"></i>
+                    Coordonnées professionnelles
+                </h5>
+
+                <p>Informations de contact de l'entreprise.</p>
+
+            </div>
+
+            <div class="student-form-body">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <label for="email"
+                               class="form-label">
+
+                            Email professionnel
+
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               th:field="*{email}"
+                               maxlength="255"
+                               placeholder="contact@entreprise.tn">
+
+                        <small class="text-danger"
+                               th:errors="*{email}">
+                        </small>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label for="telephone"
+                               class="form-label">
+
+                            Téléphone
+
+                        </label>
+
+                        <input type="tel"
+                               class="form-control"
+                               th:field="*{telephone}"
+                               maxlength="30"
+                               placeholder="+216 XX XXX XXX">
+
+                        <small class="text-danger"
+                               th:errors="*{telephone}">
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="alert alert-info d-flex align-items-center gap-2">
+
+            <i data-lucide="info"></i>
+
+            <span>
+                Les stages pourront être associés à cette
+                entreprise depuis le module Gestion des stages.
+            </span>
+
+        </div>
+
+        <!-- ACTIONS -->
+
+        <div class="student-form-actions">
+
+            <a th:href="@{/admin/entreprises}"
+               class="btn btn-outline-secondary">
+
+                Annuler
+
+            </a>
+
+            <button type="submit"
+                    class="student-primary-btn">
+
+                <i data-lucide="save"></i>
+
+                <span th:text="${edition
+                    ? 'Enregistrer les modifications'
+                    : 'Créer l’entreprise'}">
+                </span>
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+</body>
+</html>

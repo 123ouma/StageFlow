@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Gestion des entreprises',
+          'entreprises',
+          ~{::section})}">
+
+<body>
+
+<section id="entreprisesPage">
+
+    <!-- HEADER -->
+
+    <div class="students-heading">
+
+        <div>
+            <span class="students-eyebrow">
+                ESPACE ADMINISTRATION
+            </span>
+
+            <h2>Gestion des entreprises</h2>
+
+            <p>Gérez les entreprises et les opportunités de stage.</p>
+        </div>
+
+        <a th:href="@{/admin/entreprises/nouveau}"
+           class="student-primary-btn">
+
+            <i data-lucide="building-2"></i>
+            Ajouter une entreprise
+
+        </a>
+
+    </div>
+
+    <!-- MESSAGES -->
+
+    <div th:if="${success}"
+         class="alert alert-success alert-dismissible fade show">
+
+        <span th:text="${success}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fermer">
+        </button>
+
+    </div>
+
+    <div th:if="${error}"
+         class="alert alert-danger alert-dismissible fade show">
+
+        <span th:text="${error}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fermer">
+        </button>
+
+    </div>
+
+    <!-- STATISTIQUES -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon purple">
+                    <i data-lucide="building-2"></i>
+                </div>
+
+                <span>Total entreprises</span>
+
+                <strong th:text="${totalEntreprises}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon green">
+                    <i data-lucide="handshake"></i>
+                </div>
+
+                <span>Avec stages</span>
+
+                <strong th:text="${avecStages}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon orange">
+                    <i data-lucide="clock"></i>
+                </div>
+
+                <span>Sans stage</span>
+
+                <strong th:text="${sansStage}">0</strong>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="student-stat">
+
+                <div class="student-stat-icon blue">
+                    <i data-lucide="briefcase"></i>
+                </div>
+
+                <span>Stages associés</span>
+
+                <strong th:text="${totalStages}">0</strong>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LISTE -->
+
+    <div class="students-panel">
+
+        <div class="students-panel-header">
+
+            <h5>Liste des entreprises</h5>
+
+            <p>Consultez les entreprises et leurs coordonnées.</p>
+
+        </div>
+
+        <!-- RECHERCHE ET FILTRES -->
+
+        <form method="get"
+              th:action="@{/admin/entreprises}"
+              class="students-filters">
+
+            <div class="student-search">
+
+                <i data-lucide="search"></i>
+
+                <input type="search"
+                       name="keyword"
+                       th:value="${keyword}"
+                       placeholder="Nom, adresse, email...">
+
+            </div>
+
+            <select name="statut"
+                    aria-label="Stages associés">
+
+                <option value="">Toutes les entreprises</option>
+
+                <option value="Avec stages"
+                        th:selected="${statut == 'Avec stages'}">
+
+                    Avec stages
+
+                </option>
+
+                <option value="Sans stage"
+                        th:selected="${statut == 'Sans stage'}">
+
+                    Sans stage
+
+                </option>
+
+            </select>
+
+            <button type="submit"
+                    class="student-primary-btn">
+
+                <i data-lucide="list-filter"></i>
+                Filtrer
+
+            </button>
+
+            <a th:href="@{/admin/entreprises}"
+               class="student-reset"
+               title="Réinitialiser">
+
+                <i data-lucide="rotate-ccw"></i>
+
+            </a>
+
+        </form>
+
+        <!-- TABLEAU -->
+
+        <div class="table-responsive">
+
+            <table class="students-table">
+
+                <thead>
+                    <tr>
+                        <th>Entreprise</th>
+                        <th>Adresse</th>
+                        <th>Téléphone</th>
+                        <th>Stages</th>
+                        <th>Situation</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="e : ${entreprises}">
+
+                        <td>
+
+                            <div class="student-identity">
+
+                                <div class="student-avatar"
+                                     th:text="${e.initiales()}">
+                                </div>
+
+                                <div>
+
+                                    <strong th:text="${e.nom()}">
+                                    </strong>
+
+                                    <small th:text="${#strings.isEmpty(e.email())
+                                        ? 'Email non renseigné'
+                                        : e.email()}">
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <div class="entreprise-contact">
+
+                                <i data-lucide="map-pin"></i>
+
+                                <span th:text="${#strings.isEmpty(e.adresse())
+                                    ? 'Non renseignée'
+                                    : e.adresse()}">
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <span th:text="${#strings.isEmpty(e.telephone())
+                                ? '—'
+                                : e.telephone()}">
+                            </span>
+
+                        </td>
+
+                        <td th:text="${e.stages()}"></td>
+
+                        <td>
+
+                            <span class="student-status"
+                                  th:classappend="${e.stages() > 0
+                                      ? 'status-green'
+                                      : 'status-orange'}"
+                                  th:text="${e.statut()}">
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <div class="student-actions">
+
+                                <button type="button"
+                                        title="Consulter"
+                                        aria-label="Consulter"
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#details${e.id()}|">
+
+                                    <i data-lucide="eye"></i>
+
+                                </button>
+
+                                <a class="student-action-link"
+                                   th:href="@{/admin/entreprises/{id}/modifier(id=${e.id()})}"
+                                   title="Modifier"
+                                   aria-label="Modifier">
+
+                                    <i data-lucide="pencil"></i>
+
+                                </a>
+
+                                <button type="button"
+                                        class="delete-action"
+                                        title="Supprimer"
+                                        aria-label="Supprimer"
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#delete${e.id()}|">
+
+                                    <i data-lucide="trash-2"></i>
+
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- LISTE VIDE -->
+
+                    <tr th:if="${#lists.isEmpty(entreprises)}">
+
+                        <td colspan="6">
+
+                            <div class="students-empty">
+
+                                <i data-lucide="building-2"></i>
+
+                                <h5>Aucune entreprise trouvée</h5>
+
+                                <p>Ajoutez une entreprise ou
+                                   modifiez vos filtres.</p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGINATION -->
+
+        <div class="students-pagination">
+
+            <span th:text="|Affichage de ${debut} à ${fin}
+                sur ${totalElements} entreprises|">
+            </span>
+
+            <div class="student-page-links"
+                 th:if="${totalPages > 0}">
+
+                <a th:if="${currentPage > 0}"
+                   th:href="@{/admin/entreprises(
+                       page=${currentPage - 1},
+                       keyword=${keyword},
+                       statut=${statut})}">
+
+                    <i data-lucide="chevron-left"></i>
+
+                </a>
+
+                <a th:each="p : ${#numbers.sequence(0, totalPages - 1)}"
+                   th:href="@{/admin/entreprises(
+                       page=${p},
+                       keyword=${keyword},
+                       statut=${statut})}"
+                   th:classappend="${p == currentPage ? 'active' : ''}"
+                   th:text="${p + 1}">
+                </a>
+
+                <a th:if="${currentPage + 1 < totalPages}"
+                   th:href="@{/admin/entreprises(
+                       page=${currentPage + 1},
+                       keyword=${keyword},
+                       statut=${statut})}">
+
+                    <i data-lucide="chevron-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODALS -->
+
+    <div th:each="e : ${entreprises}">
+
+        <!-- DETAILS -->
+
+        <div class="modal fade"
+             th:id="|details${e.id()}|"
+             tabindex="-1">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">
+                            Informations de l'entreprise
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Fermer">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="student-identity mb-4">
+
+                            <div class="student-avatar"
+                                 th:text="${e.initiales()}">
+                            </div>
+
+                            <div>
+
+                                <strong th:text="${e.nom()}">
+                                </strong>
+
+                                <small th:text="${e.statut()}">
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <dl class="row">
+
+                            <dt class="col-4">Adresse</dt>
+                            <dd class="col-8"
+                                th:text="${e.adresse()}">
+                            </dd>
+
+                            <dt class="col-4">Email</dt>
+                            <dd class="col-8 text-break"
+                                th:text="${#strings.isEmpty(e.email())
+                                    ? 'Non renseigné'
+                                    : e.email()}">
+                            </dd>
+
+                            <dt class="col-4">Téléphone</dt>
+                            <dd class="col-8"
+                                th:text="${#strings.isEmpty(e.telephone())
+                                    ? 'Non renseigné'
+                                    : e.telephone()}">
+                            </dd>
+
+                            <dt class="col-4">Stages</dt>
+                            <dd class="col-8"
+                                th:text="${e.stages()}">
+                            </dd>
+
+                        </dl>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+
+                            Fermer
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SUPPRESSION -->
+
+        <div class="modal fade"
+             th:id="|delete${e.id()}|"
+             tabindex="-1">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title text-danger">
+                            Supprimer une entreprise
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Fermer">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <p>
+                            Voulez-vous vraiment supprimer
+                            <strong th:text="${e.nom()}"></strong> ?
+                        </p>
+
+                        <p class="text-danger">
+                            Cette action est irréversible.
+                        </p>
+
+                        <div th:if="${e.stages() > 0}"
+                             class="alert alert-warning">
+
+                            Cette entreprise accueille des stages.
+                            Elle ne peut pas être supprimée.
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+
+                            Annuler
+
+                        </button>
+
+                        <form method="post"
+                              th:action="@{/admin/entreprises/{id}/supprimer(id=${e.id()})}">
+
+                            <button type="submit"
+                                    class="btn btn-danger"
+                                    th:disabled="${e.stages() > 0}">
+
+                                Supprimer
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

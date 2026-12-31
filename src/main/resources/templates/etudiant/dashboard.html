@@ -1,18 +1,495 @@
+
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>StageFlow | Dashboard</title>
-</head>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(
+          'Tableau de bord',
+          'dashboard',
+          ~{::section})}">
+
 <body>
 
-    <h1>Bienvenue, <span th:text="${username}"></span></h1>
+<section id="etudiantDashboard">
 
-    <p>Votre rôle : <strong th:text="${role}"></strong></p>
+    <!-- BIENVENUE -->
 
-    <form th:action="@{/logout}" method="post">
-        <button type="submit">Déconnexion</button>
-    </form>
+    <div class="teacher-welcome">
+
+        <div>
+
+            <span class="teacher-eyebrow">
+                MON PARCOURS ACADÉMIQUE
+            </span>
+
+            <h1>
+                Bienvenue,
+                <span th:text="${prenom}"></span> !
+            </h1>
+
+            <p>
+                Suivez votre stage, vos progressions
+                et vos échanges avec votre encadrant.
+            </p>
+
+            <div class="student-profile-tags">
+
+                <span class="teacher-specialite">
+                    <i data-lucide="graduation-cap"></i>
+                    <span th:text="${filiere}"></span>
+                </span>
+
+                <span class="teacher-specialite">
+                    <i data-lucide="book-open"></i>
+                    <span th:text="${niveau}"></span>
+                </span>
+
+                <span class="teacher-specialite">
+                    <i data-lucide="id-card"></i>
+                    <span th:text="${matricule}"></span>
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="teacher-welcome-icon">
+            <i data-lucide="graduation-cap"></i>
+        </div>
+
+    </div>
+
+    <!-- STATISTIQUES -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-xl-3 col-md-6">
+            <div class="teacher-card">
+
+                <div class="teacher-icon purple">
+                    <i data-lucide="briefcase"></i>
+                </div>
+
+                <p>Mes stages</p>
+
+                <h2 th:text="${totalStages}">0</h2>
+
+                <small>
+                    <span th:text="${stagesEnCours}">0</span>
+                    stage(s) en cours
+                </small>
+
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="teacher-card">
+
+                <div class="teacher-icon green">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                </div>
+
+                <p>Mes progressions</p>
+
+                <h2 th:text="${totalProgressions}">0</h2>
+
+                <small>
+                    <span th:text="${progressionsValidees}">0</span>
+                    progression(s) validée(s)
+                </small>
+
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="teacher-card">
+
+                <div class="teacher-icon blue">
+                    <i data-lucide="calendar-days"></i>
+                </div>
+
+                <p>Mes réunions</p>
+
+                <h2 th:text="${totalReunions}">0</h2>
+
+                <small>Réunions d'encadrement</small>
+
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="teacher-card">
+
+                <div class="teacher-icon orange">
+                    <i data-lucide="folder-open"></i>
+                </div>
+
+                <p>Mes livrables</p>
+
+                <h2 th:text="${totalLivrables}">0</h2>
+
+                <small>Livrables déposés</small>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MES STAGES -->
+
+    <div class="teacher-panel mb-4">
+
+        <h5>
+            <i data-lucide="briefcase-business"></i>
+            Mes stages
+        </h5>
+
+        <p class="teacher-muted">
+            Informations sur votre parcours professionnel
+        </p>
+
+        <div class="teacher-empty"
+             th:if="${#lists.isEmpty(mesStages)}">
+
+            <i data-lucide="briefcase"></i>
+
+            <h6>Aucun stage enregistré</h6>
+
+            <p>
+                Votre stage apparaîtra ici après
+                son enregistrement par l'administrateur.
+            </p>
+
+        </div>
+
+        <div class="student-stage-card"
+             th:each="s : ${mesStages}">
+
+            <div class="student-stage-heading">
+
+                <h5 th:text="${s.sujet()}"></h5>
+
+                <span class="teacher-status"
+                      th:classappend="${s.statutClass()}"
+                      th:text="${s.statut()}">
+                </span>
+
+            </div>
+
+            <div class="row g-3 mt-2">
+
+                <div class="col-md-6">
+
+                    <div class="student-stage-info">
+
+                        <i data-lucide="building-2"></i>
+
+                        <div>
+                            <small>Entreprise</small>
+                            <strong th:text="${s.entreprise()}">
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="student-stage-info">
+
+                        <i data-lucide="user-round"></i>
+
+                        <div>
+                            <small>Encadrant académique</small>
+                            <strong th:text="${s.encadreur()}">
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="student-stage-info">
+
+                        <i data-lucide="calendar"></i>
+
+                        <div>
+                            <small>Date de début</small>
+                            <strong th:text="${s.dateDebut()}">
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="student-stage-info">
+
+                        <i data-lucide="calendar-check"></i>
+
+                        <div>
+                            <small>Date de fin</small>
+                            <strong th:text="${s.dateFin()}">
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- VALIDATION ET REUNIONS -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-xl-6">
+
+            <div class="teacher-panel h-100">
+
+                <h5>
+                    <i data-lucide="chart-pie"></i>
+                    Validation de mes progressions
+                </h5>
+
+                <p class="teacher-muted">
+                    Suivi des validations de votre encadrant
+                </p>
+
+                <div class="student-validation">
+
+                    <strong class="student-validation-value"
+                            th:text="${tauxValidation + ' %'}">
+                        0 %
+                    </strong>
+
+                    <div class="student-progress-track"
+                         role="progressbar"
+                         aria-label="Taux de validation"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         th:attr="aria-valuenow=${tauxValidation}">
+
+                        <div class="student-progress-fill"
+                             th:style="|width: ${tauxValidation}%|">
+                        </div>
+
+                    </div>
+
+                    <small class="teacher-muted"
+                           th:if="${totalProgressions == 0}">
+                        Aucune progression déclarée
+                    </small>
+
+                    <small class="teacher-muted"
+                           th:if="${totalProgressions > 0}"
+                           th:text="|${progressionsValidees} sur ${totalProgressions} progressions validées|">
+                    </small>
+
+                </div>
+
+                <div class="student-validation-row">
+
+                    <span>
+                        <span class="legend-dot green"></span>
+                        Validées
+                    </span>
+
+                    <strong th:text="${progressionsValidees}">
+                    </strong>
+
+                </div>
+
+                <div class="student-validation-row">
+
+                    <span>
+                        <span class="legend-dot orange"></span>
+                        En attente
+                    </span>
+
+                    <strong th:text="${progressionsEnAttente}">
+                    </strong>
+
+                </div>
+
+                <div class="student-validation-row">
+
+                    <span>
+                        <span class="legend-dot red"></span>
+                        À corriger
+                    </span>
+
+                    <strong th:text="${progressionsACorriger}">
+                    </strong>
+
+                </div>
+
+                <div class="student-observation-info">
+
+                    <i data-lucide="message-square"></i>
+
+                    <span>
+                        <strong th:text="${totalObservations}">
+                        </strong>
+                        observation(s) enregistrée(s)
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-6">
+
+            <div class="teacher-panel h-100">
+
+                <h5>
+                    <i data-lucide="calendar-clock"></i>
+                    Prochaines réunions
+                </h5>
+
+                <p class="teacher-muted">
+                    Vos prochains rendez-vous d'encadrement
+                </p>
+
+                <div class="teacher-empty"
+                     th:if="${#lists.isEmpty(prochainesReunions)}">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <h6>Aucune réunion à venir</h6>
+
+                    <p>
+                        Les réunions planifiées par votre
+                        encadrant apparaîtront ici.
+                    </p>
+
+                </div>
+
+                <div class="teacher-meeting"
+                     th:each="r : ${prochainesReunions}">
+
+                    <div class="teacher-icon purple">
+                        <i data-lucide="calendar"></i>
+                    </div>
+
+                    <div>
+
+                        <strong th:text="${r.objet()}"></strong>
+
+                        <p th:text="${r.sujetStage()}"></p>
+
+                        <small th:text="${r.dateFormatee()}">
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DERNIERES PROGRESSIONS -->
+
+    <div class="teacher-panel">
+
+        <h5>
+            <i data-lucide="clipboard-list"></i>
+            Mes dernières progressions
+        </h5>
+
+        <p class="teacher-muted">
+            Historique récent de vos déclarations
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table teacher-table align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Titre</th>
+                        <th>Date</th>
+                        <th>Avancement déclaré</th>
+                        <th>Statut</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="p : ${dernieresProgressions}">
+
+                        <td>
+
+                            <strong th:text="${p.titre()}">
+                            </strong>
+
+                            <small class="d-block teacher-muted"
+                                   th:text="${p.sujetStage()}">
+                            </small>
+
+                        </td>
+
+                        <td th:text="${p.dateFormatee()}"></td>
+
+                        <td>
+
+                            <span th:if="${p.pourcentage() != null}"
+                                  th:text="${p.pourcentage() + ' %'}">
+                            </span>
+
+                            <span class="teacher-muted"
+                                  th:if="${p.pourcentage() == null}">
+                                Non renseigné
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="teacher-status"
+                                  th:classappend="${p.statutClass()}"
+                                  th:text="${p.statut()}">
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(dernieresProgressions)}">
+
+                        <td colspan="4"
+                            class="text-center py-5 teacher-muted">
+
+                            Aucune progression déclarée.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
 
 </body>
 </html>

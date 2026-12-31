@@ -1,0 +1,1299 @@
+﻿
+/* =====================================
+   STAGEFLOW - STUDENT MANAGEMENT
+===================================== */
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-heading h2 {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--text);
+    margin: 10px 0;
+    letter-spacing: -1px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* BUTTONS */
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-primary-btn:hover:not(:disabled) {
+    filter: brightness(0.92);
+    transform: translateY(-1px);
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* DEMO NOTICE */
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-demo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-demo svg {
+    color: var(--primary);
+}
+
+/* STATISTICS */
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-stat {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    height: 100%;
+    transition: 0.2s;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(118, 84, 216, 0.08);
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-stat-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .purple {
+    background: #eee9ff;
+    color: #7654d8;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .green {
+    background: #e5f7ef;
+    color: #059669;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .orange {
+    background: #fff3df;
+    color: #d97706;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .blue {
+    background: #e5efff;
+    color: #2563eb;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-stat span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-stat strong {
+    color: var(--text);
+    font-size: 34px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+/* MAIN PANEL */
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-panel-header {
+    padding: 25px 25px 10px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-panel-header h5 {
+    color: var(--text);
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+/* SEARCH AND FILTERS */
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 25px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-search {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-search svg {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) input,
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) select {
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    padding: 0 12px;
+    outline: none;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-search input {
+    width: 100%;
+    padding-left: 40px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) input:focus,
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) select:focus {
+    border-color: var(--primary);
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-reset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--muted);
+}
+
+/* TABLE */
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-table th {
+    padding: 15px 25px;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-table td {
+    padding: 18px 25px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-table tbody tr:hover {
+    background: var(--bg);
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-identity strong,
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-identity small {
+    display: block;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-identity small {
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+/* STATUS */
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .status-green {
+    background: #e5f7ef;
+    color: #047857;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .status-orange {
+    background: #fff3df;
+    color: #b45309;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .status-blue {
+    background: #e5efff;
+    color: #1d4ed8;
+}
+
+/* ACTIONS */
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-actions {
+    display: flex;
+    gap: 6px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--primary);
+    border-radius: 8px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-actions .delete-action {
+    color: #dc2626;
+}
+
+/* PAGINATION */
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-page-links {
+    display: flex;
+    gap: 6px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-page-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-page-links a.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* EMPTY STATE */
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-empty {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+:is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-empty svg {
+    width: 42px;
+    height: 42px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    :is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-heading h2 {
+        font-size: 24px;
+    }
+
+    :is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-filters select,
+    :is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .student-search {
+        width: 100%;
+    }
+
+    :is(#etudiantsPage, #enseignantsPage, #entreprisesPage, #stagesPage, #affectationsPage, #demandesPage) .students-filters {
+        padding: 15px;
+    }
+
+} /* MODALS COMMUNS */
+
+.modal-content {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--border);
+    padding: 20px 24px;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-title {
+    font-weight: 700;
+}
+
+.modal-content .form-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.modal-content .form-control,
+.modal-content .form-select {
+    background-color: var(--bg);
+    color: var(--text);
+    border-color: var(--border);
+    border-radius: 9px;
+}
+
+.modal-content .form-check-input {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+}
+/* CORRECTION DES BOUTONS RADIO */
+
+#enseignantsPage .modal .form-check-input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    border: 1px solid var(--muted);
+    background-color: var(--surface);
+    cursor: pointer;
+}
+
+#enseignantsPage .modal .form-check-input[type="radio"]:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+#enseignantsPage .modal .form-check-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 0;
+    margin-right: 24px;
+}
+
+#enseignantsPage .modal .form-check-label {
+    cursor: pointer;
+}
+/* RADIO ET CHECKBOX - TOUS LES MODULES */
+
+:is(#etudiantsPage, #enseignantsPage,
+    #entreprisesPage, #stagesPage,
+    #affectationsPage, #demandesPage)
+.modal .form-check-input {
+
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--muted);
+    background-color: var(--surface);
+    cursor: pointer;
+}
+
+:is(#etudiantsPage, #enseignantsPage,
+    #entreprisesPage, #stagesPage,
+    #affectationsPage, #demandesPage)
+.modal .form-check-input[type="radio"] {
+
+    border-radius: 50%;
+}
+
+:is(#etudiantsPage, #enseignantsPage,
+    #entreprisesPage, #stagesPage,
+    #affectationsPage, #demandesPage)
+.modal .form-check-input:checked {
+
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.modal .form-check-inline {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 0;
+    margin-right: 24px;
+}
+/* =====================================
+   STAGE MANAGEMENT
+===================================== */
+
+#stagesPage .students-table {
+    min-width: 1050px;
+}
+
+#stagesPage .students-table th,
+#stagesPage .students-table td {
+    padding: 16px 18px;
+}
+
+#stagesPage .student-identity {
+    min-width: 220px;
+}
+
+#stagesPage .student-identity strong {
+    max-width: 240px;
+    line-height: 1.5;
+}
+
+#stagesPage .stage-period {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+#stagesPage .stage-period small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+#stagesPage .modal textarea {
+    background: var(--bg);
+    color: var(--text);
+    border-color: var(--border);
+    resize: vertical;
+    min-height: 100px;
+}
+
+#stagesPage .modal .form-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 0;
+}
+
+#stagesPage .modal .form-check-inline {
+    display: inline-flex;
+}
+
+#stagesPage .modal .form-check-input {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+}
+
+#stagesPage .modal .form-check-input[type="checkbox"] {
+    border-radius: 4px;
+}
+/* =====================================
+   AFFECTATION MANAGEMENT
+===================================== */
+
+#affectationsPage .students-table {
+    min-width: 1000px;
+}
+
+#affectationsPage .students-table td,
+#affectationsPage .students-table th {
+    padding: 16px 18px;
+}
+
+#affectationsPage .affectation-teacher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#affectationsPage .affectation-teacher svg {
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+#affectationsPage .affectation-subject {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 180px;
+    max-width: 260px;
+}
+
+#affectationsPage .affectation-subject small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+#affectationsPage .status-red {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+#affectationsPage .modal textarea {
+    background: var(--bg);
+    color: var(--text);
+    border-color: var(--border);
+    resize: vertical;
+}
+
+#affectationsPage .modal .form-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 0;
+}
+
+#affectationsPage .modal .form-check-input {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    border-radius: 4px;
+}
+
+/* =====================================
+   REQUEST MANAGEMENT
+===================================== */
+
+#demandesPage .students-table {
+    min-width: 1000px;
+}
+
+#demandesPage .students-table th,
+#demandesPage .students-table td {
+    padding: 16px 18px;
+}
+
+#demandesPage .request-pending-counter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background: #fff3df;
+    color: #b45309;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#demandesPage .request-pending-counter svg {
+    width: 18px;
+    height: 18px;
+}
+
+#demandesPage .student-stat-icon.red {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+#demandesPage .status-red {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+#demandesPage .request-type {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#demandesPage .accept-action {
+    color: #059669;
+}
+
+#demandesPage .request-detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 14px;
+    background: var(--bg);
+}
+
+#demandesPage .request-detail-heading h5 {
+    margin: 0 0 4px;
+    font-weight: 700;
+}
+
+#demandesPage .request-detail-heading small {
+    color: var(--muted);
+}
+
+#demandesPage .request-detail-heading .student-status {
+    margin-left: auto;
+}
+
+#demandesPage .request-detail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    height: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+#demandesPage .request-detail-card small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#demandesPage .request-detail-card strong {
+    font-size: 14px;
+    color: var(--text);
+}
+
+#demandesPage .request-detail-card p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+#demandesPage .modal textarea {
+    background: var(--bg);
+    color: var(--text);
+    border-color: var(--border);
+    border-radius: 10px;
+    resize: vertical;
+}
+
+/* ======================================
+   STUDENT CRUD FORMS
+====================================== */
+
+:is(#etudiantsPage, #enseignantsPage) .student-primary-btn {
+    text-decoration: none;
+}
+
+:is(#etudiantsPage, #enseignantsPage) .student-form-body {
+    padding: 26px;
+}
+
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel h5 svg {
+    color: var(--primary);
+    width: 20px;
+    height: 20px;
+}
+
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel .form-label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel input,
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel select {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel input:focus,
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(118, 84, 216, .12);
+}
+
+:is(#etudiantsPage, #enseignantsPage) .student-form-panel small.text-danger {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+:is(#etudiantsPage, #enseignantsPage) .student-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+}
+
+:is(#etudiantsPage, #enseignantsPage) .student-action-link {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--primary);
+    background: var(--surface);
+    text-decoration: none;
+}
+
+:is(#etudiantsPage, #enseignantsPage) .student-action-link:hover {
+    background: var(--primary-light);
+}
+
+:is(#etudiantsPage, #enseignantsPage) .student-action-link svg {
+    width: 16px;
+    height: 16px;
+}
+#enseignantsPage .student-form-body {
+    padding: 26px;
+}
+
+#enseignantsPage .student-form-panel .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: var(--text);
+}
+
+#enseignantsPage .student-form-panel h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#enseignantsPage .student-form-panel h5 svg {
+    color: var(--primary);
+    width: 20px;
+    height: 20px;
+}
+
+#enseignantsPage .student-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+}
+
+#enseignantsPage .student-form-panel input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(118, 84, 216, .12);
+}
+
+/* ======================================
+   ENTREPRISE CRUD
+====================================== */
+
+#entreprisesPage .student-primary-btn {
+    text-decoration: none;
+}
+
+#entreprisesPage .student-form-body {
+    padding: 26px;
+}
+
+#entreprisesPage .student-form-panel h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#entreprisesPage .student-form-panel h5 svg {
+    color: var(--primary);
+    width: 20px;
+    height: 20px;
+}
+
+#entreprisesPage .student-form-panel .form-label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+#entreprisesPage .student-form-panel input {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+#entreprisesPage .student-form-panel input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(118, 84, 216, .12);
+}
+
+#entreprisesPage .student-form-panel small.text-danger {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+#entreprisesPage .student-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+}
+
+#entreprisesPage .student-action-link {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--primary);
+    background: var(--surface);
+    text-decoration: none;
+}
+
+#entreprisesPage .student-action-link:hover {
+    background: var(--primary-light);
+}
+
+#entreprisesPage .student-action-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+#entreprisesPage .entreprise-contact {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#entreprisesPage .entreprise-contact svg {
+    width: 16px;
+    height: 16px;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+#entreprisesPage .students-table {
+    min-width: 850px;
+}
+
+@media (max-width: 576px) {
+
+    #entreprisesPage .student-form-body {
+        padding: 18px;
+    }
+
+    #entreprisesPage .student-form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* ======================================
+   STAGES CRUD
+====================================== */
+
+#stagesPage .student-primary-btn {
+    text-decoration: none;
+}
+
+#stagesPage .student-form-body {
+    padding: 26px;
+}
+
+#stagesPage .student-form-panel h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#stagesPage .student-form-panel h5 svg {
+    color: var(--primary);
+    width: 20px;
+    height: 20px;
+}
+
+#stagesPage .student-form-panel .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 9px;
+}
+
+#stagesPage .student-form-panel input:not([type="hidden"]),
+#stagesPage .student-form-panel select,
+#stagesPage .student-form-panel textarea {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--text);
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+#stagesPage .student-form-panel textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#stagesPage .student-form-panel input:focus,
+#stagesPage .student-form-panel select:focus,
+#stagesPage .student-form-panel textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(118, 84, 216, .12);
+}
+
+#stagesPage .student-form-panel select:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+#stagesPage .student-form-panel small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+#stagesPage .student-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+}
+
+#stagesPage .student-action-link {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--primary);
+    background: var(--surface);
+    text-decoration: none;
+}
+
+#stagesPage .student-action-link:hover {
+    background: var(--primary-light);
+}
+
+#stagesPage .student-action-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+#stagesPage .student-stat-icon.red {
+    color: #dc2626;
+    background: rgba(220, 38, 38, .1);
+}
+
+#stagesPage .status-red {
+    background: rgba(220, 38, 38, .1);
+    color: #dc2626;
+}
+
+#stagesPage .stage-period {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+#stagesPage .stage-period small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#stagesPage .stage-detail-banner {
+    padding: 20px;
+    background: var(--primary-light);
+    border-radius: 12px;
+}
+
+#stagesPage .stage-detail-banner h5 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+#stagesPage .stage-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+#stagesPage .students-table {
+    min-width: 1100px;
+}
+
+#stagesPage .student-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+#stagesPage .student-actions button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+
+    #stagesPage .student-form-body {
+        padding: 18px;
+    }
+
+    #stagesPage .student-form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* ======================================
+   AFFECTATIONS
+====================================== */
+
+#affectationsPage .student-primary-btn {
+    text-decoration: none;
+}
+
+#affectationsPage .student-form-body {
+    padding: 26px;
+}
+
+#affectationsPage .student-form-panel h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#affectationsPage .student-form-panel h5 svg {
+    width: 20px;
+    height: 20px;
+    color: var(--primary);
+}
+
+#affectationsPage .student-form-panel .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: var(--text);
+}
+
+#affectationsPage .student-form-panel select {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--text);
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+#affectationsPage .student-form-panel select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(118, 84, 216, .12);
+}
+
+#affectationsPage .student-form-panel small {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+#affectationsPage .student-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-bottom: 24px;
+}
+
+#affectationsPage .student-action-link {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--primary);
+    text-decoration: none;
+}
+
+#affectationsPage .student-action-link:hover {
+    background: var(--primary-light);
+}
+
+#affectationsPage .student-action-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+#affectationsPage .affectation-teacher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#affectationsPage .affectation-teacher svg {
+    width: 16px;
+    height: 16px;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+#affectationsPage .affectation-subject {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#affectationsPage .affectation-subject small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#affectationsPage .students-table {
+    min-width: 1000px;
+}
+
+/* CHARGE D'ENCADREMENT */
+
+#affectationsPage .affectation-workload {
+    padding: 12px 24px 24px;
+}
+
+#affectationsPage .workload-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+#affectationsPage .workload-row:last-child {
+    border-bottom: none;
+}
+
+#affectationsPage .workload-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+#affectationsPage .workload-info strong {
+    font-size: 14px;
+    color: var(--text);
+}
+
+#affectationsPage .workload-info small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+@media (max-width: 576px) {
+
+    #affectationsPage .student-form-body {
+        padding: 18px;
+    }
+
+    #affectationsPage .student-form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+
+
+
