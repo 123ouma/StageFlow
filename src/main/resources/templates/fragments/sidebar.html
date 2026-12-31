@@ -85,61 +85,56 @@
 
         <!-- Menu enseignant -->
         <div th:if="${role == 'Enseignant'}">
-
             <span class="nav-label">ENCADREMENT</span>
-
-            <a class="nav-link disabled-link">
-                <i data-lucide="users"></i>
-                Mes étudiants
+            <a th:href="@{/enseignant/suivi/stages}" class="nav-link"
+               th:classappend="${activePage == 'stages' ? 'active' : ''}">
+                <i data-lucide="briefcase-business"></i> Mes stages
             </a>
-
-            <a class="nav-link disabled-link">
-                <i data-lucide="calendar-days"></i>
-                Réunions
+            <a th:href="@{/enseignant/suivi/etudiants}" class="nav-link"
+               th:classappend="${activePage == 'etudiants' ? 'active' : ''}">
+                <i data-lucide="users"></i> Mes étudiants
             </a>
-
-            <a class="nav-link disabled-link">
-                <i data-lucide="message-square"></i>
-                Observations
+            <a th:href="@{/enseignant/suivi/reunions}" class="nav-link"
+               th:classappend="${activePage == 'reunions' ? 'active' : ''}">
+                <i data-lucide="calendar-days"></i> Réunions
             </a>
-
-            <a class="nav-link disabled-link">
-                <i data-lucide="folder-open"></i>
-                Livrables
+            <a th:href="@{/enseignant/suivi/progressions}" class="nav-link"
+               th:classappend="${activePage == 'progressions' ? 'active' : ''}">
+                <i data-lucide="chart-no-axes-combined"></i> Progressions
             </a>
-
+            <a th:href="@{/enseignant/suivi/observations}" class="nav-link"
+               th:classappend="${activePage == 'observations' ? 'active' : ''}">
+                <i data-lucide="message-square"></i> Observations
+            </a>
+            <a th:href="@{/enseignant/suivi/livrables}" class="nav-link"
+               th:classappend="${activePage == 'livrables' ? 'active' : ''}">
+                <i data-lucide="folder-open"></i> Livrables
+            </a>
         </div>
 
         <!-- Menu étudiant -->
         <div th:if="${role == 'Étudiant'}">
-
             <span class="nav-label">MON PARCOURS</span>
-
-            <a class="nav-link disabled-link">
-                <i data-lucide="briefcase-business"></i>
-                Mon stage
+            <a th:href="@{/etudiant/suivi/stages}" class="nav-link"
+               th:classappend="${activePage == 'stages' ? 'active' : ''}">
+                <i data-lucide="briefcase-business"></i> Mon stage
             </a>
-
-            <a class="nav-link disabled-link">
-                <i data-lucide="chart-no-axes-combined"></i>
-                Ma progression
+            <a th:href="@{/etudiant/suivi/progressions}" class="nav-link"
+               th:classappend="${activePage == 'progressions' ? 'active' : ''}">
+                <i data-lucide="chart-no-axes-combined"></i> Ma progression
             </a>
-
-            <a class="nav-link disabled-link">
-                <i data-lucide="calendar-days"></i>
-                Mes réunions
+            <a th:href="@{/etudiant/suivi/reunions}" class="nav-link"
+               th:classappend="${activePage == 'reunions' ? 'active' : ''}">
+                <i data-lucide="calendar-days"></i> Mes réunions
             </a>
-
-            <a class="nav-link disabled-link">
-                <i data-lucide="file-text"></i>
-                Mes livrables
+            <a th:href="@{/etudiant/suivi/livrables}" class="nav-link"
+               th:classappend="${activePage == 'livrables' ? 'active' : ''}">
+                <i data-lucide="file-text"></i> Mes livrables
             </a>
-
-            <a class="nav-link disabled-link">
-                <i data-lucide="file-warning"></i>
-                Mes demandes
+            <a th:href="@{/etudiant/suivi/observations}" class="nav-link"
+               th:classappend="${activePage == 'observations' ? 'active' : ''}">
+                <i data-lucide="message-square"></i> Observations
             </a>
-
         </div>
 
     </nav>

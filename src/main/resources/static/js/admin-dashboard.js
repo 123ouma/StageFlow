@@ -10,21 +10,44 @@ document.addEventListener("DOMContentLoaded", () => {
     const periodSelect =
         document.getElementById("chartPeriod");
 
-    if (!stagesCanvas || !statusCanvas || !window.Chart) {
+    const dashboardData =
+        document.getElementById("dashboardData");
+
+    if (!stagesCanvas || !statusCanvas
+        || !dashboardData || !window.Chart) {
         return;
     }
 
-    // DONNEES TEMPORAIRES DE DEMONSTRATION
+    // DONNEES REELLES DU BACKEND
 
-    const months = [
-        "Juil.", "Août", "Sept.",
-        "Oct.", "Nov.", "Déc."
+    const months =
+        dashboardData.dataset.months.split("|");
+
+    const debuts =
+        dashboardData.dataset.debuts
+            .split(",").map(Number);
+
+    const fins =
+        dashboardData.dataset.fins
+            .split(",").map(Number);
+
+    const statusValues = [
+
+        Number(dashboardData.dataset.enCours || 0),
+
+        Number(dashboardData.dataset.termines || 0),
+
+        Number(dashboardData.dataset.planifies || 0),
+
+        Number(dashboardData.dataset.annules || 0)
+
     ];
 
-    const assigned = [12, 18, 24, 20, 28, 26];
-    const completed = [5, 8, 10, 12, 16, 24];
+    const total = statusValues.reduce(
+        (sum, value) => sum + value, 0);
 
     function getColor(variable) {
+
         return getComputedStyle(document.documentElement)
             .getPropertyValue(variable)
             .trim();
@@ -35,32 +58,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
     Chart.defaults.font.size = 11;
 
-    // BAR CHART
+    const animationDuration = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches ? 0 : 700;
+
+    // GRAPHIQUE MENSUEL
 
     const stagesChart = new Chart(stagesCanvas, {
 
         type: "bar",
 
         data: {
+
             labels: months,
+
             datasets: [
+
                 {
-                    label: "Stages affectés",
-                    data: assigned,
+                    label: "Débuts prévus",
+                    data: debuts,
                     backgroundColor: "#7654d8",
                     borderRadius: 6,
                     borderSkipped: false,
                     maxBarThickness: 26
                 },
+
                 {
-                    label: "Stages terminés",
-                    data: completed,
+                    label: "Stages terminés (fin prévue)",
+                    data: fins,
                     backgroundColor: "#c4b5fd",
                     borderRadius: 6,
                     borderSkipped: false,
                     maxBarThickness: 26
                 }
+
             ]
+
         },
 
         options: {
@@ -74,49 +107,63 @@ document.addEventListener("DOMContentLoaded", () => {
             },
 
             animation: {
-                duration: window.matchMedia(
-                    "(prefers-reduced-motion: reduce)"
-                ).matches ? 0 : 700
+                duration: animationDuration
             },
 
             plugins: {
+
                 legend: {
+
                     position: "bottom",
+
                     labels: {
                         color: getColor("--muted"),
                         usePointStyle: true,
                         pointStyle: "circle",
                         padding: 20
                     }
+
                 }
+
             },
 
             scales: {
 
                 x: {
+
                     grid: {
                         display: false
                     },
+
                     border: {
                         display: false
                     },
+
                     ticks: {
                         color: getColor("--muted")
                     }
+
                 },
 
                 y: {
+
                     beginAtZero: true,
+
+                    suggestedMax: 1,
+
                     border: {
                         display: false
                     },
+
                     grid: {
                         color: getColor("--border")
                     },
+
                     ticks: {
                         color: getColor("--muted"),
-                        stepSize: 10
+                        precision: 0
                     }
+
                 }
 
             }
@@ -125,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    // DOUGHNUT CHART
+    // GRAPHIQUE DES STATUTS
 
     const statusChart = new Chart(statusCanvas, {
 
@@ -133,23 +180,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
         data: {
 
-            labels: [
-                "En cours",
-                "Terminés",
-                "En attente"
-            ],
+            labels: total === 0
+                ? ["Aucun stage"]
+                : [
+                    "En cours",
+                    "Terminés",
+                    "Planifiés",
+                    "Annulés"
+                ],
 
             datasets: [{
-                data: [96, 24, 8],
-                backgroundColor: [
-                    "#7654d8",
-                    "#10b981",
-                    "#f59e0b"
-                ],
+
+                data: total === 0
+                    ? [1]
+                    : statusValues,
+
+                backgroundColor: total === 0
+                    ? [getColor("--border")]
+                    : [
+                        "#7654d8",
+                        "#10b981",
+                        "#f59e0b",
+                        "#ef4444"
+                    ],
+
                 borderColor: getColor("--surface"),
+
                 borderWidth: 4,
+
                 borderRadius: 5,
+
                 hoverOffset: 5
+
             }]
 
         },
@@ -157,45 +219,52 @@ document.addEventListener("DOMContentLoaded", () => {
         options: {
 
             responsive: true,
+
             maintainAspectRatio: false,
+
             cutout: "78%",
 
             animation: {
-                duration: window.matchMedia(
-                    "(prefers-reduced-motion: reduce)"
-                ).matches ? 0 : 700
+                duration: animationDuration
             },
 
             plugins: {
+
                 legend: {
                     display: false
+                },
+
+                tooltip: {
+                    enabled: total > 0
                 }
+
             }
 
         }
 
     });
 
-    // PERIOD FILTER
+    // FILTRE PAR PERIODE
 
     periodSelect?.addEventListener("change", () => {
 
-        const count = Number(periodSelect.value);
+        const count =
+            Number(periodSelect.value) === 3 ? 3 : 6;
 
         stagesChart.data.labels =
             months.slice(-count);
 
         stagesChart.data.datasets[0].data =
-            assigned.slice(-count);
+            debuts.slice(-count);
 
         stagesChart.data.datasets[1].data =
-            completed.slice(-count);
+            fins.slice(-count);
 
         stagesChart.update();
 
     });
 
-    // DARK MODE SUPPORT
+    // DARK MODE
 
     const themeObserver = new MutationObserver(() => {
 
@@ -212,14 +281,30 @@ document.addEventListener("DOMContentLoaded", () => {
         statusChart.data.datasets[0].borderColor =
             getColor("--surface");
 
+        if (total === 0) {
+
+            statusChart.data.datasets[0].backgroundColor =
+                [border];
+
+        }
+
         stagesChart.update("none");
+
         statusChart.update("none");
 
     });
 
     themeObserver.observe(document.documentElement, {
+
         attributes: true,
+
         attributeFilter: ["data-theme"]
+
     });
 
+});
+window.addEventListener("load", () => {
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
 });

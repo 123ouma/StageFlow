@@ -1,0 +1,140 @@
+
+#etudiantDashboard .student-profile-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+#etudiantDashboard .student-stage-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg);
+    padding: 24px;
+    margin-top: 20px;
+}
+
+#etudiantDashboard .student-stage-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+#etudiantDashboard .student-stage-heading h5 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+}
+
+#etudiantDashboard .student-stage-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+}
+
+#etudiantDashboard .student-stage-info > svg {
+    width: 22px;
+    height: 22px;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+#etudiantDashboard .student-stage-info small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+#etudiantDashboard .student-stage-info strong {
+    font-size: 14px;
+    color: var(--text);
+}
+
+#etudiantDashboard .student-validation {
+    padding: 20px 0 25px;
+}
+
+#etudiantDashboard .student-validation-value {
+    display: block;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+#etudiantDashboard .student-progress-track {
+    height: 12px;
+    width: 100%;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+#etudiantDashboard .student-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7654d8, #a78bfa);
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+#etudiantDashboard .student-validation-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+#etudiantDashboard .student-validation-row > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#etudiantDashboard .student-observation-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+#etudiantDashboard .student-observation-info svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+
+    #etudiantDashboard .student-stage-card {
+        padding: 18px;
+    }
+
+    #etudiantDashboard .student-stage-heading {
+        flex-wrap: wrap;
+    }
+
+    #etudiantDashboard .student-validation-value {
+        font-size: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #etudiantDashboard .student-progress-fill {
+        transition: none;
+    }
+}

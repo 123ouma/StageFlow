@@ -1,310 +1,203 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const stagesCanvas =
-        document.getElementById("stagesChart");
+    const root = document.documentElement;
 
-    const statusCanvas =
-        document.getElementById("statusChart");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    const menuToggle = document.getElementById("menuToggle");
+    const themeToggle = document.getElementById("themeToggle");
+    const currentDate = document.getElementById("currentDate");
 
-    const periodSelect =
-        document.getElementById("chartPeriod");
+    // ==========================================
+    // ICONES LUCIDE
+    // ==========================================
 
-    const dashboardData =
-        document.getElementById("dashboardData");
+    function refreshIcons() {
 
-    if (!stagesCanvas || !statusCanvas
-        || !dashboardData || !window.Chart) {
-        return;
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+
     }
 
-    // DONNEES REELLES DU BACKEND
+    // ==========================================
+    // MODE SOMBRE / MODE CLAIR
+    // ==========================================
 
-    const months =
-        dashboardData.dataset.months.split("|");
+    function applyTheme(theme) {
 
-    const debuts =
-        dashboardData.dataset.debuts
-            .split(",").map(Number);
+        const isDark = theme === "dark";
 
-    const fins =
-        dashboardData.dataset.fins
-            .split(",").map(Number);
+        root.setAttribute("data-theme", theme);
+        root.setAttribute("data-bs-theme", theme);
 
-    const statusValues = [
+        if (themeToggle) {
 
-        Number(dashboardData.dataset.enCours || 0),
+            themeToggle.innerHTML = isDark
+                ? '<i data-lucide="sun"></i>'
+                : '<i data-lucide="moon"></i>';
 
-        Number(dashboardData.dataset.termines || 0),
+            themeToggle.setAttribute(
+                "aria-label",
+                isDark
+                    ? "Activer le mode clair"
+                    : "Activer le mode sombre"
+            );
 
-        Number(dashboardData.dataset.planifies || 0),
+            themeToggle.setAttribute(
+                "aria-pressed",
+                String(isDark)
+            );
 
-        Number(dashboardData.dataset.annules || 0)
+            themeToggle.title = isDark
+                ? "Activer le mode clair"
+                : "Activer le mode sombre";
 
-    ];
+        }
 
-    const total = statusValues.reduce(
-        (sum, value) => sum + value, 0);
+        refreshIcons();
 
-    function getColor(variable) {
-
-        return getComputedStyle(document.documentElement)
-            .getPropertyValue(variable)
-            .trim();
     }
 
-    Chart.defaults.font.family =
-        "'Plus Jakarta Sans', sans-serif";
+    // RECUPERATION DU THEME ENREGISTRE
 
-    Chart.defaults.font.size = 11;
+    let savedTheme = null;
 
-    const animationDuration = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches ? 0 : 700;
+    try {
 
-    // GRAPHIQUE MENSUEL
+        savedTheme = localStorage.getItem(
+            "stageflow-theme"
+        );
 
-    const stagesChart = new Chart(stagesCanvas, {
+    } catch (error) {
 
-        type: "bar",
+        console.warn("Stockage local indisponible.");
 
-        data: {
+    }
 
-            labels: months,
+    applyTheme(
+        savedTheme === "dark" ? "dark" : "light"
+    );
 
-            datasets: [
+    // CHANGEMENT DU THEME
 
-                {
-                    label: "Débuts prévus",
-                    data: debuts,
-                    backgroundColor: "#7654d8",
-                    borderRadius: 6,
-                    borderSkipped: false,
-                    maxBarThickness: 26
-                },
+    themeToggle?.addEventListener("click", () => {
 
-                {
-                    label: "Stages terminés (fin prévue)",
-                    data: fins,
-                    backgroundColor: "#c4b5fd",
-                    borderRadius: 6,
-                    borderSkipped: false,
-                    maxBarThickness: 26
-                }
+        const currentTheme =
+            root.getAttribute("data-theme");
 
-            ]
+        const nextTheme =
+            currentTheme === "dark" ? "light" : "dark";
 
-        },
+        try {
 
-        options: {
+            localStorage.setItem(
+                "stageflow-theme", nextTheme
+            );
 
-            responsive: true,
-            maintainAspectRatio: false,
+        } catch (error) {
 
-            interaction: {
-                mode: "index",
-                intersect: false
-            },
+            console.warn("Theme non sauvegarde.");
 
-            animation: {
-                duration: animationDuration
-            },
+        }
 
-            plugins: {
+        applyTheme(nextTheme);
 
-                legend: {
+    });
 
-                    position: "bottom",
+    // ==========================================
+    // SIDEBAR RESPONSIVE
+    // ==========================================
 
-                    labels: {
-                        color: getColor("--muted"),
-                        usePointStyle: true,
-                        pointStyle: "circle",
-                        padding: 20
-                    }
+    function openSidebar() {
 
-                }
+        sidebar?.classList.add("open");
+        overlay?.classList.add("visible");
 
-            },
+        menuToggle?.setAttribute(
+            "aria-expanded", "true"
+        );
 
-            scales: {
+    }
 
-                x: {
+    function closeSidebar() {
 
-                    grid: {
-                        display: false
-                    },
+        sidebar?.classList.remove("open");
+        overlay?.classList.remove("visible");
 
-                    border: {
-                        display: false
-                    },
+        menuToggle?.setAttribute(
+            "aria-expanded", "false"
+        );
 
-                    ticks: {
-                        color: getColor("--muted")
-                    }
+    }
 
-                },
+    menuToggle?.addEventListener("click", () => {
 
-                y: {
+        if (sidebar?.classList.contains("open")) {
 
-                    beginAtZero: true,
+            closeSidebar();
 
-                    suggestedMax: 1,
+        } else {
 
-                    border: {
-                        display: false
-                    },
-
-                    grid: {
-                        color: getColor("--border")
-                    },
-
-                    ticks: {
-                        color: getColor("--muted"),
-                        precision: 0
-                    }
-
-                }
-
-            }
+            openSidebar();
 
         }
 
     });
 
-    // GRAPHIQUE DES STATUTS
+    overlay?.addEventListener(
+        "click", closeSidebar
+    );
 
-    const statusChart = new Chart(statusCanvas, {
+    document.addEventListener("keydown", event => {
 
-        type: "doughnut",
+        if (event.key === "Escape") {
 
-        data: {
-
-            labels: total === 0
-                ? ["Aucun stage"]
-                : [
-                    "En cours",
-                    "Terminés",
-                    "Planifiés",
-                    "Annulés"
-                ],
-
-            datasets: [{
-
-                data: total === 0
-                    ? [1]
-                    : statusValues,
-
-                backgroundColor: total === 0
-                    ? [getColor("--border")]
-                    : [
-                        "#7654d8",
-                        "#10b981",
-                        "#f59e0b",
-                        "#ef4444"
-                    ],
-
-                borderColor: getColor("--surface"),
-
-                borderWidth: 4,
-
-                borderRadius: 5,
-
-                hoverOffset: 5
-
-            }]
-
-        },
-
-        options: {
-
-            responsive: true,
-
-            maintainAspectRatio: false,
-
-            cutout: "78%",
-
-            animation: {
-                duration: animationDuration
-            },
-
-            plugins: {
-
-                legend: {
-                    display: false
-                },
-
-                tooltip: {
-                    enabled: total > 0
-                }
-
-            }
+            closeSidebar();
 
         }
 
     });
 
-    // FILTRE PAR PERIODE
+    // ==========================================
+    // DATE ACTUELLE DANS LE HEADER
+    // ==========================================
 
-    periodSelect?.addEventListener("change", () => {
+    if (currentDate) {
 
-        const count =
-            Number(periodSelect.value) === 3 ? 3 : 6;
+        currentDate.textContent =
+            new Date().toLocaleDateString("fr-FR", {
 
-        stagesChart.data.labels =
-            months.slice(-count);
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
 
-        stagesChart.data.datasets[0].data =
-            debuts.slice(-count);
+            });
 
-        stagesChart.data.datasets[1].data =
-            fins.slice(-count);
+    }
 
-        stagesChart.update();
+    // ==========================================
+    // INITIALISATION DES ICONES
+    // ==========================================
 
-    });
+    refreshIcons();
 
-    // DARK MODE
-
-    const themeObserver = new MutationObserver(() => {
-
-        const muted = getColor("--muted");
-        const border = getColor("--border");
-
-        stagesChart.options.scales.x.ticks.color = muted;
-        stagesChart.options.scales.y.ticks.color = muted;
-        stagesChart.options.scales.y.grid.color = border;
-
-        stagesChart.options.plugins.legend.labels.color =
-            muted;
-
-        statusChart.data.datasets[0].borderColor =
-            getColor("--surface");
-
-        if (total === 0) {
-
-            statusChart.data.datasets[0].backgroundColor =
-                [border];
-
-        }
-
-        stagesChart.update("none");
-
-        statusChart.update("none");
-
-    });
-
-    themeObserver.observe(document.documentElement, {
-
-        attributes: true,
-
-        attributeFilter: ["data-theme"]
-
-    });
+    console.log(
+        "StageFlow : interface globale initialisee."
+    );
 
 });
+
+// CHARGEMENT FINAL DES ICONES
+
 window.addEventListener("load", () => {
+
     if (window.lucide) {
+
         window.lucide.createIcons();
+
     }
+
 });

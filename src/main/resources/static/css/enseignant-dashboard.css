@@ -1,0 +1,311 @@
+﻿
+/* DASHBOARDS ENSEIGNANT ET ETUDIANT */
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-welcome {
+    background: linear-gradient(120deg, #7654d8, #9478e9);
+    border-radius: 20px;
+    padding: 32px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    opacity: .85;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-welcome h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-welcome p {
+    font-size: 14px;
+    opacity: .9;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-specialite {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,.16);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-specialite svg {
+    width: 16px;
+    height: 16px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-welcome-icon svg {
+    width: 100px;
+    height: 100px;
+    opacity: .35;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-card,
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    color: var(--text);
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-card {
+    height: 100%;
+    transition: transform .2s, box-shadow .2s;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(118,84,216,.09);
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-icon.purple {
+    background: #eee9ff;
+    color: #7654d8;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-icon.green {
+    background: #e0f5ed;
+    color: #059669;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-icon.blue {
+    background: #e4edff;
+    color: #2563eb;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-icon.orange {
+    background: #fff1dc;
+    color: #d97706;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-card h2 {
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-card small,
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-muted {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-panel h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-panel h5 svg {
+    width: 21px;
+    color: var(--primary);
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-chart {
+    position: relative;
+    height: 220px;
+    margin: 25px auto;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-chart-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-chart-center strong {
+    display: block;
+    font-size: 32px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-chart-center small {
+    color: var(--muted);
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-legend strong {
+    margin-left: auto;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .legend-dot.purple {
+    background: #7654d8;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .legend-dot.green {
+    background: #10b981;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .legend-dot.orange {
+    background: #f59e0b;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .legend-dot.red {
+    background: #ef4444;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-empty {
+    text-align: center;
+    padding: 55px 15px;
+    color: var(--muted);
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-empty svg {
+    width: 45px;
+    height: 45px;
+    color: var(--primary);
+    margin-bottom: 18px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-empty p {
+    font-size: 13px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-meeting {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-meeting .teacher-icon {
+    margin-bottom: 0;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-meeting p {
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-meeting small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-table {
+    --bs-table-bg: var(--surface);
+    --bs-table-color: var(--text);
+    --bs-table-border-color: var(--border);
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-size: 13px;
+    min-width: 650px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-table th {
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    padding: 16px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-table td {
+    padding: 18px 16px;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-status.pending {
+    background: #fff1dc;
+    color: #b45309;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-status.ongoing {
+    background: #eee9ff;
+    color: #7654d8;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-status.completed {
+    background: #e0f5ed;
+    color: #047857;
+}
+
+:is(#enseignantDashboard, #etudiantDashboard) .teacher-status.cancelled {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+@media (max-width: 768px) {
+
+    :is(#enseignantDashboard, #etudiantDashboard) .teacher-welcome {
+        padding: 24px;
+    }
+
+    :is(#enseignantDashboard, #etudiantDashboard) .teacher-welcome h1 {
+        font-size: 24px;
+    }
+
+    :is(#enseignantDashboard, #etudiantDashboard) .teacher-welcome-icon {
+        display: none;
+    }
+
+    :is(#enseignantDashboard, #etudiantDashboard) .teacher-panel {
+        padding: 18px;
+    }
+}
