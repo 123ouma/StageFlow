@@ -1137,6 +1137,163 @@
     }
 }
 
+/* ======================================
+   AFFECTATIONS
+====================================== */
+
+#affectationsPage .student-primary-btn {
+    text-decoration: none;
+}
+
+#affectationsPage .student-form-body {
+    padding: 26px;
+}
+
+#affectationsPage .student-form-panel h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#affectationsPage .student-form-panel h5 svg {
+    width: 20px;
+    height: 20px;
+    color: var(--primary);
+}
+
+#affectationsPage .student-form-panel .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: var(--text);
+}
+
+#affectationsPage .student-form-panel select {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--text);
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+#affectationsPage .student-form-panel select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(118, 84, 216, .12);
+}
+
+#affectationsPage .student-form-panel small {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+#affectationsPage .student-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-bottom: 24px;
+}
+
+#affectationsPage .student-action-link {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--primary);
+    text-decoration: none;
+}
+
+#affectationsPage .student-action-link:hover {
+    background: var(--primary-light);
+}
+
+#affectationsPage .student-action-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+#affectationsPage .affectation-teacher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#affectationsPage .affectation-teacher svg {
+    width: 16px;
+    height: 16px;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+#affectationsPage .affectation-subject {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#affectationsPage .affectation-subject small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#affectationsPage .students-table {
+    min-width: 1000px;
+}
+
+/* CHARGE D'ENCADREMENT */
+
+#affectationsPage .affectation-workload {
+    padding: 12px 24px 24px;
+}
+
+#affectationsPage .workload-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+#affectationsPage .workload-row:last-child {
+    border-bottom: none;
+}
+
+#affectationsPage .workload-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+#affectationsPage .workload-info strong {
+    font-size: 14px;
+    color: var(--text);
+}
+
+#affectationsPage .workload-info small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+@media (max-width: 576px) {
+
+    #affectationsPage .student-form-body {
+        padding: 18px;
+    }
+
+    #affectationsPage .student-form-actions {
+        flex-wrap: wrap;
+    }
+}
+
 
 
 

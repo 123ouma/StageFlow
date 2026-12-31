@@ -23,28 +23,47 @@
 
             <h2>Gestion des affectations</h2>
 
-            <p>
-                Associez les étudiants à leurs encadreurs
-                et organisez le suivi des stages.
-            </p>
+            <p>Associez les étudiants à leurs encadreurs
+               et organisez le suivi des stages.</p>
 
         </div>
 
-        <button class="student-primary-btn"
-                type="button"
-                data-bs-toggle="modal"
-                data-bs-target="#addAffectationModal">
+        <a th:href="@{/admin/affectations/nouveau}"
+           class="student-primary-btn">
 
             <i data-lucide="user-round-plus"></i>
             Nouvelle affectation
 
+        </a>
+
+    </div>
+
+    <!-- MESSAGES -->
+
+    <div th:if="${success}"
+         class="alert alert-success alert-dismissible fade show">
+
+        <span th:text="${success}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fermer">
         </button>
 
     </div>
 
-    <div class="students-demo">
-        <i data-lucide="info"></i>
-        Mode démonstration — données fictives.
+    <div th:if="${error}"
+         class="alert alert-danger alert-dismissible fade show">
+
+        <span th:text="${error}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fermer">
+        </button>
+
     </div>
 
     <!-- STATISTIQUES -->
@@ -74,11 +93,9 @@
                     <i data-lucide="user-check"></i>
                 </div>
 
-                <span>Affectations confirmées</span>
+                <span>Stages affectés</span>
 
-                <strong th:text="${confirmees}">
-                    0
-                </strong>
+                <strong th:text="${affectees}">0</strong>
 
             </div>
         </div>
@@ -87,14 +104,12 @@
             <div class="student-stat">
 
                 <div class="student-stat-icon orange">
-                    <i data-lucide="clock"></i>
+                    <i data-lucide="user-x"></i>
                 </div>
 
-                <span>En attente</span>
+                <span>Stages non affectés</span>
 
-                <strong th:text="${enAttente}">
-                    0
-                </strong>
+                <strong th:text="${nonAffectees}">0</strong>
 
             </div>
         </div>
@@ -103,14 +118,12 @@
             <div class="student-stat">
 
                 <div class="student-stat-icon blue">
-                    <i data-lucide="user-x"></i>
+                    <i data-lucide="users"></i>
                 </div>
 
-                <span>Non affectés</span>
+                <span>Enseignants avec stages</span>
 
-                <strong th:text="${nonAffectees}">
-                    0
-                </strong>
+                <strong th:text="${encadreursActifs}">0</strong>
 
             </div>
         </div>
@@ -125,56 +138,83 @@
 
             <h5>Liste des affectations</h5>
 
-            <p>
-                Consultez les associations entre étudiants,
-                stages et encadreurs académiques.
-            </p>
+            <p>Consultez les associations entre les stages
+               et leurs encadreurs académiques.</p>
 
         </div>
 
         <!-- FILTRES -->
 
-        <div class="students-filters">
+        <form method="get"
+              th:action="@{/admin/affectations}"
+              class="students-filters">
 
             <div class="student-search">
 
                 <i data-lucide="search"></i>
 
                 <input type="search"
-                       placeholder="Étudiant, encadreur, sujet..."
-                       aria-label="Rechercher une affectation"
-                       disabled>
+                       name="keyword"
+                       th:value="${keyword}"
+                       placeholder="Étudiant, encadreur, sujet...">
 
             </div>
 
-            <select aria-label="Encadreur" disabled>
+            <select name="enseignantId"
+                    aria-label="Encadreur">
 
-                <option>Tous les encadreurs</option>
-                <option>Ahmed Ben Salah</option>
-                <option>Sonia Mansour</option>
-                <option>Mohamed Trabelsi</option>
+                <option value="">
+                    Tous les encadreurs
+                </option>
 
-            </select>
-
-            <select aria-label="Statut" disabled>
-
-                <option>Tous les statuts</option>
-                <option>Confirmée</option>
-                <option>En attente</option>
-                <option>Non affectée</option>
-                <option>Clôturée</option>
+                <option th:each="e : ${enseignants}"
+                        th:value="${e.id()}"
+                        th:text="${e.nom()}"
+                        th:selected="${enseignantId == e.id()}">
+                </option>
 
             </select>
 
-            <button class="student-primary-btn"
-                    type="button" disabled>
+            <select name="statut"
+                    aria-label="Situation">
+
+                <option value="">
+                    Toutes les situations
+                </option>
+
+                <option value="Affectée"
+                        th:selected="${statut == 'Affectée'}">
+
+                    Affectée
+
+                </option>
+
+                <option value="Non affectée"
+                        th:selected="${statut == 'Non affectée'}">
+
+                    Non affectée
+
+                </option>
+
+            </select>
+
+            <button type="submit"
+                    class="student-primary-btn">
 
                 <i data-lucide="list-filter"></i>
                 Filtrer
 
             </button>
 
-        </div>
+            <a th:href="@{/admin/affectations}"
+               class="student-reset"
+               title="Réinitialiser">
+
+                <i data-lucide="rotate-ccw"></i>
+
+            </a>
+
+        </form>
 
         <!-- TABLEAU -->
 
@@ -185,14 +225,12 @@
                 <thead>
 
                     <tr>
-
                         <th>Étudiant</th>
                         <th>Encadreur</th>
                         <th>Sujet du stage</th>
-                        <th>Date d'affectation</th>
-                        <th>Statut</th>
+                        <th>Statut du stage</th>
+                        <th>Affectation</th>
                         <th>Actions</th>
-
                     </tr>
 
                 </thead>
@@ -214,7 +252,7 @@
                                     <strong th:text="${a.etudiant()}">
                                     </strong>
 
-                                    <small th:text="${a.specialite()}">
+                                    <small th:text="${a.filiere()}">
                                     </small>
 
                                 </div>
@@ -229,7 +267,9 @@
 
                                 <i data-lucide="user-round"></i>
 
-                                <span th:text="${a.encadreur()}">
+                                <span th:text="${a.encadreur()}"
+                                      th:classappend="${!a.affectee()
+                                          ? 'text-warning' : ''}">
                                 </span>
 
                             </div>
@@ -250,21 +290,15 @@
 
                         </td>
 
-                        <td th:text="${a.dateAffectation()}">
-                        </td>
+                        <td th:text="${a.statutStage()}"></td>
 
                         <td>
 
                             <span class="student-status"
-                                  th:classappend="${a.statut() == 'Confirmée'
+                                  th:classappend="${a.affectee()
                                       ? 'status-green'
-                                      : (a.statut() == 'En attente'
-                                      ? 'status-orange'
-                                      : (a.statut() == 'Clôturée'
-                                      ? 'status-blue'
-                                      : 'status-red'))}"
+                                      : 'status-orange'}"
                                   th:text="${a.statut()}">
-
                             </span>
 
                         </td>
@@ -276,30 +310,47 @@
                                 <button type="button"
                                         title="Consulter"
                                         aria-label="Consulter"
-                                        disabled>
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#detailsAffectation${a.id()}|">
 
                                     <i data-lucide="eye"></i>
 
                                 </button>
 
-                                <button type="button"
-                                        title="Réaffecter"
-                                        aria-label="Réaffecter"
-                                        disabled>
+                                <a class="student-action-link"
+                                   th:href="@{/admin/affectations/{id}/modifier(id=${a.id()})}"
+                                   th:title="${a.affectee()
+                                       ? 'Réaffecter'
+                                       : 'Affecter'}"
+                                   th:aria-label="${a.affectee()
+                                       ? 'Réaffecter'
+                                       : 'Affecter'}">
 
-                                    <i data-lucide="refresh-cw"></i>
+                                    <i th:attr="data-lucide=${a.affectee()
+                                        ? 'refresh-cw'
+                                        : 'user-round-plus'}">
+                                    </i>
 
-                                </button>
+                                </a>
 
-                                <button type="button"
-                                        class="delete-action"
-                                        title="Annuler l'affectation"
-                                        aria-label="Annuler l'affectation"
-                                        disabled>
+                            </div>
 
-                                    <i data-lucide="x-circle"></i>
+                        </td>
 
-                                </button>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(affectations)}">
+
+                        <td colspan="6">
+
+                            <div class="students-empty">
+
+                                <i data-lucide="clipboard-list"></i>
+
+                                <h5>Aucun dossier trouvé</h5>
+
+                                <p>Créez un stage ou modifiez
+                                   vos critères de recherche.</p>
 
                             </div>
 
@@ -313,287 +364,201 @@
 
         </div>
 
+        <!-- PAGINATION -->
+
         <div class="students-pagination">
 
-            <span th:text="|${totalAffectations} dossiers|">
+            <span th:text="|Affichage de ${debut} à ${fin}
+                sur ${totalElements} dossiers|">
             </span>
 
-            <div class="student-page-links">
-                <a class="active">1</a>
+            <div class="student-page-links"
+                 th:if="${totalPages > 0}">
+
+                <a th:if="${currentPage > 0}"
+                   th:href="@{/admin/affectations(
+                       page=${currentPage - 1},
+                       keyword=${keyword},
+                       enseignantId=${enseignantId},
+                       statut=${statut})}">
+
+                    <i data-lucide="chevron-left"></i>
+
+                </a>
+
+                <a th:each="p : ${#numbers.sequence(0, totalPages - 1)}"
+                   th:href="@{/admin/affectations(
+                       page=${p},
+                       keyword=${keyword},
+                       enseignantId=${enseignantId},
+                       statut=${statut})}"
+                   th:classappend="${p == currentPage
+                       ? 'active' : ''}"
+                   th:text="${p + 1}">
+                </a>
+
+                <a th:if="${currentPage + 1 < totalPages}"
+                   th:href="@{/admin/affectations(
+                       page=${currentPage + 1},
+                       keyword=${keyword},
+                       enseignantId=${enseignantId},
+                       statut=${statut})}">
+
+                    <i data-lucide="chevron-right"></i>
+
+                </a>
+
             </div>
 
         </div>
 
     </div>
 
-    <!-- MODAL NOUVELLE AFFECTATION -->
+    <!-- CHARGE D'ENCADREMENT -->
 
-    <div class="modal fade"
-         id="addAffectationModal"
-         tabindex="-1"
-         aria-labelledby="addAffectationTitle"
-         aria-hidden="true">
+    <div class="students-panel mt-4">
 
-        <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="students-panel-header">
 
-            <div class="modal-content">
+            <h5>Charge d'encadrement</h5>
 
-                <div class="modal-header">
+            <p>Nombre total de stages associés
+               à chaque enseignant.</p>
 
-                    <h5 class="modal-title"
-                        id="addAffectationTitle">
+        </div>
 
-                        Nouvelle affectation
+        <div class="affectation-workload">
 
-                    </h5>
+            <div th:each="e : ${enseignants}"
+                 class="workload-row">
 
-                    <button type="button"
-                            class="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Fermer">
-                    </button>
+                <div class="student-avatar">
+                    <i data-lucide="user-round"></i>
+                </div>
+
+                <div class="workload-info">
+
+                    <strong th:text="${e.nom()}"></strong>
+
+                    <small th:text="${e.specialite()}"></small>
 
                 </div>
 
-                <div class="modal-body">
+                <span class="student-status status-blue"
+                      th:text="|${e.nombreStages()} stage(s)|">
+                </span>
 
-                    <div class="alert alert-info">
+            </div>
 
-                        Formulaire de démonstration.
-                        L'affectation réelle sera activée
-                        après l'intégration du backend.
+            <p th:if="${#lists.isEmpty(enseignants)}"
+               class="text-muted">
+
+                Aucun enseignant enregistré.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- MODALS DETAILS -->
+
+    <div th:each="a : ${affectations}">
+
+        <div class="modal fade"
+             th:id="|detailsAffectation${a.id()}|"
+             tabindex="-1">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">
+                            Détails de l'affectation
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Fermer">
+                        </button>
 
                     </div>
 
-                    <form>
+                    <div class="modal-body">
 
-                        <div class="row g-3">
+                        <div class="student-identity mb-4">
 
-                            <!-- ETUDIANT -->
-
-                            <div class="col-md-6">
-
-                                <label class="form-label"
-                                       for="affectationEtudiant">
-
-                                    Étudiant
-
-                                </label>
-
-                                <select id="affectationEtudiant"
-                                        class="form-select"
-                                        required>
-
-                                    <option value="">
-                                        Sélectionner un étudiant
-                                    </option>
-
-                                    <option>Amira Ben Ali</option>
-                                    <option>Yassine Trabelsi</option>
-                                    <option>Ahmed Gharbi</option>
-                                    <option>Sarra Mansour</option>
-                                    <option>Mohamed Haddad</option>
-                                    <option>Nour Jaziri</option>
-
-                                </select>
-
+                            <div class="student-avatar"
+                                 th:text="${a.initiales()}">
                             </div>
 
-                            <!-- ENCADREUR -->
+                            <div>
 
-                            <div class="col-md-6">
+                                <strong th:text="${a.etudiant()}">
+                                </strong>
 
-                                <label class="form-label"
-                                       for="affectationEncadreur">
-
-                                    Encadreur académique
-
-                                </label>
-
-                                <select id="affectationEncadreur"
-                                        class="form-select"
-                                        required>
-
-                                    <option value="">
-                                        Sélectionner un encadreur
-                                    </option>
-
-                                    <option>Ahmed Ben Salah</option>
-                                    <option>Sonia Mansour</option>
-                                    <option>Mohamed Trabelsi</option>
-                                    <option>Amel Jaziri</option>
-                                    <option>Sami Gharbi</option>
-
-                                </select>
-
-                            </div>
-
-                            <!-- STAGE -->
-
-                            <div class="col-12">
-
-                                <label class="form-label"
-                                       for="affectationStage">
-
-                                    Stage concerné
-
-                                </label>
-
-                                <select id="affectationStage"
-                                        class="form-select"
-                                        required>
-
-                                    <option value="">
-                                        Sélectionner un stage
-                                    </option>
-
-                                    <option>
-                                        Plateforme de gestion intelligente
-                                    </option>
-
-                                    <option>
-                                        Assistant conversationnel IA
-                                    </option>
-
-                                    <option>
-                                        Application de supervision réseau
-                                    </option>
-
-                                    <option>
-                                        Développement d'une application web
-                                    </option>
-
-                                    <option>
-                                        Automatisation du déploiement CI/CD
-                                    </option>
-
-                                </select>
-
-                            </div>
-
-                            <!-- DATE -->
-
-                            <div class="col-md-6">
-
-                                <label class="form-label"
-                                       for="affectationDate">
-
-                                    Date d'affectation
-
-                                </label>
-
-                                <input type="date"
-                                       id="affectationDate"
-                                       class="form-control"
-                                       required>
-
-                            </div>
-
-                            <!-- STATUT -->
-
-                            <div class="col-md-6">
-
-                                <label class="form-label"
-                                       for="affectationStatut">
-
-                                    Statut initial
-
-                                </label>
-
-                                <select id="affectationStatut"
-                                        class="form-select">
-
-                                    <option>En attente</option>
-                                    <option>Confirmée</option>
-
-                                </select>
-
-                            </div>
-
-                            <!-- COMMENTAIRE -->
-
-                            <div class="col-12">
-
-                                <label class="form-label"
-                                       for="affectationCommentaire">
-
-                                    Commentaire
-
-                                </label>
-
-                                <textarea id="affectationCommentaire"
-                                          class="form-control"
-                                          rows="3"
-                                          placeholder="Informations complémentaires..."></textarea>
-
-                            </div>
-
-                            <!-- NOTIFICATION -->
-
-                            <div class="col-12">
-
-                                <div class="form-check">
-
-                                    <input type="checkbox"
-                                           class="form-check-input"
-                                           id="notifierEtudiant"
-                                           checked>
-
-                                    <label class="form-check-label"
-                                           for="notifierEtudiant">
-
-                                        Notifier l'étudiant
-
-                                    </label>
-
-                                </div>
-
-                            </div>
-
-                            <div class="col-12">
-
-                                <div class="form-check">
-
-                                    <input type="checkbox"
-                                           class="form-check-input"
-                                           id="notifierEncadreur"
-                                           checked>
-
-                                    <label class="form-check-label"
-                                           for="notifierEncadreur">
-
-                                        Notifier l'encadreur
-
-                                    </label>
-
-                                </div>
+                                <small th:text="${a.filiere()}">
+                                </small>
 
                             </div>
 
                         </div>
 
-                    </form>
+                        <dl class="row g-2">
 
-                </div>
+                            <dt class="col-4">Stage</dt>
+                            <dd class="col-8"
+                                th:text="${a.sujet()}">
+                            </dd>
 
-                <div class="modal-footer">
+                            <dt class="col-4">Entreprise</dt>
+                            <dd class="col-8"
+                                th:text="${a.entreprise()}">
+                            </dd>
 
-                    <button type="button"
-                            class="btn btn-outline-secondary"
-                            data-bs-dismiss="modal">
+                            <dt class="col-4">Encadreur</dt>
+                            <dd class="col-8"
+                                th:text="${a.encadreur()}">
+                            </dd>
 
-                        Annuler
+                            <dt class="col-4">Statut du stage</dt>
+                            <dd class="col-8"
+                                th:text="${a.statutStage()}">
+                            </dd>
 
-                    </button>
+                            <dt class="col-4">Affectation</dt>
+                            <dd class="col-8"
+                                th:text="${a.statut()}">
+                            </dd>
 
-                    <button type="button"
-                            class="student-primary-btn"
-                            disabled>
+                        </dl>
 
-                        <i data-lucide="check"></i>
-                        Confirmer l'affectation
+                    </div>
 
-                    </button>
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+
+                            Fermer
+
+                        </button>
+
+                        <a th:href="@{/admin/affectations/{id}/modifier(id=${a.id()})}"
+                           class="student-primary-btn">
+
+                            <span th:text="${a.affectee()
+                                ? 'Réaffecter'
+                                : 'Affecter'}">
+                            </span>
+
+                        </a>
+
+                    </div>
 
                 </div>
 
